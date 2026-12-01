@@ -4,7 +4,7 @@
 
 **[➜ Open in your Home Assistant Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=uh-si&repository=ha-chat&category=integration)**
 
-![HA Chat on the PC and on the phone – with pinned messages, polls and the compact tile](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/overview-en.png)
+![HA Chat on the PC and on the phone – with pinned messages, polls and the compact tile](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/overview.png)
 
 *Deutsche Beschreibung weiter unten.*
 
@@ -33,7 +33,7 @@
 - **Sensors** for dashboards and automations: unread messages per user, per chat, and the latest message.
 - Every new feature can be **switched off** in the integration options.
 
-![New in HA Chat 2.1](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/new-in-2.1.png)
+![Neu in HA Chat 2.1](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/new-in-2.1.png)
 
 ![Dark mode, reminders and compact tile](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/features.png)
 
