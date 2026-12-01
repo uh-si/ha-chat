@@ -4,7 +4,7 @@
 
 **[➜ Open in your Home Assistant Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=uh-si&repository=ha-chat&category=integration)**
 
-![HA Chat on the PC and on the phone](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/overview-en.png)
+![HA Chat on the PC and on the phone – with pinned messages, polls and the compact tile](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/overview-en.png)
 
 *Deutsche Beschreibung weiter unten.*
 
@@ -35,9 +35,9 @@
 
 ![New in HA Chat 2.1](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/new-in-2.1.png)
 
-![Dark mode, answer buttons and compact tile](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/features.png)
+![Dark mode, reminders and compact tile](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/features.png)
 
-![On the phone](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/phone.png)
+![On the phone: chat list, pinned message and poll](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/phone.png)
 
 ## Installation
 
