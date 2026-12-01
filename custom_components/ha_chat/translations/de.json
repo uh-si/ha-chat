@@ -30,6 +30,61 @@
           "push_enabled": "Push-Benachrichtigungen über die Companion App",
           "dashboard_path": "Dashboard-Pfad der Chat-Karte (nur Rückfallwert – die Karte meldet ihr Dashboard automatisch)",
           "fire_events": "Ereignis „ha_chat_message“ für Automationen auslösen (Nachrichtentext ist für Administratoren in Automationen sichtbar)"
+        },
+        "sections": {
+          "functions": {
+            "name": "Funktionen",
+            "description": "Funktionen der Chat-Karte ein- oder ausschalten.",
+            "data": {
+              "pins_enabled": "Nachrichten anheften",
+              "polls_enabled": "Umfragen",
+              "schedule_enabled": "Später senden",
+              "reminders_enabled": "Erinnere mich",
+              "calendar_from_message": "Als Termin übernehmen (Familienkalender)"
+            },
+            "data_description": {
+              "pins_enabled": "Bis zu 3 wichtige Nachrichten oben im Chat festhalten.",
+              "polls_enabled": "Umfragen in Chats erstellen (auch über den Dienst mit dem Feld „poll“).",
+              "schedule_enabled": "Nachrichten zu einem gewählten Zeitpunkt senden lassen.",
+              "reminders_enabled": "Erinnerung an eine Nachricht im eigenen Kanal „Home – Messages“.",
+              "calendar_from_message": "Aus einer Nachricht einen Termin im Familienkalender anlegen. Nur sichtbar, wenn der Familienkalender installiert ist; es gelten dessen Rechte."
+            }
+          },
+          "quiet": {
+            "name": "Ruhezeiten",
+            "description": "Vorgabe für alle, die in der Karte keine eigenen Ruhezeiten eingestellt haben. Während der Ruhezeit gibt es keine Push (außer höchste Priorität und eigene Erinnerungen), danach eine Zusammenfassung.",
+            "data": {
+              "quiet_enabled": "Ruhezeiten als Vorgabe einschalten",
+              "quiet_start": "Beginn",
+              "quiet_end": "Ende"
+            }
+          },
+          "sensors": {
+            "name": "Sensoren",
+            "description": "Je Benutzer ein Sensor mit der Anzahl ungelesener Nachrichten.",
+            "data": {
+              "sensors_enabled": "Sensoren anlegen",
+              "sensors_show_text": "Text der letzten Nachricht als Attribut"
+            },
+            "data_description": {
+              "sensors_show_text": "Achtung: Attribute sind für alle Benutzer von Home Assistant sichtbar."
+            }
+          },
+          "agenda": {
+            "name": "Tagesübersicht aus dem Kalender",
+            "description": "Jeden Morgen die Termine des Tages als Nachricht.",
+            "data": {
+              "agenda_home": "Tagesübersicht im Kanal „Home“",
+              "agenda_time": "Uhrzeit (Kanal „Home“)",
+              "agenda_calendars": "Kalender für den Kanal „Home“",
+              "agenda_personal": "Persönliche Tagesübersicht erlauben",
+              "agenda_skip_empty": "An Tagen ohne Termine nichts senden"
+            },
+            "data_description": {
+              "agenda_calendars": "Z. B. die Kalender des Familienkalenders. Gleiche Termine aus mehreren Kalendern erscheinen nur einmal.",
+              "agenda_personal": "Jeder kann im Profil der Karte eine eigene Übersicht in „Home – Messages“ einrichten."
+            }
+          }
         }
       }
     },
@@ -69,7 +124,18 @@
         "important": {
           "name": "Höchste Priorität",
           "description": "Kommt auf dem iPhone durch Fokus/„Nicht stören“ (zeitkritisch) und nutzt auf Android den Kanal „Chat – Wichtig“. Wird im Chat als wichtig markiert."
+        },
+        "poll": {
+          "name": "Umfrage",
+          "description": "Macht die Nachricht zur Umfrage (die Nachricht ist die Frage): options (2–10 Antworten), multiple (Mehrfachauswahl), anonymous (anonym), duration (endet nach so vielen Minuten). Löst die Ereignisse „ha_chat_poll_vote“ und „ha_chat_poll_closed“ aus."
         }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread": {
+        "name": "Ungelesen {name}"
       }
     }
   }

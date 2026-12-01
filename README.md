@@ -23,6 +23,18 @@
 - **Light and dark mode** – follows your Home Assistant theme and accent colour.
 - **Compact tile** with unread count, the latest messages and a quick reply.
 
+### New in 2.1
+
+- **Mute chats** for 8 hours, a week or always – and **quiet hours** (each user's own, or a default set by the admin). After quiet hours you get **one summary** instead of a flood of notifications; highest-priority messages and your own reminders always come through.
+- **Pin messages:** up to three per chat, shown in a bar at the top; tap to jump there.
+- **Polls:** single or multiple choice, anonymous if you like, with an optional end time and live results – also from automations.
+- **Send later** and **Remind me:** schedule a message, or get a reminder about any message in your "Home – Messages" channel.
+- **[Familienkalender](https://github.com/uh-si/familienkalender) integration:** turn a message into a calendar event (date and time are recognised from the text), and get a **daily agenda** every morning – for everyone in "Home" and/or personally. The agenda works with any Home Assistant calendar.
+- **Sensors** for dashboards and automations: unread messages per user, per chat, and the latest message.
+- Every new feature can be **switched off** in the integration options.
+
+![New in HA Chat 2.1](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/new-in-2.1.png)
+
 ![Dark mode, answer buttons and compact tile](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/features.png)
 
 ![On the phone](https://raw.githubusercontent.com/uh-si/ha-chat/main/images/phone.png)
@@ -35,7 +47,7 @@ Requires Home Assistant 2026.3 or newer. On Home Assistant 2026.11 and newer the
 2. Go to **Settings → Devices & services → Add integration**, choose **HA Chat** and select the users who may use the chat.
 3. Edit a dashboard, select **Add card** and search for **HA Chat** (full chat) or **HA Chat – Kompakt** (tile). The card loads itself – no dashboard resource needed.
 
-Both cards can be configured in the visual card editor. Users, message retention, push notifications and events can be changed later under **Settings → Devices & services → HA Chat → Configure**.
+Both cards can be configured in the visual card editor. Users, message retention, push notifications and events can be changed later under **Settings → Devices & services → HA Chat → Configure**. The collapsible sections there switch features on or off, set the default quiet hours, the sensors and the daily agenda (time and calendars).
 
 For push notifications each user needs the Home Assistant Companion app on their phone, logged in with their own Home Assistant user.
 
@@ -85,6 +97,38 @@ response_variable: sent     # sent.message_id, sent.conversation_id
 
 A button press fires the event `ha_chat_button` (`message_id`, `conversation_id`, `conversation_name`, `button`, `action`, `index`, `user_id`, `user_name`, `question`). New chat messages fire `ha_chat_message` (can be switched off in the options).
 
+Start a poll – the message is the question:
+
+```yaml
+action: ha_chat.send_message
+data:
+  conversation: Family
+  message: "What shall we eat on Sunday?"
+  poll:
+    options: [Pizza, Pasta, Barbecue]
+    multiple: false
+    anonymous: false
+    duration: 120           # minutes until the poll closes (optional)
+```
+
+Votes fire `ha_chat_poll_vote` (`message_id`, `question`, `options`, `results`, `voters`, and `user_id`/`user_name` unless the poll is anonymous). When a poll ends, `ha_chat_poll_closed` carries the `results` and the `winners`.
+
+### Sensors
+
+With sensors enabled (default), each chat user gets `sensor.ha_chat_unread_<name>` (on a German instance `sensor.ha_chat_ungelesen_<name>`) with the number of unread messages. Attributes: `chats` (unread per chat), `muted_unread`, `quiet_hours`, `last_sender`, `last_chat`, `last_at` and – only if enabled in the options, because attributes are visible to all users – `last_text`.
+
+```yaml
+# Example: a lamp shows that Anna has unread messages
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.ha_chat_unread_anna
+    above: 0
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.hallway
+```
+
 ## Updates and your data
 
 Updates are offered under **Settings → Updates**. Chats and media are stored in Home Assistant under `/config/ha_chat/` (SQLite database and media folder) and are kept on every update. After an update, close the Companion app completely once so that the new card is loaded – the version is shown at the bottom of the chat list.
@@ -117,6 +161,16 @@ This is a community project. It is not made, tested or supported by the Home Ass
 - **Fürs Handy gemacht:** Der Chat füllt den Bildschirm und berücksichtigt Notch und Wischleiste.
 - **Deutsch und Englisch** – jeder sieht die Karte in der Sprache seines Home-Assistant-Profils, fest einstellbar mit `language: de` oder `language: en`.
 - **Hell- und Dunkelmodus** passend zum Home-Assistant-Design, dazu eine **kompakte Kachel**.
+
+**Neu in 2.1:**
+
+- **Stummschalten** (8 Stunden, 1 Woche, immer) und **Ruhezeiten** (jeder selbst oder Vorgabe des Administrators) – danach kommt **eine Zusammenfassung**; höchste Priorität und eigene Erinnerungen kommen immer durch.
+- **Nachrichten anheften** (bis zu drei je Chat, Leiste oben im Chat).
+- **Umfragen** – Einzel- oder Mehrfachauswahl, auf Wunsch anonym, mit Ende und Live-Ergebnis; auch aus Automationen (Feld `poll`).
+- **Später senden** und **Erinnere mich** (Erinnerung im eigenen Kanal „Home – Messages“).
+- **Familienkalender:** Nachricht **als Termin übernehmen** (Datum und Uhrzeit werden erkannt) und **Tagesübersicht** am Morgen – für alle im Kanal „Home“ und/oder persönlich; funktioniert mit jedem Kalender in Home Assistant.
+- **Sensoren** für Dashboards und Automationen (ungelesene Nachrichten je Benutzer und Chat, neueste Nachricht).
+- Alles lässt sich in den Optionen der Integration **abschalten**.
 
 ### Installation
 

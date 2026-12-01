@@ -30,6 +30,61 @@
           "push_enabled": "Push notifications via the Companion app",
           "dashboard_path": "Dashboard path of the chat card (fallback only – the card reports its dashboard automatically)",
           "fire_events": "Fire \"ha_chat_message\" event for automations (message text is visible to administrators in automations)"
+        },
+        "sections": {
+          "functions": {
+            "name": "Features",
+            "description": "Turn features of the chat card on or off.",
+            "data": {
+              "pins_enabled": "Pin messages",
+              "polls_enabled": "Polls",
+              "schedule_enabled": "Send later",
+              "reminders_enabled": "Remind me",
+              "calendar_from_message": "Add as event (Familienkalender)"
+            },
+            "data_description": {
+              "pins_enabled": "Keep up to 3 important messages at the top of a chat.",
+              "polls_enabled": "Create polls in chats (also through the service with the “poll” field).",
+              "schedule_enabled": "Have messages sent at a chosen time.",
+              "reminders_enabled": "Reminder about a message in your own “Home – Messages” channel.",
+              "calendar_from_message": "Create an event in Familienkalender from a message. Only shown when Familienkalender is installed; its permissions apply."
+            }
+          },
+          "quiet": {
+            "name": "Quiet hours",
+            "description": "Default for everyone who hasn't set their own quiet hours in the card. During quiet hours there is no push (except highest priority and your own reminders), followed by one summary.",
+            "data": {
+              "quiet_enabled": "Turn on quiet hours by default",
+              "quiet_start": "Start",
+              "quiet_end": "End"
+            }
+          },
+          "sensors": {
+            "name": "Sensors",
+            "description": "One sensor per user with the number of unread messages.",
+            "data": {
+              "sensors_enabled": "Create sensors",
+              "sensors_show_text": "Text of the last message as an attribute"
+            },
+            "data_description": {
+              "sensors_show_text": "Note: attributes are visible to all Home Assistant users."
+            }
+          },
+          "agenda": {
+            "name": "Daily agenda from the calendar",
+            "description": "Every morning, the day's events as a message.",
+            "data": {
+              "agenda_home": "Daily agenda in the “Home” channel",
+              "agenda_time": "Time (“Home” channel)",
+              "agenda_calendars": "Calendars for the “Home” channel",
+              "agenda_personal": "Allow a personal daily agenda",
+              "agenda_skip_empty": "Send nothing on days without events"
+            },
+            "data_description": {
+              "agenda_calendars": "E.g. the Familienkalender calendars. Identical events from several calendars appear only once.",
+              "agenda_personal": "Everyone can set up their own agenda in “Home – Messages” in the card's profile."
+            }
+          }
         }
       }
     },
@@ -69,7 +124,18 @@
         "important": {
           "name": "Highest priority",
           "description": "Breaks through Focus/Do Not Disturb on iPhone (time-sensitive) and uses the Android channel \"Chat – Wichtig\". Marked as important in the chat."
+        },
+        "poll": {
+          "name": "Poll",
+          "description": "Turns the message into a poll (the message is the question): options (2–10 answers), multiple (multiple choice), anonymous, duration (ends after this many minutes). Fires the events “ha_chat_poll_vote” and “ha_chat_poll_closed”."
         }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread": {
+        "name": "Unread {name}"
       }
     }
   }

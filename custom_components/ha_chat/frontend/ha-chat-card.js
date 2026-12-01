@@ -3,7 +3,7 @@
  * custom:ha-chat-compact-card  Kompakte Kachel mit ungelesenen Nachrichten und Schnellantwort
  */
 (() => {
-  const VERSION = "2.0.0";
+  const VERSION = "2.1.0";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -312,7 +312,111 @@
     "Ältere Nachrichten in allen Chats löschen: älter als": "Delete older messages in all chats: older than",
     "Ältere Nachrichten werden geladen …": "Loading older messages …",
     "Öffnen": "Open",
-    "„App-Aktivität pausieren, wenn nicht verwendet“ ausschalten.": "Turn off “Pause app activity if unused”.",
+    "„App-Aktivität pausieren, wenn nicht verwendet“ ausschalten.": "Turn off “Pause app activity if unused”.",    "heute, {time}": "today, {time}",
+    "morgen, {time}": "tomorrow, {time}",
+    "Stummgeschaltet: immer": "Muted: always",
+    "Stummgeschaltet bis {when}": "Muted until {when}",
+    "Aus": "Off",
+    "{start}–{end} Uhr": "{start}–{end}",
+    "Vorgabe: {start}–{end} Uhr": "Default: {start}–{end}",
+    "Vorgabe: aus": "Default: off",
+    "gerade aktiv": "active now",
+    "Täglich um {time} Uhr": "Daily at {time}",
+    "In 1 Stunde": "In 1 hour",
+    "Heute 18:00": "Today 6 pm",
+    "Morgen 08:00": "Tomorrow 8 am",
+    "Morgen 18:00": "Tomorrow 6 pm",
+    "Montag 08:00": "Monday 8 am",
+    "Datum und Uhrzeit": "Date and time",
+    "{n} Mitglieder": "{n} members",
+    "Angeheftet": "Pinned",
+    "Erinnerung": "Reminder",
+    "Zur Nachricht": "Go to message",
+    "Umfrage beenden?": "End poll?",
+    "Beenden": "End",
+    "Danach kann niemand mehr abstimmen.": "After that, nobody can vote anymore.",
+    "Nicht mehr anheften": "Unpin",
+    "Anheften": "Pin",
+    "Erinnere mich": "Remind me",
+    "Als Termin übernehmen": "Add as event",
+    "Nicht mehr angeheftet": "Unpinned",
+    "Stummschaltung ändern": "Change mute",
+    "Stummschalten": "Mute",
+    "Geplante Nachrichten ({n})": "Scheduled messages ({n})",
+    "Ruhezeiten": "Quiet hours",
+    "Tagesübersicht": "Daily agenda",
+    "Geplant & Erinnerungen": "Scheduled & reminders",
+    "{n} ausstehend": "{n} pending",
+    "Nichts geplant": "Nothing scheduled",
+    "Umfrage": "Poll",
+    "Später senden": "Send later",
+    "Text jetzt schreiben, zu einer gewählten Zeit senden": "Write now, send at a chosen time",
+    "„{name}“ stummschalten": "Mute “{name}”",
+    "Keine Push-Benachrichtigungen für diesen Chat. Nachrichten kommen weiter an und zählen als ungelesen. Nachrichten mit höchster Priorität kommen trotzdem durch.": "No push notifications for this chat. Messages still arrive and count as unread. Messages with highest priority still come through.",
+    "8 Stunden": "8 hours",
+    "1 Woche": "1 week",
+    "Immer": "Always",
+    "Stummschaltung aufheben": "Unmute",
+    "Stummschaltung aufgehoben": "Unmuted",
+    "Chat stummgeschaltet": "Chat muted",
+    "Angeheftet ({i}/{n})": "Pinned ({i}/{n})",
+    "Mehrfachauswahl": "multiple choice",
+    "anonym": "anonymous",
+    "1 Person hat abgestimmt": "1 person voted",
+    "{n} Personen haben abgestimmt": "{n} people voted",
+    "Noch keine Stimmen": "No votes yet",
+    "beendet": "ended",
+    "endet {when}": "ends {when}",
+    "Umfrage beenden": "End poll",
+    "Umfrage erstellen": "Create poll",
+    "Frage": "Question",
+    "Mehrere Antworten erlauben": "Allow multiple answers",
+    "Anonym": "Anonymous",
+    "Man sieht nur die Anzahl der Stimmen, nicht wer wofür gestimmt hat.": "Only the number of votes is shown, not who voted for what.",
+    "Automatisch beenden": "End automatically",
+    "Erstellen": "Create",
+    "Bitte mindestens 2 Antworten angeben": "Please enter at least 2 options",
+    "Bitte Datum und Uhrzeit wählen": "Please choose a date and time",
+    "Der Zeitpunkt liegt in der Vergangenheit": "That time is in the past",
+    "An „{name}“": "To “{name}”",
+    "Planen": "Schedule",
+    "Geplant: {when}": "Scheduled: {when}",
+    "Zur gewählten Zeit kommt eine Erinnerung in deinen Kanal „Home – Messages“ – auch während deiner Ruhezeit.": "At the chosen time a reminder arrives in your “Home – Messages” channel – even during your quiet hours.",
+    "Erinnern": "Remind",
+    "Erinnerung: {when}": "Reminder: {when}",
+    "Erinnerung · {name}": "Reminder · {name}",
+    "An {name}": "To {name}",
+    "Jetzt senden": "Send now",
+    "Nicht senden": "Don't send",
+    "Geplante Nachrichten": "Scheduled messages",
+    "Nichts geplant. Eine Nachricht planst du über die Büroklammer → „Später senden“, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Nothing scheduled. Schedule a message with the paper clip → “Send later”, set a reminder from a message → “Remind me”.",
+    "Entfernt": "Removed",
+    "ausgeschaltet": "off",
+    "In der Ruhezeit bekommst du keine Push-Benachrichtigungen, danach eine Zusammenfassung. Nachrichten mit höchster Priorität und deine Erinnerungen kommen immer durch.": "During quiet hours you get no push notifications, followed by one summary. Messages with highest priority and your reminders always come through.",
+    "Vorgabe des Administrators": "Administrator's default",
+    "Eigene Ruhezeit": "My own quiet hours",
+    "Beginn": "Start",
+    "Ende": "End",
+    "Keine Ruhezeit": "No quiet hours",
+    "Ruhezeiten gespeichert": "Quiet hours saved",
+    "Jeden Morgen deine Termine des Tages als Nachricht in „Home – Messages“. An Tagen ohne Termine kommt je nach Einstellung des Administrators nichts.": "Every morning, your events of the day as a message in “Home – Messages”. On days without events, depending on the administrator's setting, nothing is sent.",
+    "Tagesübersicht senden": "Send daily agenda",
+    "Uhrzeit": "Time",
+    "Kalender": "Calendars",
+    "Keine Kalender gefunden.": "No calendars found.",
+    "Bitte mindestens einen Kalender wählen": "Please choose at least one calendar",
+    "Tagesübersicht gespeichert": "Daily agenda saved",
+    "Der Familienkalender ist nicht erreichbar.": "Familienkalender is not available.",
+    "Du darfst im Familienkalender keine Termine anlegen. Bitte wende dich an den Administrator.": "You are not allowed to create events in Familienkalender. Please contact the administrator.",
+    "Datum": "Date",
+    "Ganztägig": "All day",
+    "Für wen?": "For whom?",
+    "Im Familienkalender sind keine Personen angelegt.": "No people have been set up in Familienkalender.",
+    "Die Nachricht wird als Notiz zum Termin übernommen.": "The message is added to the event as a note.",
+    "Eintragen": "Add",
+    "Bitte ein Datum wählen": "Please choose a date",
+    "Bitte mindestens eine Person auswählen": "Please select at least one person",
+    "Termin im Familienkalender eingetragen": "Event added to Familienkalender",
   };
   const langOf = (code) => (String(code || "").toLowerCase().startsWith("de") ? "de" : "en");
   const I18N = { lang: langOf(document.documentElement.lang || navigator.language), locale: "de-DE", forced: null };
@@ -415,6 +519,8 @@
     if (!m) return "";
     if (m.deleted) return T("Nachricht gelöscht");
     const imp = m.important ? "❗ " : "";
+    if (m.poll) return imp + "📊 " + m.text;
+    if (m.ref?.kind === "reminder") return "⏰ " + (m.text || "");
     if (m.location && !m.text) return imp + "📍 " + T("Standort");
     const att = m.attachment ? attLabel(m.attachment.mime) : "";
     return imp + (att && m.text ? `${att}: ${sysText(m)}` : att || sysText(m));
@@ -564,9 +670,140 @@
     eyeoff: '<path d="m3 3 18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-3.1 3.7M6.5 7.6A16 16 0 0 0 3 12s4 6 9 6a8.8 8.8 0 0 0 3.9-.9"/><path d="M9.9 10a3 3 0 0 0 4.2 4.2"/>',
     phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
     alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>',
+    mute: '<path d="M6 16v-5a6 6 0 0 1 9.3-5"/><path d="M18 11v5l2 2H8"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="m3 3 18 18"/>',
+    tack: '<path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 15v6"/>',
+    poll: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    alarm: '<circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 1.5M5 4 2.5 6.5M19 4l2.5 2.5"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 13v4M10 15h4"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   };
   const icon = (name, size = 20) =>
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name]}</svg>`;
+
+  // ------------------------------------------------------------ 2.1.0: Zeitpunkte, Umfragen, Kalender
+  const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const localInput = (ts) => { const d = new Date(ts * 1000); return `${isoDate(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const addHour = (hm) => { const [h, m] = String(hm || "09:00").split(":").map(Number); return `${pad(Math.min(23, (h || 0) + 1))}:${pad(h >= 23 ? 59 : m || 0)}`; };
+  const fmtWhen = (ts) => {
+    const d = new Date(ts * 1000);
+    const day = new Date(); day.setHours(0, 0, 0, 0);
+    const diff = Math.round((new Date(d).setHours(0, 0, 0, 0) - day) / 86400000);
+    const time = fmtTime(ts);
+    if (diff === 0) return T("heute, {time}", { time });
+    if (diff === 1) return T("morgen, {time}", { time });
+    return d.toLocaleDateString(I18N.locale, { weekday: "short", day: "2-digit", month: "2-digit" }) + ", " + time;
+  };
+  const muteText = (until) => (until === -1 ? T("Stummgeschaltet: immer") : T("Stummgeschaltet bis {when}", { when: fmtWhen(until) }));
+  const quietText = (q) => {
+    if (!q) return "";
+    let t;
+    if (q.mode === "off") t = T("Aus");
+    else if (q.mode === "on") t = T("{start}–{end} Uhr", { start: q.start, end: q.end });
+    else t = q.default?.enabled ? T("Vorgabe: {start}–{end} Uhr", { start: q.default.start, end: q.default.end }) : T("Vorgabe: aus");
+    return q.active ? `${t} · ${T("gerade aktiv")}` : t;
+  };
+  const agendaText = (a) => (a?.enabled ? T("Täglich um {time} Uhr", { time: a.time }) : T("Aus"));
+  const pinText = (p) => {
+    if (p.kind === "poll") return "📊 " + p.text;
+    if (p.kind === "location") return "📍 " + T("Standort");
+    const t = sysText({ sender_id: p.sender_id, text: p.text });
+    if (p.kind) { const a = attLabel(p.kind); return t ? `${a}: ${t}` : a; }
+    return t;
+  };
+  // Schnellwahl für Zeitpunkte (Später senden, Erinnerungen, Umfrage-Ende)
+  const whenChoices = () => {
+    const now = new Date();
+    const at = (days, h, m = 0) => { const d = new Date(now); d.setDate(d.getDate() + days); d.setHours(h, m, 0, 0); return d.getTime() / 1000; };
+    const out = [{ label: T("In 1 Stunde"), ts: Math.round(now.getTime() / 60000 + 60) * 60 }];
+    if (now.getHours() < 17) out.push({ label: T("Heute 18:00"), ts: at(0, 18) });
+    out.push({ label: T("Morgen 08:00"), ts: at(1, 8) });
+    if (now.getHours() >= 17) out.push({ label: T("Morgen 18:00"), ts: at(1, 18) });
+    const toMon = ((8 - now.getDay()) % 7) || 7;
+    out.push({ label: T("Montag 08:00"), ts: at(toMon, 8) });
+    return out;
+  };
+  const whenHtml = (def) => {
+    const ch = whenChoices();
+    const val = def || ch[0].ts;
+    return `<div class="whens">${ch.map((c) => `<button type="button" class="chipb ${c.ts === val ? "on" : ""}" data-ts="${c.ts}">${esc(c.label)}</button>`).join("")}</div>
+      <input type="datetime-local" class="inp wdt" value="${localInput(val)}" aria-label="${T("Datum und Uhrzeit")}">`;
+  };
+  const bindWhen = (dlg) => {
+    const inp = dlg.querySelector(".wdt");
+    if (!inp) return;
+    dlg.querySelectorAll(".whens [data-ts]").forEach((b) => b.addEventListener("click", () => {
+      inp.value = localInput(Number(b.dataset.ts));
+      dlg.querySelectorAll(".whens .chipb").forEach((x) => x.classList.toggle("on", x === b));
+    }));
+    inp.addEventListener("input", () => dlg.querySelectorAll(".whens .chipb").forEach((x) => x.classList.remove("on")));
+  };
+  // Datum und Uhrzeit aus einer Nachricht erraten („Zahnarzt Do 15 Uhr“, „morgen 9:30“, „12.3. um 18 Uhr“, “Friday 3pm”)
+  const WEEKDAYS = [
+    ["sonntag", "sunday", "so", "sun"], ["montag", "monday", "mo", "mon"], ["dienstag", "tuesday", "di", "tue", "tues"],
+    ["mittwoch", "wednesday", "mi", "wed"], ["donnerstag", "thursday", "do", "thu", "thur", "thurs"],
+    ["freitag", "friday", "fr", "fri"], ["samstag", "saturday", "sa", "sat"],
+  ];
+  const parseWhen = (text, now = new Date()) => {
+    const orig = String(text || "").split("\n")[0];
+    let s = orig.toLowerCase();
+    if (s.length !== orig.length) s = orig.replace(/[A-ZÄÖÜ]/g, (c) => c.toLowerCase());
+    const spans = [];
+    // Treffer merken (Position im Text) und im Suchtext mit Leerzeichen gleicher Länge überschreiben
+    const take = (re, group = 0) => {
+      const m = s.match(re);
+      if (!m) return null;
+      const part = m[group];
+      const i = m.index + m[0].indexOf(part);
+      spans.push([i, part.length]);
+      s = s.slice(0, i) + " ".repeat(part.length) + s.slice(i + part.length);
+      return m;
+    };
+    const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const plus = (n) => { const d = new Date(d0); d.setDate(d.getDate() + n); return d; };
+    const NL = "(?<![\\p{L}\\d])", NR = "(?![\\p{L}\\d])";
+    const R = (src) => new RegExp(NL + src + NR, "u");
+    let date = null, time = null, m;
+    if ((m = take(R("(\\d{4})-(\\d{2})-(\\d{2})")))) date = new Date(+m[1], +m[2] - 1, +m[3]);
+    else if ((m = take(new RegExp(NL + "(\\d{1,2})\\.(\\d{1,2})\\.(\\d{2,4})?(?!\\d)", "u")))) {
+      let y = m[3] ? +m[3] : d0.getFullYear();
+      if (y < 100) y += 2000;
+      date = new Date(y, +m[2] - 1, +m[1]);
+      if (!m[3] && date < d0) date.setFullYear(y + 1);
+    } else if (take(R("(?:übermorgen|day after tomorrow)"))) date = plus(2);
+    else if (take(R("(?:morgen|tomorrow)"))) date = plus(1);
+    else if (take(R("(?:heute|today|tonight)"))) date = d0;
+    else {
+      for (let i = 0; i < 7 && !date; i++) {
+        for (const w of WEEKDAYS[i]) {
+          // Kurzformen („Do“, „Sa“, “Sun”) nur mit Punkt oder Uhrzeit dahinter – „so“ ist sonst ein normales Wort
+          const res = w.length > 4
+            ? [new RegExp(NL + "((?:am |on |next |nächsten )?" + w + ")" + NR, "u")]
+            : [new RegExp(NL + "(" + w + "\\.)" + NR, "u"), new RegExp(NL + "(" + w + ")(?=\\s+(?:um |at |ab )?\\d)", "u")];
+          if (res.some((re) => take(re, 1))) { date = plus((i - d0.getDay() + 7) % 7); break; }
+        }
+      }
+    }
+    const hm = (h, mi = 0, ap = "") => {
+      h = +h; mi = +mi;
+      if (ap === "pm" && h < 12) h += 12;
+      if (ap === "am" && h === 12) h = 0;
+      return h >= 0 && h <= 23 && mi >= 0 && mi <= 59 ? `${pad(h)}:${pad(mi)}` : null;
+    };
+    if ((m = take(R("(?:um |at |ab )?(\\d{1,2}):(\\d{2})(?:\\s*(am|pm|uhr|h))?")))) time = hm(m[1], m[2], m[3]);
+    else if ((m = take(R("(?:um |ab )?(\\d{1,2})\\.(\\d{2})\\s*(?:uhr|h)")))) time = hm(m[1], m[2]);
+    else if ((m = take(R("(?:at )?(\\d{1,2})\\s*(am|pm)")))) time = hm(m[1], 0, m[2]);
+    else if ((m = take(R("(?:um |ab )?(\\d{1,2})\\s*uhr")))) time = hm(m[1]);
+    else if ((m = take(R("(?:um|at) (\\d{1,2})")))) time = hm(m[1]);
+    if (!date) {
+      date = d0;
+      if (time) { const [h, mi] = time.split(":").map(Number); if (h * 60 + mi <= now.getHours() * 60 + now.getMinutes()) date = plus(1); }
+    }
+    let title = orig;
+    for (const [i, len] of spans.sort((a, b) => b[0] - a[0])) title = title.slice(0, i) + " " + title.slice(i + len);
+    title = title.replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").replace(/[\s,;:.]+$/, "").replace(/\s*(?<![\p{L}])(am|um|ab|at|on|von|bis|from)\s*$/iu, "").replace(/^[\s,;:–-]+|[\s,;:–-]+$/g, "").trim();
+    return { date, time, title: (title || orig.trim()).slice(0, 200) };
+  };
 
   // Profilbilder als abgerundete Quadrate mit Pastell-Hintergrund (round = Kreis, z. B. in Chips)
   const avatar = (name, picture, key, size = 44, isHouse = false, round = false) => {
@@ -596,6 +833,7 @@
       this.convs = new Map();
       this.msgs = new Map(); // convId -> {list, all, loading}
       this.typing = new Map(); // convId -> {name, until}
+      this.scheduled = []; // eigene geplante Nachrichten und Erinnerungen
       this.focus = null;
       this.lastActivity = Date.now();
       this._trackActivity();
@@ -686,6 +924,7 @@
       this._subscribed = true;
       this._sendFocus(true);
       await this.loadConversations();
+      await this.loadScheduled();
       this.conn.addEventListener("ready", () => this._resync());
       document.addEventListener("visibilitychange", () => this._sendFocus());
       // Bild-Links sind 24 h gültig – bei dauerhaft offenen Dashboards (Wandtablet) regelmäßig erneuern
@@ -696,6 +935,7 @@
       try {
         this.info = await this.ws({ type: "ha_chat/info" });
         await this.loadConversations();
+        await this.loadScheduled();
         for (const id of this.msgs.keys()) await this.loadMessages(id, true);
         this._sendFocus(true);
       } catch (e) {
@@ -710,6 +950,20 @@
     async loadConversations() {
       const list = await this.ws({ type: "ha_chat/conversations" });
       this.convs = new Map(list.map((c) => [c.id, c]));
+      this.emit();
+    }
+
+    async loadScheduled() {
+      const f = this.info?.features || {};
+      if (!f.schedule && !f.reminders) {
+        this.scheduled = [];
+        return;
+      }
+      try {
+        this.scheduled = await this.ws({ type: "ha_chat/scheduled" });
+      } catch (e) {
+        this.scheduled = [];
+      }
       this.emit();
     }
 
@@ -802,6 +1056,10 @@
       } else if (ev.event === "users_changed" || ev.event === "resync") {
         clearTimeout(this._usersTimer);
         this._usersTimer = setTimeout(() => this._resync(), 300);
+        return;
+      } else if (ev.event === "scheduled") {
+        clearTimeout(this._schedTimer);
+        this._schedTimer = setTimeout(() => this.loadScheduled(), 200);
         return;
       } else if (ev.event === "typing") {
         this.typing.set(ev.conversation_id, { name: ev.name, until: Date.now() + 5000 });
@@ -975,6 +1233,7 @@
   .ov{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:10;padding:16px}
   .dlg{background:var(--hc-bg);color:var(--hc-text);border-radius:26px;width:min(380px,100%);max-height:100%;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
   .dlg h3{margin:0;font-size:18px;font-weight:500}
+  .dlg>*{flex-shrink:0}
   .rxrow{display:flex;justify-content:space-between;gap:4px}
   .rxrow button{font-size:24px;width:44px;height:44px;border-radius:22px;border:none;background:var(--hc-chat)}
   .rxrow button.on{background:var(--hc-sel);outline:2px solid var(--hc-acc)}
@@ -1099,6 +1358,51 @@
   .tips li{margin-bottom:3px}
   details.tipbox{background:var(--hc-chat);border-radius:14px;padding:8px 12px;font-size:14px}
   details.tipbox summary{cursor:pointer;font-weight:500;min-height:28px;display:flex;align-items:center}
+  .pinbar{flex-shrink:0}
+  .pinb{display:flex;align-items:center;gap:10px;width:100%;border:none;background:var(--hc-panel);border-radius:18px;padding:6px 12px;text-align:left;min-height:46px;color:var(--hc-text)}
+  .pinb:hover{background:color-mix(in srgb,var(--hc-text) 7%,var(--hc-bg))}
+  .pinb svg{color:var(--hc-acc);flex-shrink:0}
+  .pinb .pt{display:flex;flex-direction:column;min-width:0;flex:1}
+  .pinb .pt b{font-size:12px;color:var(--hc-acc);font-weight:600}
+  .pinb .pt span{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pdots{display:flex;flex-direction:column;gap:3px}.pdots i{width:4px;height:10px;border-radius:2px;background:var(--hc-div)}.pdots i.on{background:var(--hc-acc)}
+  .mutei{display:inline-flex;color:var(--hc-sub);flex-shrink:0}
+  .badge.muted{background:color-mix(in srgb,var(--hc-sub) 70%,var(--hc-bg))}
+  .pollh,.reml{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--hc-bmeta);margin-bottom:2px}
+  .reml{color:#e65100}
+  .pq{font-weight:600}
+  .polls{display:flex;flex-direction:column;gap:6px;margin-top:6px;min-width:min(250px,62vw)}
+  .po{display:flex;align-items:flex-start;gap:9px;border:1px solid color-mix(in srgb,var(--hc-btext) 15%,transparent);background:transparent;border-radius:12px;padding:7px 10px;text-align:left;width:100%;color:inherit;font-size:14px}
+  .po:not(:disabled):hover{background:color-mix(in srgb,var(--hc-btext) 5%,transparent)}
+  .po:disabled{cursor:default}
+  .po.mine{border-color:var(--hc-acc)}
+  .po .pc{width:18px;height:18px;border-radius:50%;border:2px solid var(--hc-bmeta);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .po.multi .pc{border-radius:5px}
+  .po.mine .pc{background:var(--hc-acc);border-color:var(--hc-acc);color:var(--hc-on-acc)}
+  .po .pl{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .po .pr{display:flex;gap:8px}.po .pr span{flex:1;word-break:break-word}.po .pr b{font-size:12.5px;color:var(--hc-bmeta);font-weight:600}
+  .pbar{display:block;height:5px;border-radius:3px;background:color-mix(in srgb,var(--hc-btext) 10%,transparent);overflow:hidden}
+  .pbar i{display:block;height:100%;border-radius:3px;background:color-mix(in srgb,var(--hc-acc) 45%,var(--hc-bmeta))}
+  .pbar i.top{background:var(--hc-acc)}
+  .po small{font-size:11.5px;color:var(--hc-bmeta)}
+  .pf{font-size:12px;color:var(--hc-bmeta);margin-top:6px}
+  .whens{display:flex;flex-wrap:wrap;gap:6px}
+  .frow{display:flex;gap:8px;align-items:center}
+  .frow .inp{flex:1;min-width:0}
+  .frow .chk{flex-shrink:0}
+  .people{display:flex;flex-wrap:wrap;gap:6px}
+  .pchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--hc-div);cursor:pointer;font-size:14px}
+  .pchip input{accent-color:var(--c,var(--hc-acc));width:18px;height:18px;margin:0}
+  .pchip:has(input:checked){background:color-mix(in srgb,var(--c,var(--hc-acc)) 16%,transparent);border-color:var(--c,var(--hc-acc))}
+  .opts{display:flex;flex-direction:column;gap:6px}
+  .sch{display:flex;gap:10px;padding:10px 4px 6px;border-top:1px solid var(--hc-div);align-items:flex-start}
+  .sch>svg{color:var(--hc-acc);flex-shrink:0;margin-top:2px}
+  .sch .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .sch b{font-size:14px;font-weight:500}
+  .sch .snip{font-size:13.5px;color:var(--hc-sub);word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .sch .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .dlg h4{margin:4px 0 -4px;font-size:14px;font-weight:500}
+  .dlg .q{cursor:default}
   /* iPhone vergrößert die Seite, wenn ein Eingabefeld kleiner als 16 px ist – deshalb auf Touch-Geräten 16 px */
   @media (pointer:coarse){.composer textarea,.search input,.sp .bar2 input,.inp,.qr input,.adm select{font-size:16px}}
   `;
@@ -1243,6 +1547,7 @@
         </section>
         <section class="chat" data-drop="${T("Dateien hier ablegen")}">
           <div class="head chead"></div>
+          <div class="pinbar" hidden></div>
           <div class="msgs" aria-live="polite"></div>
           <button class="tolatest" data-a="latest" aria-label="${T("Zu den neuesten Nachrichten")}" title="${T("Zu den neuesten Nachrichten")}" hidden>${icon("down")}</button>
           <div class="bar replybar" hidden></div>
@@ -1270,6 +1575,7 @@
       this.$chips = $(".infochips");
       this.$search = $(".search input");
       this.$chead = $(".chead");
+      this.$pinbar = $(".pinbar");
       this.$msgs = $(".msgs");
       this.$reply = $(".replybar");
       this.$latest = $(".tolatest");
@@ -1514,9 +1820,11 @@
           return `<button class="item ${c.id === this._openId ? "sel" : ""}" data-a="open" data-id="${c.id}" role="listitem">
             ${withDot(avatar(c.name, c.picture, "c" + c.id, 44, c.is_system), this._isOnline(c))}
             <span class="txt"><span class="row"><span class="name">${esc(c.name)}</span>
-            <span class="time ${c.unread ? "new" : ""}">${fmtListTime(lm?.created_at || c.updated_at)}</span></span>
-            <span class="row"><span class="prev">${esc(pv || (c.is_group ? `${c.members.length} Mitglieder` : ""))}</span>
-            ${c.unread ? `<span class="badge">${c.unread}</span>` : ""}</span></span></button>`;
+            <span class="time ${c.unread && c.muted_until == null ? "new" : ""}">${fmtListTime(lm?.created_at || c.updated_at)}</span></span>
+            <span class="row"><span class="prev">${esc(pv || (c.is_group ? T("{n} Mitglieder", { n: c.members.length }) : ""))}</span>
+            ${c.muted_until != null ? `<span class="mutei" title="${esc(muteText(c.muted_until))}">${icon("mute", 16)}</span>` : ""}
+            ${c.pins?.length ? `<span class="mutei" title="${T("Angeheftet")}">${icon("tack", 15)}</span>` : ""}
+            ${c.unread ? `<span class="badge ${c.muted_until != null ? "muted" : ""}">${c.unread}</span>` : ""}</span></span></button>`;
         })
         .join("") + msgSearch;
     }
@@ -1564,6 +1872,7 @@
         this._anchor = null;
         this.$msgs.innerHTML = "";
         delete this.$chead.dataset.sig;
+        this._pinIdx = 0;
       }
       this._openId = id;
       this._layout();
@@ -1585,6 +1894,7 @@
         this.$chead.innerHTML = "";
         delete this.$chead.dataset.sig; // sonst bleibt der Kopf beim erneuten Öffnen desselben Chats leer
         this.$chead.style.display = "none";
+        this._renderPins(null);
         this.$msgs.innerHTML = `<div class="empty">${icon("chat", 48)}<div>${T("Wähle links einen Chat aus oder starte einen neuen.")}</div></div>`;
         this.$reply.hidden = true;
         return;
@@ -1601,14 +1911,16 @@
       }
       const menu = `<button class="ib" data-a="convmenu" aria-label="${T("Weitere Optionen")}">${icon("more")}</button>`;
       const online = this._isOnline(c);
-      const headSig = JSON.stringify([c.name, c.picture, sub, menu, others.length, online]);
+      const muted = c.muted_until != null ? ` <span class="mutei" title="${esc(muteText(c.muted_until))}">${icon("mute", 16)}</span>` : "";
+      const headSig = JSON.stringify([c.name, c.picture, sub, menu, others.length, online, muted]);
       if (this.$chead.dataset.sig !== headSig) {
         this.$chead.dataset.sig = headSig;
         this.$chead.innerHTML = `<button class="ib backbtn" data-a="back" aria-label="${T("Zurück")}">${icon("back")}</button>
           <button class="tap" data-a="convinfo" aria-label="${c.is_group && !c.is_system ? T("Gruppeninfo") : T("Info")}: ${esc(c.name)}">${withDot(avatar(c.name, c.picture, "c" + c.id, 44, c.is_system), online)}
-          <span class="ctitle"><span class="n">${esc(c.name)}</span>${sub}</span></button>
+          <span class="ctitle"><span class="n">${esc(c.name)}${muted}</span>${sub}</span></button>
           <button class="ib" data-a="search-conv" aria-label="${T("In diesem Chat suchen")}" title="${T("In diesem Chat suchen")}">${icon("search")}</button>${menu}`;
       }
+      this._renderPins(c);
       this._renderMessages(c);
       this._renderReplyBar();
       this._updatePrimary();
@@ -1641,7 +1953,7 @@
         }
         const out = m.sender_id === me;
         const read = out && others.length > 0 && others.every((o) => o.last_read >= m.id);
-        const sig = JSON.stringify([m.text, m.deleted, m.edited_at, m.reactions, m.attachment?.id, read, m.reply?.text, m.reply?.deleted, m.answer?.index, m.location?.ts, m.forwarded, m.important, c.members.length]);
+        const sig = JSON.stringify([m.text, m.deleted, m.edited_at, m.reactions, m.attachment?.id, read, m.reply?.text, m.reply?.deleted, m.answer?.index, m.location?.ts, m.forwarded, m.important, c.members.length, m.poll, m.ref, I18N.lang]);
         items.push({ key: "m" + m.id, sig, html: this._messageHtml(m, c, out, read) });
       }
       if (tailInfo) items.push({ key: "newer", sig: "", html: `<div class="day">${T("Neuere Nachrichten werden geladen …")}</div>` });
@@ -1796,6 +2108,8 @@
         inner += `<div class="del">${T("Diese Nachricht wurde gelöscht")}</div>`;
       } else {
         if (m.important) inner += `<div class="impl">${icon("alert", 14)}${T("Wichtig")}</div>`;
+        const remind = m.ref?.kind === "reminder" ? m.ref : null;
+        if (remind) inner += `<div class="reml">${icon("alarm", 14)}${T("Erinnerung")}</div>`;
         if (m.forwarded) inner += `<div class="fwd">${icon("forward", 14)}${T("Weitergeleitet")}</div>`;
         if (m.reply) {
           const rt = m.reply.deleted ? T("Gelöschte Nachricht") : m.reply.text || (m.reply.has_attachment ? T("Anhang") : "");
@@ -1813,7 +2127,10 @@
           inner += `<a class="loc" href="${esc(mapsLink(l))}" target="_blank" rel="noopener" aria-label="${T("Standort in Karten-App öffnen")}">${mapHtml(l, 240, 130)}<span class="lt"><b>📍 ${T("Standort")}</b><small>${l.acc ? `±${l.acc} m · ` : ""}${esc(fmtDateTime(l.ts))} · ${T("in Karten öffnen")}</small></span></a>`;
         }
         // Uhrzeit und Haken stehen wie im Messenger unten rechts im Text (wenn danach nichts mehr kommt)
-        if (m.text) inner += `<div class="t">${c.is_group ? this._markMentions(linkify(sysText(m)), c) : linkify(sysText(m))}${m.buttons?.length ? "" : "\u0000META\u0000"}</div>`;
+        const remindLink = remind && this._client.convs.has(remind.conversation_id) && remind.message_id;
+        if (m.poll) inner += this._pollHtml(m);
+        else if (m.text && remindLink) inner += `<div class="t">${linkify(m.text)}</div><div class="qbtns"><button class="qb" data-a="goto" data-c="${remind.conversation_id}" data-id="${remind.message_id}">${T("Zur Nachricht")}</button></div>`;
+        else if (m.text) inner += `<div class="t">${c.is_group ? this._markMentions(linkify(sysText(m)), c) : linkify(sysText(m))}${m.buttons?.length ? "" : "\u0000META\u0000"}</div>`;
         if (m.buttons?.length) {
           const ans = m.answer;
           inner += `<div class="qbtns">${m.buttons.map((t, i) => `<button class="qb ${ans && ans.index === i ? "on" : ""}" data-a="press" data-id="${m.id}" data-i="${i}"${m.confirms?.[i] ? ` data-c="${esc(m.confirms[i])}"` : ""} ${ans ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`;
@@ -1892,6 +2209,16 @@
           return;
         }
         case "view": return this._viewer(el.dataset.src);
+        case "vote": return this._vote(id, Number(el.dataset.i));
+        case "pollclose": return this._confirm(T("Umfrage beenden?"), T("Beenden"), () => this._ws({ type: "ha_chat/poll_close", message_id: id }), T("Danach kann niemand mehr abstimmen."));
+        case "goto": return this._jumpToMsg(Number(el.dataset.c), id);
+        case "pinbar": {
+          const c = this._client.convs.get(this._openId);
+          const n = c?.pins?.length || 0;
+          this._pinIdx = n ? ((this._pinIdx || 0) + 1) % n : 0;
+          this._jumpToMsg(this._openId, id);
+          return this._schedule();
+        }
         case "rxinfo": return this._reactionInfo(id);
         case "close": return this._closeLayer();
       }
@@ -1945,11 +2272,16 @@
       const mine = m.reactions?.find((r) => r.user_id === me)?.emoji;
       const own = m.sender_id === me;
       const rx = (this._client.info.reactions || []).map((e) => `<button class="${e === mine ? "on" : ""}" data-r="${esc(e)}" aria-label="${T("Reaktion")} ${esc(e)}">${esc(e)}</button>`).join("");
+      const conv = this._client.convs.get(this._openId);
+      const pinned = (conv?.pins || []).some((p) => p.id === id);
       this._dialog(
         `<div class="rxrow">${rx}</div>
          <button class="act" data-x="reply">${icon("reply")}${T("Antworten")}</button>
          <button class="act" data-x="forward">${icon("forward")}${T("Weiterleiten")}</button>
          ${m.text ? `<button class="act" data-x="copy">${icon("copy")}${T("Text kopieren")}</button>` : ""}
+         ${this._feat("pins") ? `<button class="act" data-x="pin">${icon("tack")}${pinned ? T("Nicht mehr anheften") : T("Anheften")}</button>` : ""}
+         ${this._feat("reminders") ? `<button class="act" data-x="remind">${icon("alarm")}${T("Erinnere mich")}</button>` : ""}
+         ${this._feat("fk_create") && m.text && !m.poll ? `<button class="act" data-x="cal">${icon("cal")}${T("Als Termin übernehmen")}</button>` : ""}
          ${own ? `<button class="act" data-x="info">${icon("info")}${T("Info: gelesen von …")}</button>` : ""}
          ${own && m.text ? `<button class="act" data-x="edit">${icon("edit")}${T("Bearbeiten")}</button>` : ""}
          <button class="act danger" data-x="hide">${icon("eyeoff")}${T("Für mich löschen")}</button>
@@ -1966,6 +2298,9 @@
             if (x === "copy") navigator.clipboard?.writeText(m.text).catch(() => {});
             if (x === "forward") this._forwardDialog(m);
             if (x === "info") this._readInfo(m);
+            if (x === "pin") this._ws({ type: "ha_chat/pin", message_id: id, pinned: !pinned }).then(() => this._toast(pinned ? T("Nicht mehr angeheftet") : T("Angeheftet"))).catch(() => {});
+            if (x === "remind") this._remindDialog(m);
+            if (x === "cal") this._calendarDialog(m);
             if (x === "hide") this._hideMessage(id);
             if (x === "delete") this._confirm(T("Nachricht für alle löschen?"), T("Löschen"), () => this._ws({ type: "ha_chat/delete", message_id: id }));
           });
@@ -2046,12 +2381,18 @@
       const creator = c.created_by === this._me();
       const mediaBtn = `<button class="act" data-x="media">${icon("grid")}${T("Medien, Dateien & Links")}</button>`;
       const clearBtn = `<button class="act" data-x="clear">${icon("eraser")}${T("Verlauf leeren")}</button>`;
+      const muted = c.muted_until != null;
+      const muteBtn = `<button class="act" data-x="mute">${icon(muted ? "bell" : "mute")}<span>${muted ? T("Stummschaltung ändern") : T("Stummschalten")}${muted ? `<small>${esc(muteText(c.muted_until))}</small>` : ""}</span></button>`;
+      const nSched = (this._client.scheduled || []).filter((s) => s.conversation_id === c.id && s.kind === "message").length;
+      const schedBtn = nSched ? `<button class="act" data-x="sched">${icon("clock")}${T("Geplante Nachrichten ({n})", { n: nSched })}</button>` : "";
       if (!c.is_group || c.is_system) {
-        this._dialog(`<h3>${esc(c.name)}</h3>${c.is_system ? "" : `<button class="act" data-x="info">${icon("info")}${T("Kontaktinfo")}</button>`}${mediaBtn}${clearBtn}${c.is_system ? "" : `<button class="act danger" data-x="delete">${icon("trash")}${T("Chat für beide löschen")}</button>`}<div class="btns"><button class="btn" data-a="close">${T("Schließen")}</button></div>`, (dlg) => {
+        this._dialog(`<h3>${esc(c.name)}</h3>${c.is_system ? "" : `<button class="act" data-x="info">${icon("info")}${T("Kontaktinfo")}</button>`}${mediaBtn}${muteBtn}${schedBtn}${clearBtn}${c.is_system ? "" : `<button class="act danger" data-x="delete">${icon("trash")}${T("Chat für beide löschen")}</button>`}<div class="btns"><button class="btn" data-a="close">${T("Schließen")}</button></div>`, (dlg) => {
           dlg.addEventListener("click", (e) => {
             const x = e.target.closest("[data-x]")?.dataset.x;
             if (x === "info") this._convInfo(c.id);
             if (x === "media") this._mediaPanel(c.id);
+            if (x === "mute") this._muteDialog(c);
+            if (x === "sched") this._scheduledPanel(c.id);
             if (x === "clear") this._clearHistory(c);
             if (x === "delete") this._confirm(T("Chat und alle Nachrichten löschen?"), T("Löschen"), () => this._ws({ type: "ha_chat/delete_conversation", conversation_id: c.id }), T("Der Chat wird für euch beide gelöscht."));
           });
@@ -2064,6 +2405,7 @@
          ${mediaBtn}
          <button class="act" data-x="members">${icon("people")}${T("Mitglieder ({n})", { n: c.members.length })}</button>
          <button class="act" data-x="add">${icon("plus")}${T("Mitglieder hinzufügen")}</button>
+         ${muteBtn}${schedBtn}
          ${clearBtn}
          <button class="act danger" data-x="leave">${icon("leave")}${T("Gruppe verlassen")}</button>
          ${creator ? `<button class="act danger" data-x="delete">${icon("trash")}${T("Gruppe löschen")}</button>` : ""}`,
@@ -2071,6 +2413,8 @@
           const x = e.target.closest("[data-x]")?.dataset.x;
           if (!x) return;
           if (x === "ginfo") this._groupInfo(c.id);
+          if (x === "mute") this._muteDialog(c);
+          if (x === "sched") this._scheduledPanel(c.id);
           if (x === "clear") this._clearHistory(c);
           if (x === "add") {
             const ids = c.members.map((m) => m.user_id);
@@ -2303,6 +2647,9 @@
          <button class="act" data-x="pick">${icon("camera")}${me.has_avatar ? T("Profilbild ändern") : T("Profilbild festlegen")}</button>
          ${me.has_avatar ? `<button class="act danger" data-x="remove">${icon("trash")}${T("Profilbild entfernen")}</button>` : ""}
          <label class="tog"><input type="checkbox" data-pres ${this._client.info.show_presence !== false ? "checked" : ""}><span>${T("Online-Status zeigen")}<small>${T("Andere sehen, ob du gerade online bist und wann du zuletzt online warst. Schaltest du das aus, siehst du auch den Status der anderen nicht.")}</small></span></label>
+         <button class="act" data-x="quiet">${icon("moon")}<span>${T("Ruhezeiten")}<small>${esc(quietText(this._client.info.quiet))}</small></span></button>
+         ${this._feat("agenda_personal") ? `<button class="act" data-x="agenda">${icon("cal")}<span>${T("Tagesübersicht")}<small>${esc(agendaText(this._client.info.agenda))}</small></span></button>` : ""}
+         ${this._feat("schedule") || this._feat("reminders") ? `<button class="act" data-x="sched">${icon("clock")}<span>${T("Geplant & Erinnerungen")}<small>${this._client.scheduled.length ? T("{n} ausstehend", { n: this._client.scheduled.length }) : T("Nichts geplant")}</small></span></button>` : ""}
          <button class="act" data-x="test">${icon("bell")}${T("Erreichbarkeit testen")}</button>
          ${this._client.info.is_admin ? `<button class="act" data-x="admin">${icon("db")}${T("Speicher & Geräte (Admin)")}</button>` : ""}
          <input type="file" accept="image/*" hidden>
@@ -2315,6 +2662,9 @@
             if (x === "remove") { this._closeLayer(); this._ws({ type: "ha_chat/remove_avatar" }).catch(() => {}); }
             if (x === "test") this._testPush();
             if (x === "admin") this._adminPanel("storage");
+            if (x === "quiet") this._quietDialog();
+            if (x === "agenda") this._agendaDialog();
+            if (x === "sched") this._scheduledPanel(null);
           });
           dlg.querySelector("[data-pres]").addEventListener("change", (e) => {
             const show = e.target.checked;
@@ -2708,6 +3058,8 @@
          <button class="act" data-x="gal">${icon("image")}${T("Fotos & Videos aus der Galerie")}</button>
          <button class="act" data-x="file">${icon("file")}${T("Datei")}</button>
          <button class="act" data-x="loc">${icon("pin")}${T("Standort senden")}</button>
+         ${this._feat("polls") ? `<button class="act" data-x="poll">${icon("poll")}${T("Umfrage")}</button>` : ""}
+         ${this._feat("schedule") ? `<button class="act" data-x="later">${icon("clock")}<span>${T("Später senden")}<small>${T("Text jetzt schreiben, zu einer gewählten Zeit senden")}</small></span></button>` : ""}
          <button class="act ${this._important ? "on" : ""}" data-x="prio">${icon("alert")}<span>${this._important ? T("Höchste Priorität ausschalten") : T("Mit höchster Priorität senden")}<small>${T("Für Dringendes: kommt auch bei „Nicht stören“ an")}</small></span></button>
          <div class="btns"><button class="btn" data-a="close">${T("Abbrechen")}</button></div>`,
         (dlg) => dlg.addEventListener("click", (e) => {
@@ -2718,6 +3070,8 @@
           if (x === "gal") this.$gin.click();
           if (x === "file") this.$fin.click();
           if (x === "loc") this._locationFlow();
+          if (x === "poll") this._pollDialog();
+          if (x === "later") this._scheduleDialog();
           if (x === "prio") { this._setImportant(!this._important); if (this._important) this.$ta.focus(); }
         })
       );
@@ -2786,6 +3140,340 @@
       el.textContent = text;
       this._wrap.appendChild(el);
       setTimeout(() => el.remove(), 2500);
+    }
+
+    // --------------------------------------------------------- 2.1.0: Stummschalten, Anheften, Umfragen, Geplant, Kalender
+    _feat(k) {
+      return !!this._client.info?.features?.[k];
+    }
+
+    _muteDialog(c) {
+      const muted = c.muted_until != null;
+      const opt = (d, label) => `<button class="act" data-d="${d}">${icon(d === "off" ? "bell" : "mute")}<span>${label}</span></button>`;
+      this._dialog(
+        `<h3>${esc(T("„{name}“ stummschalten", { name: c.name }))}</h3>
+         <div class="sub2">${T("Keine Push-Benachrichtigungen für diesen Chat. Nachrichten kommen weiter an und zählen als ungelesen. Nachrichten mit höchster Priorität kommen trotzdem durch.")}</div>
+         ${muted ? `<div class="sub2"><b>${esc(muteText(c.muted_until))}</b></div>` : ""}
+         ${opt("8h", T("8 Stunden"))}${opt("1w", T("1 Woche"))}${opt("always", T("Immer"))}
+         ${muted ? opt("off", T("Stummschaltung aufheben")) : ""}
+         <div class="btns"><button class="btn" data-a="close">${T("Abbrechen")}</button></div>`,
+        (dlg) => dlg.addEventListener("click", (e) => {
+          const d = e.target.closest("[data-d]")?.dataset.d;
+          if (!d) return;
+          this._closeLayer();
+          this._ws({ type: "ha_chat/mute", conversation_id: c.id, duration: d })
+            .then(() => this._toast(d === "off" ? T("Stummschaltung aufgehoben") : T("Chat stummgeschaltet")))
+            .catch(() => {});
+        })
+      );
+    }
+
+    // Angeheftete Nachrichten: Leiste unter dem Kopf, Tippen springt hin und wechselt zur nächsten
+    _renderPins(c) {
+      const bar = this.$pinbar;
+      const pins = (c && this._feat("pins") && c.pins) || [];
+      if (!pins.length) {
+        bar.hidden = true;
+        bar.innerHTML = "";
+        delete bar.dataset.sig;
+        delete bar.dataset.key;
+        return;
+      }
+      // Neue oder gelöste Anheftung: wieder mit der neuesten beginnen
+      const key = pins.map((x) => x.id).join(",");
+      if (bar.dataset.key !== key) { bar.dataset.key = key; this._pinIdx = 0; }
+      const idx = Math.min(this._pinIdx || 0, pins.length - 1);
+      const p = pins[pins.length - 1 - idx]; // neueste zuerst
+      const sig = JSON.stringify([pins, idx]);
+      bar.hidden = false;
+      if (bar.dataset.sig === sig) return;
+      bar.dataset.sig = sig;
+      const label = pins.length > 1 ? T("Angeheftet ({i}/{n})", { i: idx + 1, n: pins.length }) : T("Angeheftet");
+      bar.innerHTML = `<button class="pinb" data-a="pinbar" data-id="${p.id}" aria-label="${esc(label)}: ${esc(pinText(p))}">${icon("tack", 18)}<span class="pt"><b>${esc(label)}</b><span>${esc(pinText(p))}</span></span>${pins.length > 1 ? `<span class="pdots">${pins.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("")}</span>` : ""}</button>`;
+    }
+
+    _jumpToMsg(convId, msgId) {
+      const t = this.$msgs.querySelector(`.m[data-id="${msgId}"]`);
+      if (t && this._openId === convId) {
+        this._centerMsg(t, true);
+        t.classList.remove("flash");
+        void t.offsetWidth;
+        t.classList.add("flash");
+        return;
+      }
+      this._openAt(convId, msgId);
+    }
+
+    _pollHtml(m) {
+      const p = m.poll;
+      const max = Math.max(0, ...p.options.map((o) => o.count));
+      const base = Math.max(1, p.voters);
+      let h = `<div class="pollh">${icon("poll", 14)}${T("Umfrage")}${p.multiple ? " · " + T("Mehrfachauswahl") : ""}${p.anonymous ? " · " + T("anonym") : ""}</div>`;
+      h += `<div class="t pq">${linkify(m.text)}</div><div class="polls">`;
+      h += p.options.map((o, i) => `<button class="po ${o.mine ? "mine" : ""} ${p.multiple ? "multi" : ""}" data-a="vote" data-id="${m.id}" data-i="${i}" ${p.closed ? "disabled" : ""} aria-pressed="${o.mine ? "true" : "false"}">
+          <span class="pc">${o.mine ? icon("check", 12) : ""}</span>
+          <span class="pl"><span class="pr"><span>${esc(o.title)}</span><b>${o.count}</b></span>
+          <span class="pbar"><i class="${o.count && o.count === max ? "top" : ""}" style="width:${Math.round((o.count * 100) / base)}%"></i></span>
+          ${!p.anonymous && o.voters.length ? `<small>${esc(o.voters.join(", "))}</small>` : ""}</span></button>`).join("");
+      h += `</div><div class="pf">${p.voters ? (p.voters === 1 ? T("1 Person hat abgestimmt") : T("{n} Personen haben abgestimmt", { n: p.voters })) : T("Noch keine Stimmen")}${p.closed ? " · <b>" + T("beendet") + "</b>" : p.closes_at ? " · " + esc(T("endet {when}", { when: fmtWhen(p.closes_at) })) : ""}</div>`;
+      if (p.can_close) h += `<div class="qbtns"><button class="qb" data-a="pollclose" data-id="${m.id}">${T("Umfrage beenden")}</button></div>`;
+      return h;
+    }
+
+    _vote(id, i) {
+      const m = this._findMsg(id);
+      if (!m?.poll || m.poll.closed) return;
+      let sel = m.poll.options.map((o, k) => (o.mine ? k : -1)).filter((k) => k >= 0);
+      if (m.poll.multiple) sel = sel.includes(i) ? sel.filter((k) => k !== i) : [...sel, i];
+      else sel = sel.includes(i) ? [] : [i];
+      this._ws({ type: "ha_chat/poll_vote", message_id: id, options: sel }).catch(() => {});
+    }
+
+    _pollDialog() {
+      const c = this._client.convs.get(this._openId);
+      if (!c) return;
+      const optHtml = (v = "") => `<input class="inp popt" maxlength="100" placeholder="${T("Antwort")}" value="${esc(v)}">`;
+      this._dialog(
+        `<h3>${T("Umfrage erstellen")}</h3>
+         <input class="inp pqst" maxlength="300" placeholder="${T("Frage")}">
+         <div class="opts">${optHtml()}${optHtml()}</div>
+         <label class="tog"><input type="checkbox" data-multi><span>${T("Mehrere Antworten erlauben")}</span></label>
+         <label class="tog"><input type="checkbox" data-anon><span>${T("Anonym")}<small>${T("Man sieht nur die Anzahl der Stimmen, nicht wer wofür gestimmt hat.")}</small></span></label>
+         <label class="tog"><input type="checkbox" data-end><span>${T("Automatisch beenden")}</span></label>
+         <div class="endbox" hidden>${whenHtml(Date.now() / 1000 + 86400)}</div>
+         <div class="btns"><button class="btn" data-a="close">${T("Abbrechen")}</button><button class="btn p" data-ok>${T("Erstellen")}</button></div>`,
+        (dlg) => {
+          const opts = dlg.querySelector(".opts");
+          bindWhen(dlg);
+          // Wie im Messenger: Wer in die letzte Antwort schreibt, bekommt automatisch eine neue Zeile
+          opts.addEventListener("input", () => {
+            const all = [...opts.querySelectorAll(".popt")];
+            if (all[all.length - 1].value.trim() && all.length < 10) opts.insertAdjacentHTML("beforeend", optHtml());
+          });
+          dlg.querySelector("[data-end]").addEventListener("change", (e) => (dlg.querySelector(".endbox").hidden = !e.target.checked));
+          dlg.querySelector("[data-ok]").addEventListener("click", async () => {
+            const q = dlg.querySelector(".pqst");
+            const options = [...opts.querySelectorAll(".popt")].map((i) => i.value.trim()).filter(Boolean);
+            if (!q.value.trim()) { q.focus(); return; }
+            if (options.length < 2) { this._error(new Error(T("Bitte mindestens 2 Antworten angeben"))); return; }
+            const msg = {
+              type: "ha_chat/poll_create", conversation_id: c.id, question: q.value.trim(), options,
+              multiple: dlg.querySelector("[data-multi]").checked, anonymous: dlg.querySelector("[data-anon]").checked,
+            };
+            if (dlg.querySelector("[data-end]").checked) {
+              const due = this._whenValue(dlg);
+              if (!due) return;
+              msg.closes_at = due;
+            }
+            this._forceBottom = true;
+            try { await this._ws(msg); this._closeLayer(); } catch (e) { /* Meldung kommt aus _ws */ }
+          });
+        }
+      );
+    }
+
+    _whenValue(dlg) {
+      const v = dlg.querySelector(".wdt")?.value;
+      const t = v ? new Date(v).getTime() / 1000 : NaN;
+      if (!Number.isFinite(t)) { this._error(new Error(T("Bitte Datum und Uhrzeit wählen"))); return null; }
+      if (t <= Date.now() / 1000) { this._error(new Error(T("Der Zeitpunkt liegt in der Vergangenheit"))); return null; }
+      return t;
+    }
+
+    _scheduleDialog() {
+      const c = this._client.convs.get(this._openId);
+      if (!c) return;
+      const text = this.$ta.value.trim();
+      const important = !!this._important;
+      this._dialog(
+        `<h3>${T("Später senden")}</h3>
+         <div class="sub2">${esc(T("An „{name}“", { name: c.name }))}${important ? " · " + T("Höchste Priorität") : ""}</div>
+         <textarea class="inp stext" maxlength="4000" placeholder="${T("Nachricht schreiben")}">${esc(text)}</textarea>
+         ${whenHtml()}
+         <div class="btns"><button class="btn" data-a="close">${T("Abbrechen")}</button><button class="btn p" data-ok>${T("Planen")}</button></div>`,
+        (dlg) => {
+          bindWhen(dlg);
+          const ta = dlg.querySelector(".stext");
+          if (!text) setTimeout(() => ta.focus(), 0);
+          dlg.querySelector("[data-ok]").addEventListener("click", async () => {
+            const t = ta.value.trim();
+            if (!t) { ta.focus(); return; }
+            const due = this._whenValue(dlg);
+            if (!due) return;
+            try {
+              await this._ws({ type: "ha_chat/schedule", conversation_id: c.id, text: t, due, important });
+            } catch (e) { return; }
+            this._closeLayer();
+            if (this.$ta.value.trim() === text) { this.$ta.value = ""; this._autosize(); this._updatePrimary(); }
+            if (important) this._setImportant(false);
+            this._toast(T("Geplant: {when}", { when: fmtWhen(due) }));
+          });
+        }
+      );
+    }
+
+    _remindDialog(m) {
+      this._dialog(
+        `<h3>${T("Erinnere mich")}</h3>
+         <div class="sub2">${T("Zur gewählten Zeit kommt eine Erinnerung in deinen Kanal „Home – Messages“ – auch während deiner Ruhezeit.")}</div>
+         <div class="q"><b>${esc(m.sender_name)}</b><span>${esc(preview(m))}</span></div>
+         ${whenHtml()}
+         <div class="btns"><button class="btn" data-a="close">${T("Abbrechen")}</button><button class="btn p" data-ok>${T("Erinnern")}</button></div>`,
+        (dlg) => {
+          bindWhen(dlg);
+          dlg.querySelector("[data-ok]").addEventListener("click", async () => {
+            const due = this._whenValue(dlg);
+            if (!due) return;
+            try { await this._ws({ type: "ha_chat/remind", message_id: m.id, due }); } catch (e) { return; }
+            this._closeLayer();
+            this._toast(T("Erinnerung: {when}", { when: fmtWhen(due) }));
+          });
+        }
+      );
+    }
+
+    _scheduledPanel(convId = null) {
+      const items = (this._client.scheduled || []).filter((s) => !convId || (s.conversation_id === convId && s.kind === "message"));
+      const row = (s) => `<div class="sch">${icon(s.kind === "reminder" ? "alarm" : "clock")}
+          <span class="txt"><b>${esc(s.kind === "reminder" ? T("Erinnerung · {name}", { name: s.conversation_name }) : T("An {name}", { name: s.conversation_name }))}${s.important ? " ❗" : ""}</b>
+          <span class="mst">${esc(fmtWhen(s.due))}</span><span class="snip">${esc(s.text)}</span>
+          <span class="acts">${s.kind === "message" ? `<button class="chipb" data-send="${s.id}">${T("Jetzt senden")}</button>` : `<button class="chipb" data-goto="${s.id}">${T("Zur Nachricht")}</button>`}<button class="chipb danger" data-del="${s.id}">${s.kind === "message" ? T("Nicht senden") : T("Löschen")}</button></span></span></div>`;
+      this._dialog(
+        `<h3>${convId ? T("Geplante Nachrichten") : T("Geplant & Erinnerungen")}</h3>
+         ${items.length ? items.map(row).join("") : `<div class="sub2">${T("Nichts geplant. Eine Nachricht planst du über die Büroklammer → „Später senden“, eine Erinnerung über eine Nachricht → „Erinnere mich“.")}</div>`}
+         <div class="btns"><button class="btn" data-a="close">${T("Schließen")}</button></div>`,
+        (dlg) => dlg.addEventListener("click", async (e) => {
+          const b = e.target.closest("[data-send],[data-del],[data-goto]");
+          if (!b) return;
+          const id = Number(b.dataset.send || b.dataset.del || b.dataset.goto);
+          const s = items.find((x) => x.id === id);
+          if (b.dataset.goto) {
+            this._closeLayer();
+            if (s?.conversation_id && s.message_id) this._openAt(s.conversation_id, s.message_id);
+            return;
+          }
+          b.disabled = true;
+          try {
+            await this._ws(b.dataset.send ? { type: "ha_chat/scheduled_send", schedule_id: id } : { type: "ha_chat/scheduled_delete", schedule_id: id });
+            await this._client.loadScheduled();
+            this._toast(b.dataset.send ? T("Gesendet") : T("Entfernt"));
+            this._scheduledPanel(convId);
+          } catch (err) { b.disabled = false; }
+        })
+      );
+    }
+
+    _quietDialog() {
+      const q = this._client.info.quiet || { mode: "default", start: "22:00", end: "07:00", default: { enabled: false } };
+      const def = q.default?.enabled ? T("{start}–{end} Uhr", { start: q.default.start, end: q.default.end }) : T("ausgeschaltet");
+      const radio = (v, label, sub) => `<label class="tog"><input type="radio" name="qm" value="${v}" ${q.mode === v ? "checked" : ""}><span>${label}${sub ? `<small>${sub}</small>` : ""}</span></label>`;
+      this._dialog(
+        `<h3>${T("Ruhezeiten")}</h3>
+         <div class="sub2">${T("In der Ruhezeit bekommst du keine Push-Benachrichtigungen, danach eine Zusammenfassung. Nachrichten mit höchster Priorität und deine Erinnerungen kommen immer durch.")}</div>
+         ${radio("default", T("Vorgabe des Administrators"), esc(def))}
+         ${radio("on", T("Eigene Ruhezeit"))}
+         <div class="frow"><input type="time" class="inp" data-s value="${esc(q.start)}" aria-label="${T("Beginn")}"><span>–</span><input type="time" class="inp" data-e value="${esc(q.end)}" aria-label="${T("Ende")}"></div>
+         ${radio("off", T("Keine Ruhezeit"))}
+         <div class="btns"><button class="btn" data-a="close">${T("Abbrechen")}</button><button class="btn p" data-ok>${T("Speichern")}</button></div>`,
+        (dlg) => {
+          const s = dlg.querySelector("[data-s]"), e = dlg.querySelector("[data-e]");
+          const sync = () => { const on = dlg.querySelector("input[name=qm]:checked")?.value === "on"; s.disabled = e.disabled = !on; };
+          dlg.addEventListener("change", sync);
+          sync();
+          dlg.querySelector("[data-ok]").addEventListener("click", async () => {
+            const mode = dlg.querySelector("input[name=qm]:checked")?.value || "default";
+            const msg = { type: "ha_chat/set_quiet", mode };
+            if (mode === "on") { msg.start = s.value; msg.end = e.value; }
+            try { this._client.info.quiet = await this._ws(msg); } catch (err) { return; }
+            this._closeLayer();
+            this._toast(T("Ruhezeiten gespeichert"));
+          });
+        }
+      );
+    }
+
+    async _agendaDialog() {
+      const a = this._client.info.agenda || { enabled: false, time: "07:00", calendars: [] };
+      let cals = [];
+      try { cals = await this._client.ws({ type: "ha_chat/calendars" }); } catch (e) { /* leer */ }
+      this._dialog(
+        `<h3>${T("Tagesübersicht")}</h3>
+         <div class="sub2">${T("Jeden Morgen deine Termine des Tages als Nachricht in „Home – Messages“. An Tagen ohne Termine kommt je nach Einstellung des Administrators nichts.")}</div>
+         <label class="tog"><input type="checkbox" data-en ${a.enabled ? "checked" : ""}><span>${T("Tagesübersicht senden")}</span></label>
+         <div class="frow"><span>${T("Uhrzeit")}</span><input type="time" class="inp" data-t value="${esc(a.time)}"></div>
+         <h4>${T("Kalender")}</h4>
+         ${cals.length ? cals.map((c) => `<label class="chk"><input type="checkbox" value="${esc(c.entity_id)}" ${a.calendars.includes(c.entity_id) ? "checked" : ""}><span>${esc(c.name)}</span></label>`).join("") : `<div class="sub2">${T("Keine Kalender gefunden.")}</div>`}
+         <div class="btns"><button class="btn" data-a="close">${T("Abbrechen")}</button><button class="btn p" data-ok>${T("Speichern")}</button></div>`,
+        (dlg) => dlg.querySelector("[data-ok]").addEventListener("click", async () => {
+          const calendars = [...dlg.querySelectorAll(".chk input:checked")].map((i) => i.value);
+          const enabled = dlg.querySelector("[data-en]").checked;
+          if (enabled && !calendars.length) { this._error(new Error(T("Bitte mindestens einen Kalender wählen"))); return; }
+          try {
+            this._client.info.agenda = await this._ws({ type: "ha_chat/set_agenda", enabled, time: dlg.querySelector("[data-t]").value || "07:00", calendars });
+          } catch (e) { return; }
+          this._closeLayer();
+          this._toast(T("Tagesübersicht gespeichert"));
+        })
+      );
+    }
+
+    // „Als Termin übernehmen“: Termin im Familienkalender anlegen (dessen Rechte gelten)
+    async _calendarDialog(m) {
+      let cfg;
+      try { cfg = await this._client.ws({ type: "familienkalender/config" }); } catch (e) {
+        this._error(new Error(T("Der Familienkalender ist nicht erreichbar.")));
+        return;
+      }
+      if (!cfg?.permissions?.write) {
+        this._dialog(`<h3>${T("Als Termin übernehmen")}</h3><div class="sub2">${T("Du darfst im Familienkalender keine Termine anlegen. Bitte wende dich an den Administrator.")}</div><div class="btns"><button class="btn" data-a="close">OK</button></div>`);
+        return;
+      }
+      const g = parseWhen(m.text);
+      const people = (cfg.users || []).filter((u) => u.active !== false);
+      const myName = (this._client.me().name || "").trim().toLowerCase();
+      const pre = people.filter((u) => { const n = (u.name || "").trim().toLowerCase(); return n && (n === myName || n.split(" ")[0] === myName.split(" ")[0]); }).map((u) => u.id);
+      const start = g.time || "09:00";
+      const end = addHour(start);
+      this._dialog(
+        `<h3>${T("Als Termin übernehmen")}</h3>
+         <input class="inp" data-title maxlength="200" value="${esc(g.title)}" placeholder="${T("Titel")}" aria-label="${T("Titel")}">
+         <div class="frow"><input type="date" class="inp" data-date value="${esc(isoDate(g.date))}" aria-label="${T("Datum")}"><label class="chk"><input type="checkbox" data-allday ${g.time ? "" : "checked"}>${T("Ganztägig")}</label></div>
+         <div class="frow" data-times><input type="time" class="inp" data-start value="${esc(start)}" aria-label="${T("Beginn")}"><span>–</span><input type="time" class="inp" data-end value="${esc(end)}" aria-label="${T("Ende")}"></div>
+         <h4>${T("Für wen?")}</h4>
+         <div class="people">${people.map((u) => `<label class="pchip" style="--c:${esc(u.color || colorFor(u.id))}"><input type="checkbox" value="${esc(u.id)}" ${pre.includes(u.id) ? "checked" : ""}><span>${esc(u.name)}</span></label>`).join("") || `<span class="sub2">${T("Im Familienkalender sind keine Personen angelegt.")}</span>`}</div>
+         <div class="sub2">${T("Die Nachricht wird als Notiz zum Termin übernommen.")}</div>
+         <div class="btns"><button class="btn" data-a="close">${T("Abbrechen")}</button><button class="btn p" data-ok>${T("Eintragen")}</button></div>`,
+        (dlg) => {
+          const allday = dlg.querySelector("[data-allday]");
+          const times = dlg.querySelector("[data-times]");
+          const sync = () => (times.hidden = allday.checked);
+          allday.addEventListener("change", sync);
+          sync();
+          const st = dlg.querySelector("[data-start]"), en = dlg.querySelector("[data-end]");
+          st.addEventListener("change", () => { if (st.value && (!en.value || en.value <= st.value)) en.value = addHour(st.value); });
+          dlg.querySelector("[data-ok]").addEventListener("click", async () => {
+            const title = dlg.querySelector("[data-title]").value.trim();
+            const date = dlg.querySelector("[data-date]").value;
+            const users = [...dlg.querySelectorAll(".pchip input:checked")].map((i) => i.value);
+            if (!title) { dlg.querySelector("[data-title]").focus(); return; }
+            if (!date) { this._error(new Error(T("Bitte ein Datum wählen"))); return; }
+            if (!users.length) { this._error(new Error(T("Bitte mindestens eine Person auswählen"))); return; }
+            const ev = { title, users, all_day: allday.checked, reminders: cfg.defaults?.reminders || [], location: "", description: m.text };
+            if (allday.checked) {
+              ev.start = date;
+              ev.end = isoDate(new Date(new Date(date + "T12:00").getTime() + 86400000));
+            } else {
+              const s = st.value || "09:00";
+              const e = en.value && en.value > s ? en.value : addHour(s);
+              ev.start = `${date}T${s}:00`;
+              ev.end = `${date}T${e}:00`;
+            }
+            try { await this._ws({ type: "familienkalender/create", event: ev }); } catch (e) { return; }
+            this._closeLayer();
+            this._toast(T("Termin im Familienkalender eingetragen"));
+          });
+        }
+      );
     }
 
     // --------------------------------------------------------- Weiterleiten & Info

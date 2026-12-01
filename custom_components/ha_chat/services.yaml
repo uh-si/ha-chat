@@ -36,3 +36,8 @@ send_message:
       default: false
       selector:
         boolean:
+    poll:
+      required: false
+      example: '{"options": ["Pizza", "Pasta", "Salat"], "multiple": false, "anonymous": false, "duration": 120}'
+      selector:
+        object:

@@ -1,5 +1,39 @@
 # Changelog / Änderungsprotokoll
 
+## 2.1.0 – 01.12.2026
+
+### Neu: Stummschalten und Ruhezeiten
+- Jeder Chat lässt sich für 8 Stunden, 1 Woche oder immer stummschalten (Chat-Menü). Stumme Chats schicken keine Push-Benachrichtigungen; in der Chatliste sind sie mit einem durchgestrichenen Glöckchen und einer grauen Zahl gekennzeichnet.
+- Ruhezeiten: Jeder stellt im Profil seine eigene Ruhezeit ein oder übernimmt die Vorgabe des Administrators (Optionen der Integration). Während der Ruhezeit kommen keine Pushs, danach genau eine Zusammenfassung („5 neue Nachrichten in 2 Chats“) – nur mit dem, was noch ungelesen ist. Stumme Chats bleiben ganz still.
+- Nachrichten mit höchster Priorität kommen immer durch, eigene Erinnerungen auch während der Ruhezeit.
+
+### Neu: Anheften
+- Bis zu 3 Nachrichten je Chat anheften (Nachricht antippen -> „Anheften“). Sie stehen für alle in einer Leiste oben im Chat; Tippen springt zur Nachricht und zeigt die nächste.
+
+### Neu: Umfragen
+- Büroklammer -> „Umfrage“: Frage, 2 bis 10 Antworten, auf Wunsch Mehrfachauswahl, anonym und automatisches Ende. Live-Ergebnis mit Balken und Namen; Stimme ändern oder zurückziehen.
+- Auch aus Automationen: Dienst ha_chat.send_message mit dem neuen Feld „poll“. Neue Ereignisse ha_chat_poll_vote und ha_chat_poll_closed (mit Ergebnis und Gewinner).
+
+### Neu: Später senden und Erinnerungen
+- Büroklammer -> „Später senden“: Nachricht zu einer gewählten Zeit senden lassen (Schnellwahl „In 1 Stunde“, „Morgen 08:00“ … oder frei). Home Assistant sendet sie, auch wenn das Handy aus ist.
+- Nachricht antippen -> „Erinnere mich“: Erinnerung im eigenen Kanal „Home – Messages“ mit Push „⏰ Erinnerung“ und Sprung zur ursprünglichen Nachricht.
+- Profil -> „Geplant & Erinnerungen“: alles Ausstehende ansehen, sofort senden oder löschen.
+
+### Neu: Familienkalender
+- Nachricht antippen -> „Als Termin übernehmen“: Datum und Uhrzeit werden aus dem Text erkannt („Do. um 19:30“, „morgen“, „12.3.“, „15 Uhr“ …), Personen wählbar. Es gelten die Rechte des Familienkalenders. Erscheint nur, wenn der Familienkalender installiert ist.
+- Tagesübersicht: Jeden Morgen die Termine des Tages als Nachricht – im Kanal „Home“ (Kalender und Uhrzeit legt der Administrator fest) und/oder persönlich in „Home – Messages“ (im Profil). Gleiche Termine aus mehreren Kalendern erscheinen nur einmal. Funktioniert mit jedem Kalender.
+
+### Neu: Sensoren
+- Je Chat-Benutzer ein Sensor mit den ungelesenen Nachrichten (Attribute: je Chat, stumm, Ruhezeit aktiv, neueste Nachricht; der Text nur auf Wunsch) – für Dashboards und Automationen.
+
+### Neu: Optionen der Integration
+- Eingeklappte Abschnitte „Funktionen“, „Ruhezeiten“, „Sensoren“ und „Tagesübersicht aus dem Kalender“. Jede neue Funktion lässt sich einzeln abschalten.
+
+### Außerdem
+- Anleitung um die neuen Kapitel erweitert, neue Vorschaubilder für GitHub.
+- „{n} Mitglieder“ in der Chatliste jetzt auch auf Englisch.
+- Dialoge auf kleinen Bildschirmen: Inhalte werden nicht mehr zusammengedrückt.
+
 ## 2.0.0 – 26.11.2026
 
 ### Neu: Mehrsprachig (Deutsch und Englisch)

@@ -1,13 +1,60 @@
 """Konstanten für HA Chat."""
 
 DOMAIN = "ha_chat"
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 
 CONF_USERS = "users"
 CONF_RETENTION_DAYS = "retention_days"
 CONF_PUSH = "push_enabled"
 CONF_DASHBOARD_PATH = "dashboard_path"
 CONF_EVENTS = "fire_events"
+
+# Funktionen (2.1.0) – alle in den Optionen der Integration abschaltbar
+CONF_PINS = "pins_enabled"
+CONF_POLLS = "polls_enabled"
+CONF_SCHEDULE = "schedule_enabled"          # „Später senden“
+CONF_REMINDERS = "reminders_enabled"        # „Erinnere mich“
+CONF_FK_CREATE = "calendar_from_message"    # „Als Termin übernehmen“ (Familienkalender)
+# Ruhezeiten: Vorgabe für alle, die keine eigenen eingestellt haben
+CONF_QUIET_ENABLED = "quiet_enabled"
+CONF_QUIET_START = "quiet_start"
+CONF_QUIET_END = "quiet_end"
+# Sensoren
+CONF_SENSORS = "sensors_enabled"
+CONF_SENSOR_TEXT = "sensors_show_text"
+# Tagesübersicht aus dem Kalender
+CONF_AGENDA_HOME = "agenda_home"
+CONF_AGENDA_TIME = "agenda_time"
+CONF_AGENDA_CALENDARS = "agenda_calendars"
+CONF_AGENDA_PERSONAL = "agenda_personal"
+CONF_AGENDA_SKIP_EMPTY = "agenda_skip_empty"
+
+DEFAULTS = {
+    CONF_PINS: True,
+    CONF_POLLS: True,
+    CONF_SCHEDULE: True,
+    CONF_REMINDERS: True,
+    CONF_FK_CREATE: True,
+    CONF_QUIET_ENABLED: False,
+    CONF_QUIET_START: "22:00",
+    CONF_QUIET_END: "07:00",
+    CONF_SENSORS: True,
+    CONF_SENSOR_TEXT: False,
+    CONF_AGENDA_HOME: False,
+    CONF_AGENDA_TIME: "07:00",
+    CONF_AGENDA_CALENDARS: [],
+    CONF_AGENDA_PERSONAL: True,
+    CONF_AGENDA_SKIP_EMPTY: True,
+}
+
+MAX_PINS = 3
+MAX_POLL_OPTIONS = 10
+MAX_SCHEDULED_PER_USER = 50
+FK_DOMAIN = "familienkalender"
+SIGNAL_UNREAD = "ha_chat_unread_changed"
+SIGNAL_USERS = "ha_chat_users_changed"
+EVENT_POLL_VOTE = "ha_chat_poll_vote"
+EVENT_POLL_CLOSED = "ha_chat_poll_closed"
 
 EVENT_MESSAGE = "ha_chat_message"
 EVENT_BUTTON = "ha_chat_button"

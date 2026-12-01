@@ -79,6 +79,9 @@ def async_register(hass: HomeAssistant) -> None:
         ws_set_presence, ws_storage, ws_storage_action, ws_devices, ws_test_push,
         ws_view_path,
         ws_set_language,
+        ws_mute, ws_set_quiet, ws_pin, ws_poll_create, ws_poll_vote, ws_poll_close,
+        ws_schedule, ws_remind, ws_scheduled, ws_scheduled_delete, ws_scheduled_send,
+        ws_calendars, ws_set_agenda,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -96,6 +99,9 @@ async def ws_info(hass, connection, msg):
         result["is_admin"] = bool(connection.user.is_admin)
         result["show_presence"] = manager.show_presence(uid)
         result["presence"] = manager.presence_view(uid)
+        result["features"] = manager.features()
+        result["quiet"] = manager.quiet_view(uid)
+        result["agenda"] = manager.agenda_view(uid)
     connection.send_result(msg["id"], result)
 
 
@@ -503,3 +509,160 @@ async def ws_view_path(hass, connection, msg, manager):
     """Die Karte meldet ihr Dashboard – Ziel für den Sprung aus der Push."""
     ok = await manager.async_set_view_path(connection.user.id, msg["kind"], msg["path"])
     connection.send_result(msg["id"], {"stored": ok})
+
+
+# ------------------------------------------------------------ ab 2.1.0
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/mute",
+    vol.Required("conversation_id"): int,
+    vol.Required("duration"): vol.In(["8h", "1w", "always", "off"]),
+})
+@websocket_api.async_response
+@_guarded
+async def ws_mute(hass, connection, msg, manager):
+    until = await manager.async_mute(connection.user.id, msg["conversation_id"], msg["duration"])
+    connection.send_result(msg["id"], {"muted_until": until})
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/set_quiet",
+    vol.Required("mode"): vol.In(["default", "off", "on"]),
+    vol.Optional("start"): vol.Any(None, vol.All(str, vol.Length(max=8))),
+    vol.Optional("end"): vol.Any(None, vol.All(str, vol.Length(max=8))),
+})
+@websocket_api.async_response
+@_guarded
+async def ws_set_quiet(hass, connection, msg, manager):
+    view = await manager.async_set_quiet(connection.user.id, msg["mode"], msg.get("start"), msg.get("end"))
+    connection.send_result(msg["id"], view)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/pin",
+    vol.Required("message_id"): int,
+    vol.Optional("pinned", default=True): bool,
+})
+@websocket_api.async_response
+@_guarded
+async def ws_pin(hass, connection, msg, manager):
+    await manager.async_pin(connection.user.id, msg["message_id"], msg["pinned"])
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/poll_create",
+    vol.Required("conversation_id"): int,
+    vol.Required("question"): vol.All(str, vol.Length(max=1000)),
+    vol.Required("options"): vol.All([vol.All(str, vol.Length(max=300))], vol.Length(max=20)),
+    vol.Optional("multiple", default=False): bool,
+    vol.Optional("anonymous", default=False): bool,
+    vol.Optional("closes_at"): vol.Any(None, vol.Coerce(float)),
+})
+@websocket_api.async_response
+@_guarded
+async def ws_poll_create(hass, connection, msg, manager):
+    msg_id = await manager.async_create_poll(
+        connection.user.id, msg["conversation_id"], msg["question"], msg["options"],
+        msg["multiple"], msg["anonymous"], msg.get("closes_at"),
+    )
+    connection.send_result(msg["id"], {"message_id": msg_id})
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/poll_vote",
+    vol.Required("message_id"): int,
+    vol.Required("options"): vol.All([int], vol.Length(max=20)),
+})
+@websocket_api.async_response
+@_guarded
+async def ws_poll_vote(hass, connection, msg, manager):
+    await manager.async_vote(connection.user.id, msg["message_id"], msg["options"])
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/poll_close",
+    vol.Required("message_id"): int,
+})
+@websocket_api.async_response
+@_guarded
+async def ws_poll_close(hass, connection, msg, manager):
+    await manager.async_close_poll(connection.user.id, msg["message_id"])
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/schedule",
+    vol.Required("conversation_id"): int,
+    vol.Required("text"): str,
+    vol.Required("due"): vol.Coerce(float),
+    vol.Optional("important", default=False): bool,
+})
+@websocket_api.async_response
+@_guarded
+async def ws_schedule(hass, connection, msg, manager):
+    sid = await manager.async_schedule(
+        connection.user.id, msg["conversation_id"], msg["text"], msg["due"], msg["important"]
+    )
+    connection.send_result(msg["id"], {"id": sid})
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/remind",
+    vol.Required("message_id"): int,
+    vol.Required("due"): vol.Coerce(float),
+})
+@websocket_api.async_response
+@_guarded
+async def ws_remind(hass, connection, msg, manager):
+    sid = await manager.async_remind(connection.user.id, msg["message_id"], msg["due"])
+    connection.send_result(msg["id"], {"id": sid})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "ha_chat/scheduled"})
+@websocket_api.async_response
+@_guarded
+async def ws_scheduled(hass, connection, msg, manager):
+    connection.send_result(msg["id"], await manager.async_scheduled_list(connection.user.id))
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/scheduled_delete",
+    vol.Required("schedule_id"): int,
+})
+@websocket_api.async_response
+@_guarded
+async def ws_scheduled_delete(hass, connection, msg, manager):
+    await manager.async_scheduled_delete(connection.user.id, msg["schedule_id"])
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/scheduled_send",
+    vol.Required("schedule_id"): int,
+})
+@websocket_api.async_response
+@_guarded
+async def ws_scheduled_send(hass, connection, msg, manager):
+    await manager.async_scheduled_send_now(connection.user.id, msg["schedule_id"])
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({vol.Required("type"): "ha_chat/calendars"})
+@websocket_api.async_response
+@_guarded
+async def ws_calendars(hass, connection, msg, manager):
+    connection.send_result(msg["id"], manager.calendars())
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/set_agenda",
+    vol.Required("enabled"): bool,
+    vol.Required("time"): vol.All(str, vol.Length(max=8)),
+    vol.Optional("calendars", default=[]): vol.All([str], vol.Length(max=30)),
+})
+@websocket_api.async_response
+@_guarded
+async def ws_set_agenda(hass, connection, msg, manager):
+    view = await manager.async_set_agenda(connection.user.id, msg["enabled"], msg["time"], msg["calendars"])
+    connection.send_result(msg["id"], view)

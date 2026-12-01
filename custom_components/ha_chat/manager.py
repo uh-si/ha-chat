@@ -44,6 +44,7 @@ from .const import (
     SYSTEM_SENDER_NAME,
 )
 from . import i18n
+from .features import FeaturesMixin
 from .store import ChatStore
 
 _LOGGER = logging.getLogger(__name__)
@@ -70,7 +71,7 @@ class ChatError(HomeAssistantError):
         self.message = message
 
 
-class ChatManager:
+class ChatManager(FeaturesMixin):
     """Hält Zustand und Logik des Chats."""
 
     def __init__(self, hass: HomeAssistant, store: ChatStore, options: dict[str, Any]) -> None:
@@ -93,6 +94,11 @@ class ChatManager:
         # (Notify-Dienst, conversation_id) -> Zeitpunkt der letzten Push
         self._push_last: dict[tuple[str, int], float] = {}
         self._throttle_warned: set[str] = set()
+        # user_id -> {conversation_id: stumm bis (-1 = dauerhaft)}
+        self.mutes: dict[str, dict[int, float]] = {}
+        # Für wen gerade eine Nachricht aufbereitet wird (Umfragen zeigen die eigene Stimme)
+        self._viewer: str | None = None
+        self._ticking = False
         self.closed = False
 
     # ------------------------------------------------------------ Optionen
@@ -123,6 +129,7 @@ class ChatManager:
 
     async def async_load_settings(self) -> None:
         self.settings = await self._run(self.store.get_user_settings)
+        self.mutes = await self._run(self.store.get_mutes)
 
     @callback
     def emit_users_changed(self) -> None:
@@ -217,9 +224,12 @@ class ChatManager:
         ]
 
     @callback
-    def present_message(self, msg: dict[str, Any] | None, token_id: str | None) -> dict[str, Any] | None:
+    def present_message(
+        self, msg: dict[str, Any] | None, token_id: str | None, viewer: str | None = None
+    ) -> dict[str, Any] | None:
         if msg is None:
             return None
+        viewer = viewer or self._viewer
         out = {
             "id": msg["id"],
             "conversation_id": msg["conversation_id"],
@@ -238,6 +248,8 @@ class ChatManager:
             "answer": None,
             "location": msg.get("location"),
             "important": bool(msg.get("important")),
+            "poll": self.present_poll(msg, viewer),
+            "ref": msg.get("ref"),
         }
         ans = msg.get("answer")
         if ans:
@@ -304,7 +316,9 @@ class ChatManager:
             ],
             "unread": unread,
             "updated_at": conv["updated_at"],
-            "last_message": self.present_message(last, token_id),
+            "last_message": self.present_message(last, token_id, user_id),
+            "muted_until": self.muted_until(user_id, conv_id),
+            "pins": await self._pins_view(conv_id, user_id),
         }
 
     # ------------------------------------------------------------ Live-Events
@@ -421,12 +435,15 @@ class ChatManager:
     def _emit(self, user_ids: list[str], build: Callable[[str | None], dict[str, Any]]) -> None:
         for uid in user_ids:
             for conn, msg_id in list(self._subs.get(uid, {}).values()):
+                self._viewer = uid
                 try:
                     conn.send_message(
                         websocket_api.event_message(msg_id, build(conn.refresh_token_id))
                     )
                 except Exception:  # noqa: BLE001
                     _LOGGER.debug("Event konnte nicht gesendet werden", exc_info=True)
+                finally:
+                    self._viewer = None
 
     async def _emit_conversation(self, conv_id: int, user_ids: list[str]) -> None:
         for uid in user_ids:
@@ -477,7 +494,7 @@ class ChatManager:
             msgs = await self._run(self.store.get_messages_after, conv_id, after, limit, user_id)
         else:
             msgs = await self._run(self.store.get_messages, conv_id, before, limit, user_id)
-        return [self.present_message(m, token_id) for m in msgs]
+        return [self.present_message(m, token_id, user_id) for m in msgs]
 
     async def async_search(
         self, user_id: str, query: str, conv_id: int | None, limit: int, token_id: str | None
@@ -497,7 +514,7 @@ class ChatManager:
             view = names[cid]
             if view is None:
                 continue
-            item = self.present_message(m, token_id)
+            item = self.present_message(m, token_id, user_id)
             item["conversation_name"] = view["name"]
             item["conversation_picture"] = view["picture"]
             item["conversation_is_group"] = view["is_group"]
@@ -558,6 +575,9 @@ class ChatManager:
         await self._run(self.store.set_members, conv_id, [], [user_id])
         remaining = await self._members(conv_id)
         self._emit([user_id], lambda _t: {"event": "conversation_removed", "conversation_id": conv_id})
+        await self._run(self.store.set_mute, user_id, conv_id, None)
+        self.mutes.get(user_id, {}).pop(conv_id, None)
+        self._unread_changed([user_id])
         if not remaining:
             for p in await self._run(self.store.delete_conversation, conv_id):
                 await self._run(_remove_file, p)
@@ -572,6 +592,9 @@ class ChatManager:
         for p in await self._run(self.store.delete_conversation, conv_id):
             await self._run(_remove_file, p)
         self._emit(members, lambda _t: {"event": "conversation_removed", "conversation_id": conv_id})
+        for uid in members:
+            self.mutes.get(uid, {}).pop(conv_id, None)
+        self._unread_changed(members)
 
     async def _check_group(self, conv_id: int, user_id: str) -> dict[str, Any]:
         conv = await self._check_member(conv_id, user_id)
@@ -614,6 +637,7 @@ class ChatManager:
             "event": "messages_hidden", "conversation_id": conv_id, "message_ids": [msg_id],
         })
         await self._emit_conversation(conv_id, [user_id])
+        self._unread_changed([user_id])
 
     async def async_clear_history(self, user_id: str, conv_id: int) -> None:
         """Alle bisherigen Nachrichten eines Chats nur für sich selbst ausblenden."""
@@ -623,6 +647,7 @@ class ChatManager:
             "event": "history_cleared", "conversation_id": conv_id, "upto": upto,
         })
         await self._emit_conversation(conv_id, [user_id])
+        self._unread_changed([user_id])
         await self._clear_push(user_id, conv_id)
 
     async def async_send(
@@ -632,6 +657,8 @@ class ChatManager:
         buttons: list[dict[str, str]] | None = None,
         location: dict[str, Any] | None = None,
         important: bool = False,
+        poll: dict[str, Any] | None = None,
+        ref: dict[str, Any] | None = None,
     ) -> int:
         text = (text or "").strip()[:MAX_TEXT_LENGTH]
         if sender_id != SYSTEM_SENDER:
@@ -663,7 +690,7 @@ class ChatManager:
             ] or None
         msg_id = await self._run(
             self.store.add_message, conv_id, sender_id, text, reply_to, attachment_id,
-            forwarded, buttons, location, important,
+            forwarded, buttons, location, important, poll, ref,
         )
         msg = await self._run(self.store.get_message, msg_id)
         members = await self._members(conv_id)
@@ -671,6 +698,7 @@ class ChatManager:
             await self._fire_message_event(conv_id, msg, members)
         self._emit(members, lambda t: {"event": "message", "message": self.present_message(msg, t)})
         await self._emit_conversation(conv_id, members)
+        self._unread_changed(members)
         if self.options.get(CONF_PUSH, True):
             self.hass.async_create_background_task(
                 self._push_when_unread(conv_id, msg_id, push_title), f"ha_chat_push_{msg_id}"
@@ -710,6 +738,7 @@ class ChatManager:
                 "mentions": self.mentioned(members, msg["sender_id"], msg["text"]),
                 "forwarded": bool(msg.get("forwarded")),
                 "important": bool(msg.get("important")),
+                "poll": (msg.get("poll") or {}).get("options"),
             },
             context=Context(user_id=msg["sender_id"]),
         )
@@ -851,7 +880,7 @@ class ChatManager:
     ) -> list[dict[str, Any]]:
         await self._check_member(conv_id, user_id)
         msgs = await self._run(self.store.media_list, conv_id, kind, before, max(1, min(limit, 120)), user_id)
-        return [self.present_message(m, token_id) for m in msgs]
+        return [self.present_message(m, token_id, user_id) for m in msgs]
 
     async def async_edit(self, user_id: str, msg_id: int, text: str) -> None:
         msg = await self._check_own_message(msg_id, user_id)
@@ -867,7 +896,9 @@ class ChatManager:
         if path:
             await self._run(_remove_file, path)
         await self._emit_updated(msg["conversation_id"], msg_id)
-        await self._emit_conversation(msg["conversation_id"], await self._members(msg["conversation_id"]))
+        members = await self._members(msg["conversation_id"])
+        await self._emit_conversation(msg["conversation_id"], members)
+        self._unread_changed(members)
 
     async def async_react(self, user_id: str, msg_id: int, emoji: str) -> None:
         msg = await self._run(self.store.get_message, msg_id)
@@ -898,6 +929,7 @@ class ChatManager:
             "event": "read", "conversation_id": conv_id, "user_id": user_id, "last_read": msg_id,
         })
         await self._emit_conversation(conv_id, [user_id])
+        self._unread_changed([user_id])
         await self._clear_push(user_id, conv_id)
 
     async def async_typing(self, user_id: str, conv_id: int) -> None:
@@ -1136,11 +1168,15 @@ class ChatManager:
         for uid in members:
             if uid == sender or not self.is_allowed(uid):
                 continue
+            if self._push_blocked(uid, conv_id, msg):
+                continue
             view = await self.async_conversation_view(conv_id, uid, None)
             if view is None:
                 continue
             lang = self.lang(uid)
             body = msg["text"] or ""
+            if msg.get("poll"):
+                body = f"📊 {body}"
             if sender == SYSTEM_SENDER and body:
                 body = i18n.system_text(body, lang)
             if msg.get("location") and not body:
@@ -1152,6 +1188,8 @@ class ChatManager:
             count = await self._run(self.store.unread_count, conv_id, uid)
             if title:
                 head = title
+            elif (msg.get("ref") or {}).get("kind") == "reminder":
+                head = i18n.text("reminder", lang)
             elif uid in mentions:
                 head = i18n.text("mentioned", lang, name=self.user_name(sender))
                 if view["is_group"]:
@@ -1387,6 +1425,9 @@ class ChatManager:
         if members:
             # Offene Karten laden Liste und Nachrichten neu
             self._emit(members, lambda _t: {"event": "resync"})
+        if action == "delete_conversation":
+            await self.async_load_settings()  # Stummschaltungen des Chats sind mit weg
+        self._unread_changed(None)
         result = await self.async_storage()
         result["done"] = {"action": action, "files": len(paths), "messages": removed_messages}
         return result
@@ -1398,6 +1439,7 @@ class ChatManager:
             await self._run(_remove_file, p)
         if paths:
             _LOGGER.info("HA Chat: %d alte Dateien entfernt", len(paths))
+        self._unread_changed(None)
 
 
 def _image_ext(data: bytes) -> str:

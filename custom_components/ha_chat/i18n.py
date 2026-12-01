@@ -34,7 +34,35 @@ TEXTS: dict[str, dict[str, str]] = {
         "en": "✅ It works! Tap here – the chat should open.",
     },
     "device": {"de": "Gerät", "en": "Device"},
+    "reminder": {"de": "⏰ Erinnerung", "en": "⏰ Reminder"},
+    "poll": {"de": "📊 Umfrage", "en": "📊 Poll"},
+    "quiet_title": {"de": "Während der Ruhezeit", "en": "During quiet hours"},
+    "quiet_one": {"de": "1 neue Nachricht in „{chat}“", "en": "1 new message in “{chat}”"},
+    "quiet_chat": {"de": "{n} neue Nachrichten in „{chat}“", "en": "{n} new messages in “{chat}”"},
+    "quiet_many": {"de": "{n} neue Nachrichten in {c} Chats", "en": "{n} new messages in {c} chats"},
+    "agenda_today": {"de": "📅 Heute, {date}", "en": "📅 Today, {date}"},
+    "agenda_none": {"de": "Keine Termine.", "en": "No events."},
+    "all_day": {"de": "Ganztägig", "en": "All day"},
 }
+
+WEEKDAYS = {
+    "de": ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
+    "en": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+}
+MONTHS = {
+    "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
+           "Oktober", "November", "Dezember"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+           "October", "November", "December"],
+}
+
+
+def long_date(day, lang: str | None) -> str:
+    """„Dienstag, 1. Dezember“ bzw. „Tuesday, December 1“."""
+    lang = norm(lang)
+    wd = WEEKDAYS[lang][day.weekday()]
+    mon = MONTHS[lang][day.month - 1]
+    return f"{wd}, {day.day}. {mon}" if lang == "de" else f"{wd}, {mon} {day.day}"
 
 
 def text(key: str, lang: str | None, **kwargs: object) -> str:
@@ -102,6 +130,23 @@ _ERRORS_EN: list[tuple[re.Pattern[str], str]] = [
         (r"Kein Mitglied", "Not a member of this conversation"),
         (r"conversation_id muss vor der Datei kommen", "conversation_id must come before the file"),
         (r"Keine Datei erhalten", "No file received"),
+        (r"Diese Funktion ist ausgeschaltet", "This feature is turned off"),
+        (r"Unbekannte Dauer", "Unknown duration"),
+        (r"Ungültige Uhrzeit", "Invalid time"),
+        (r"Bitte eine Frage eingeben", "Please enter a question"),
+        (r"Bitte mindestens 2 Antworten angeben", "Please enter at least 2 options"),
+        (r"Höchstens 10 Antworten möglich", "At most 10 options are possible"),
+        (r"Die Umfrage ist beendet", "The poll has ended"),
+        (r"Nur eine Antwort erlaubt", "Only one option allowed"),
+        (r"Unbekannte Antwort", "Unknown option"),
+        (r"Nur der Ersteller kann die Umfrage beenden", "Only the creator can end the poll"),
+        (r"Das ist keine Umfrage", "This is not a poll"),
+        (r"Der Zeitpunkt liegt in der Vergangenheit", "That time is in the past"),
+        (r"Höchstens ein Jahr im Voraus", "At most one year in advance"),
+        (r"Zu viele geplante Nachrichten", "Too many scheduled messages"),
+        (r"Geplante Nachricht nicht gefunden", "Scheduled message not found"),
+        (r"Unbekannter Kalender", "Unknown calendar"),
+        (r"Eine Umfrage kann keine Datei und keine Knöpfe haben", "A poll can't have a file or buttons"),
     )
 ]
 
