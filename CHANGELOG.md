@@ -1,5 +1,10 @@
 # Changelog / Änderungsprotokoll
 
+## 2.1.1 – 06.12.2026
+
+### Geändert
+- Jedes Release auf GitHub enthält jetzt die Datei `ha_chat.zip`. Der Marketplace installiert daraus und kann so anzeigen, wie oft HA Chat heruntergeladen wurde. Am Chat selbst ändert sich nichts.
+
 ## 2.1.0 – 01.12.2026
 
 ### Neu: Stummschalten und Ruhezeiten

@@ -1,4 +1,6 @@
 {
   "name": "HA Chat",
-  "homeassistant": "2026.3.0"
+  "homeassistant": "2026.3.0",
+  "zip_release": true,
+  "filename": "ha_chat.zip"
 }
