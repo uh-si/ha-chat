@@ -40,14 +40,14 @@
               "polls_enabled": "Polls",
               "schedule_enabled": "Send later",
               "reminders_enabled": "Remind me",
-              "calendar_from_message": "Add as event (Familienkalender)"
+              "calendar_from_message": "Add as event (Family planner)"
             },
             "data_description": {
               "pins_enabled": "Keep up to 3 important messages at the top of a chat.",
               "polls_enabled": "Create polls in chats (also through the service with the “poll” field).",
               "schedule_enabled": "Have messages sent at a chosen time.",
               "reminders_enabled": "Reminder about a message in your own “Home – Messages” channel.",
-              "calendar_from_message": "Create an event in Familienkalender from a message. Only shown when Familienkalender is installed; its permissions apply."
+              "calendar_from_message": "Create an event in the Family planner from a message. Only shown when the Family planner is installed; its permissions apply."
             }
           },
           "quiet": {
@@ -81,15 +81,30 @@
               "agenda_skip_empty": "Send nothing on days without events"
             },
             "data_description": {
-              "agenda_calendars": "E.g. the Familienkalender calendars. Identical events from several calendars appear only once.",
+              "agenda_calendars": "E.g. the calendars of the Family planner. Identical events from several calendars appear only once.",
               "agenda_personal": "Everyone can set up their own agenda in “Home – Messages” in the card's profile."
+            }
+          },
+          "assist": {
+            "name": "Commands & Assist",
+            "description": "Own commands like /lights off trigger the event “ha_chat_command”. Messages starting with @Home are answered by Assist.",
+            "data": {
+              "commands": "Commands",
+              "assist_enabled": "Answer “@Home …” with Assist",
+              "assist_agent": "Conversation agent"
+            },
+            "data_description": {
+              "commands": "One command per line: name = description. A “!” in front asks for confirmation before sending, e.g. “!garage = Open the garage door”. Lines starting with # are ignored. An automation reacts to the event “ha_chat_command” and can reply in the same chat.",
+              "assist_enabled": "Every chat user can ask Home Assistant, e.g. “@Home is the front door closed?”. Assist acts with the rights of the person asking. In groups everyone sees the question and the answer.",
+              "assist_agent": "Empty = the default agent of Home Assistant."
             }
           }
         }
       }
     },
     "error": {
-      "no_users": "Please select at least one user."
+      "no_users": "Please select at least one user.",
+      "invalid_commands": "These command lines are invalid or duplicated: {bad}. A name may contain letters, digits, spaces and hyphens (max. 40 characters)."
     }
   },
   "services": {

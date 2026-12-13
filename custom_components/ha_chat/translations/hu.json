@@ -1,0 +1,157 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HA Chat beállítása",
+        "description": "Válaszd ki, mely felhasználók használhatják a csevegést.",
+        "data": {
+          "users": "Jogosult felhasználók",
+          "retention_days": "Üzenetek megőrzése (nap)",
+          "push_enabled": "Push-értesítések a Companion appon keresztül",
+          "dashboard_path": "A csevegőkártya irányítópultjának útvonala (csak tartalékérték – a kártya automatikusan jelenti az irányítópultját)",
+          "fire_events": "„ha_chat_message” esemény kiváltása automatizálásokhoz (az üzenetszöveg a rendszergazdák számára látható az automatizálásokban)"
+        }
+      }
+    },
+    "error": {
+      "no_users": "Válassz legalább egy felhasználót."
+    },
+    "abort": {
+      "single_instance_allowed": "A HA Chat már be van állítva."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HA Chat beállításai",
+        "data": {
+          "users": "Jogosult felhasználók",
+          "retention_days": "Üzenetek megőrzése (nap)",
+          "push_enabled": "Push-értesítések a Companion appon keresztül",
+          "dashboard_path": "A csevegőkártya irányítópultjának útvonala (csak tartalékérték – a kártya automatikusan jelenti az irányítópultját)",
+          "fire_events": "„ha_chat_message” esemény kiváltása automatizálásokhoz (az üzenetszöveg a rendszergazdák számára látható az automatizálásokban)"
+        },
+        "sections": {
+          "functions": {
+            "name": "Funkciók",
+            "description": "A csevegőkártya funkcióinak be- és kikapcsolása.",
+            "data": {
+              "pins_enabled": "Üzenetek kitűzése",
+              "polls_enabled": "Szavazások",
+              "schedule_enabled": "Küldés később",
+              "reminders_enabled": "Emlékeztess",
+              "calendar_from_message": "Hozzáadás eseményként (Családi tervező)"
+            },
+            "data_description": {
+              "pins_enabled": "Legfeljebb 3 fontos üzenet a csevegés tetején.",
+              "polls_enabled": "Szavazások létrehozása a csevegésekben (a szolgáltatás „poll” mezőjével is).",
+              "schedule_enabled": "Üzenetek küldése a választott időpontban.",
+              "reminders_enabled": "Emlékeztető egy üzenetről a saját „Home – Messages” csatornádban.",
+              "calendar_from_message": "Esemény létrehozása a Családi tervezőben egy üzenetből. Csak akkor látható, ha a Családi tervező telepítve van; annak jogosultságai érvényesek."
+            }
+          },
+          "quiet": {
+            "name": "Csendes időszak",
+            "description": "Alapértelmezés mindenkinek, aki a kártyán nem állított be saját csendes időszakot. A csendes időszakban nincs push (kivéve a legmagasabb prioritást és a saját emlékeztetőket), utána egy összefoglaló érkezik.",
+            "data": {
+              "quiet_enabled": "Csendes időszak bekapcsolása alapértelmezésként",
+              "quiet_start": "Kezdés",
+              "quiet_end": "Vége"
+            }
+          },
+          "sensors": {
+            "name": "Érzékelők",
+            "description": "Felhasználónként egy érzékelő az olvasatlan üzenetek számával.",
+            "data": {
+              "sensors_enabled": "Érzékelők létrehozása",
+              "sensors_show_text": "Az utolsó üzenet szövege attribútumként"
+            },
+            "data_description": {
+              "sensors_show_text": "Figyelem: az attribútumok minden Home Assistant-felhasználó számára láthatók."
+            }
+          },
+          "agenda": {
+            "name": "Napi áttekintés a naptárból",
+            "description": "Minden reggel a napi események üzenetként.",
+            "data": {
+              "agenda_home": "Napi áttekintés a „Home” csatornában",
+              "agenda_time": "Időpont („Home” csatorna)",
+              "agenda_calendars": "Naptárak a „Home” csatornához",
+              "agenda_personal": "Személyes napi áttekintés engedélyezése",
+              "agenda_skip_empty": "Esemény nélküli napokon ne küldjön semmit"
+            },
+            "data_description": {
+              "agenda_calendars": "Pl. a Családi tervező naptárai. A több naptárban szereplő azonos események csak egyszer jelennek meg.",
+              "agenda_personal": "Mindenki beállíthat saját áttekintést a „Home – Messages” csatornába a kártya profiljában."
+            }
+          },
+          "assist": {
+            "name": "Parancsok és Assist",
+            "description": "A saját parancsok, mint a /lámpa ki, a „ha_chat_command” eseményt váltják ki. A @Ház kezdetű üzenetekre az Assist válaszol.",
+            "data": {
+              "commands": "Parancsok",
+              "assist_enabled": "„@Ház …” megválaszolása az Assisttal",
+              "assist_agent": "Beszélgetési ügynök"
+            },
+            "data_description": {
+              "commands": "Soronként egy parancs: név = leírás. Az elé írt „!” küldés előtt megerősítést kér, pl. „!garázs = Garázskapu nyitása”. A # kezdetű sorokat figyelmen kívül hagyja. Egy automatizálás reagál a „ha_chat_command” eseményre, és ugyanabban a csevegésben válaszolhat.",
+              "assist_enabled": "Minden csevegő-felhasználó kérdezheti a Home Assistantot, pl. „@Ház zárva van a bejárati ajtó?”. Az Assist a kérdező jogosultságaival jár el. Csoportokban mindenki látja a kérdést és a választ.",
+              "assist_agent": "Üres = a Home Assistant alapértelmezett ügynöke."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "no_users": "Válassz legalább egy felhasználót.",
+      "invalid_commands": "Ezek a parancssorok érvénytelenek vagy ismétlődnek: {bad}. A név betűket, számjegyeket, szóközöket és kötőjeleket tartalmazhat (legfeljebb 40 karakter)."
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Csevegőüzenet küldése",
+      "description": "Üzenetet küld „Home” néven egy beszélgetésbe (alapértelmezés: „Home” csatorna).",
+      "fields": {
+        "message": {
+          "name": "Üzenet",
+          "description": "Az üzenet szövege."
+        },
+        "conversation": {
+          "name": "Beszélgetés",
+          "description": "Név vagy azonosító. Üres = Home csatorna."
+        },
+        "user": {
+          "name": "Felhasználó",
+          "description": "Beszélgetés helyett: megjelenített név (elég a keresztnév), felhasználói azonosító vagy személy (person.xyz). Az üzenet a felhasználó személyes „Home – Messages” csatornájába kerül, amelyet csak ő lát."
+        },
+        "title": {
+          "name": "Push címe",
+          "description": "Nem kötelező cím."
+        },
+        "file": {
+          "name": "Fájl",
+          "description": "Egy fájl elérési útja (engedélyezni kell az allowlist_external_dirs beállításban)."
+        },
+        "buttons": {
+          "name": "Válaszgombok",
+          "description": "Gombok listája, pl. [\"Igen\", \"Nem\"], vagy title, action és confirm mezőket tartalmazó bejegyzések (pl. \"Biztos?\" kérdés a gombnyomás érvényesítése előtt). A gombnyomás a „ha_chat_button” eseményt váltja ki."
+        },
+        "important": {
+          "name": "Legmagasabb prioritás",
+          "description": "iPhone-on átjut a Fókusz/Ne zavarjanak módon (időérzékeny), Androidon a „Chat – Wichtig” csatornát használja. A csevegésben fontosként jelenik meg."
+        },
+        "poll": {
+          "name": "Szavazás",
+          "description": "Szavazássá alakítja az üzenetet (az üzenet a kérdés): options (2–10 válasz), multiple (több válasz), anonymous (névtelen), duration (ennyi perc után lezárul). A „ha_chat_poll_vote” és „ha_chat_poll_closed” eseményeket váltja ki."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread": {
+        "name": "Olvasatlan {name}"
+      }
+    }
+  }
+}

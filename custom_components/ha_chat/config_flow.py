@@ -10,7 +10,11 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.data_entry_flow import section
 from homeassistant.helpers import selector
 
+from .extras import bad_command_lines
 from .const import (
+    CONF_ASSIST,
+    CONF_ASSIST_AGENT,
+    CONF_COMMANDS,
     CONF_AGENDA_CALENDARS,
     CONF_AGENDA_HOME,
     CONF_AGENDA_PERSONAL,
@@ -80,6 +84,7 @@ SECTIONS: dict[str, tuple[str, ...]] = {
     "sensors": (CONF_SENSORS, CONF_SENSOR_TEXT),
     "agenda": (CONF_AGENDA_HOME, CONF_AGENDA_TIME, CONF_AGENDA_CALENDARS, CONF_AGENDA_PERSONAL,
                CONF_AGENDA_SKIP_EMPTY),
+    "assist": (CONF_COMMANDS, CONF_ASSIST, CONF_ASSIST_AGENT),
 }
 TIME_KEYS = (CONF_QUIET_START, CONF_QUIET_END, CONF_AGENDA_TIME)
 
@@ -113,11 +118,19 @@ def _sections(current: dict[str, Any]) -> dict[Any, Any]:
         boolean(CONF_AGENDA_PERSONAL),
         boolean(CONF_AGENDA_SKIP_EMPTY),
     ])
+    assist = {
+        vol.Optional(CONF_COMMANDS, description={"suggested_value": _cur(current, CONF_COMMANDS) or ""}):
+            selector.TextSelector(selector.TextSelectorConfig(multiline=True)),
+        vol.Required(CONF_ASSIST, default=bool(_cur(current, CONF_ASSIST))): selector.BooleanSelector(),
+        vol.Optional(CONF_ASSIST_AGENT, description={"suggested_value": current.get(CONF_ASSIST_AGENT)}):
+            selector.ConversationAgentSelector(),
+    }
     return {
         vol.Required("functions"): section(vol.Schema(functions), {"collapsed": True}),
         vol.Required("quiet"): section(vol.Schema(quiet), {"collapsed": True}),
         vol.Required("sensors"): section(vol.Schema(sensors), {"collapsed": True}),
         vol.Required("agenda"): section(vol.Schema(agenda), {"collapsed": True}),
+        vol.Required("assist"): section(vol.Schema(assist), {"collapsed": True}),
     }
 
 
@@ -131,6 +144,10 @@ def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
     for key in TIME_KEYS:
         if key in data:
             data[key] = str(data[key] or DEFAULTS[key])[:5]
+    if "assist" in user_input:
+        # leere Felder kommen gar nicht mit – dann gelten die Vorgaben
+        data[CONF_COMMANDS] = str(data.get(CONF_COMMANDS) or "").strip()
+        data[CONF_ASSIST_AGENT] = data.get(CONF_ASSIST_AGENT) or None
     if CONF_AGENDA_CALENDARS in data:
         data[CONF_AGENDA_CALENDARS] = list(dict.fromkeys(data[CONF_AGENDA_CALENDARS] or []))
     data[CONF_RETENTION_DAYS] = int(data.get(CONF_RETENTION_DAYS, DEFAULT_RETENTION_DAYS))
@@ -171,13 +188,19 @@ class HaChatOptionsFlow(OptionsFlow):
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors = {}
+        current = dict(self.config_entry.options)
         if user_input is not None:
+            data = _clean(user_input)
             if not user_input.get(CONF_USERS):
                 errors["base"] = "no_users"
+            elif bad_command_lines(data.get(CONF_COMMANDS, "")):
+                errors["base"] = "invalid_commands"
             else:
-                return self.async_create_entry(data=_clean(user_input))
+                return self.async_create_entry(data=data)
+            current = {**current, **data}  # Eingaben bei einem Fehler nicht verlieren
         return self.async_show_form(
             step_id="init",
-            data_schema=await _options_schema(self.hass, dict(self.config_entry.options)),
+            data_schema=await _options_schema(self.hass, current),
             errors=errors,
+            description_placeholders={"bad": ", ".join(bad_command_lines(current.get(CONF_COMMANDS, "")))},
         )

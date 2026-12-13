@@ -7,9 +7,12 @@ from typing import Any
 import base64
 import binascii
 
+from datetime import timedelta
+
 import voluptuous as vol
 
 from homeassistant.components import websocket_api
+from homeassistant.components.http.auth import async_sign_path
 from homeassistant.core import HomeAssistant, callback
 
 from .const import DOMAIN, MAX_DESCRIPTION, REACTIONS, VERSION
@@ -81,7 +84,7 @@ def async_register(hass: HomeAssistant) -> None:
         ws_set_language,
         ws_mute, ws_set_quiet, ws_pin, ws_poll_create, ws_poll_vote, ws_poll_close,
         ws_schedule, ws_remind, ws_scheduled, ws_scheduled_delete, ws_scheduled_send,
-        ws_calendars, ws_set_agenda,
+        ws_calendars, ws_set_agenda, ws_export_link,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -102,6 +105,9 @@ async def ws_info(hass, connection, msg):
         result["features"] = manager.features()
         result["quiet"] = manager.quiet_view(uid)
         result["agenda"] = manager.agenda_view(uid)
+        result["commands"] = manager.commands()
+        result["features"]["assist"] = manager.assist_available()
+        result["features"]["export"] = True
     connection.send_result(msg["id"], result)
 
 
@@ -206,6 +212,8 @@ async def ws_delete_conversation(hass, connection, msg, manager):
     vol.Optional("attachment_id"): vol.Any(str, None),
     vol.Optional("location"): vol.Any(dict, None),
     vol.Optional("important", default=False): bool,
+    # eigener Befehl mit Rückfrage: in der Karte bestätigt
+    vol.Optional("confirmed", default=False): bool,
 })
 @websocket_api.async_response
 @_guarded
@@ -213,6 +221,7 @@ async def ws_send(hass, connection, msg, manager):
     msg_id = await manager.async_send(
         connection.user.id, msg["conversation_id"], msg["text"], msg.get("reply_to"),
         msg.get("attachment_id"), location=msg.get("location"), important=msg["important"],
+        confirmed=msg["confirmed"],
     )
     connection.send_result(msg["id"], {"message_id": msg_id})
 
@@ -666,3 +675,19 @@ async def ws_calendars(hass, connection, msg, manager):
 async def ws_set_agenda(hass, connection, msg, manager):
     view = await manager.async_set_agenda(connection.user.id, msg["enabled"], msg["time"], msg["calendars"])
     connection.send_result(msg["id"], view)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/export_link",
+    vol.Required("conversation_id"): int,
+})
+@websocket_api.async_response
+@_guarded
+async def ws_export_link(hass, connection, msg, manager):
+    """Kurzlebiger Link (10 Minuten) zur Export-Seite – öffnet auch im Browser ohne Anmeldung."""
+    await manager._check_member(msg["conversation_id"], connection.user.id)  # noqa: SLF001
+    path = async_sign_path(
+        hass, f"/api/ha_chat/export/{msg['conversation_id']}", timedelta(minutes=10),
+        refresh_token_id=connection.refresh_token_id,
+    )
+    connection.send_result(msg["id"], {"url": path})

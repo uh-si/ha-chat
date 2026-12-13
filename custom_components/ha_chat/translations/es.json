@@ -1,0 +1,157 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurar HA Chat",
+        "description": "Elige los usuarios que pueden usar el chat.",
+        "data": {
+          "users": "Usuarios autorizados",
+          "retention_days": "Conservar mensajes (días)",
+          "push_enabled": "Notificaciones push a través de la app Companion",
+          "dashboard_path": "Ruta del panel de la tarjeta de chat (solo valor de reserva: la tarjeta comunica su panel automáticamente)",
+          "fire_events": "Lanzar el evento “ha_chat_message” para automatizaciones (el texto del mensaje es visible para los administradores en las automatizaciones)"
+        }
+      }
+    },
+    "error": {
+      "no_users": "Elige al menos un usuario."
+    },
+    "abort": {
+      "single_instance_allowed": "HA Chat ya está configurado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de HA Chat",
+        "data": {
+          "users": "Usuarios autorizados",
+          "retention_days": "Conservar mensajes (días)",
+          "push_enabled": "Notificaciones push a través de la app Companion",
+          "dashboard_path": "Ruta del panel de la tarjeta de chat (solo valor de reserva: la tarjeta comunica su panel automáticamente)",
+          "fire_events": "Lanzar el evento “ha_chat_message” para automatizaciones (el texto del mensaje es visible para los administradores en las automatizaciones)"
+        },
+        "sections": {
+          "functions": {
+            "name": "Funciones",
+            "description": "Activa o desactiva funciones de la tarjeta de chat.",
+            "data": {
+              "pins_enabled": "Fijar mensajes",
+              "polls_enabled": "Encuestas",
+              "schedule_enabled": "Enviar más tarde",
+              "reminders_enabled": "Recuérdamelo",
+              "calendar_from_message": "Añadir como evento (Planificador familiar)"
+            },
+            "data_description": {
+              "pins_enabled": "Mantener hasta 3 mensajes importantes arriba en un chat.",
+              "polls_enabled": "Crear encuestas en los chats (también mediante el servicio con el campo “poll”).",
+              "schedule_enabled": "Enviar mensajes a una hora elegida.",
+              "reminders_enabled": "Recordatorio de un mensaje en tu propio canal “Home – Messages”.",
+              "calendar_from_message": "Crear un evento en el Planificador familiar a partir de un mensaje. Solo visible si el Planificador familiar está instalado; se aplican sus permisos."
+            }
+          },
+          "quiet": {
+            "name": "Horas de silencio",
+            "description": "Valor predeterminado para quien no haya configurado sus propias horas de silencio en la tarjeta. Durante las horas de silencio no hay push (salvo prioridad máxima y recordatorios propios); después llega un resumen.",
+            "data": {
+              "quiet_enabled": "Activar horas de silencio por defecto",
+              "quiet_start": "Inicio",
+              "quiet_end": "Fin"
+            }
+          },
+          "sensors": {
+            "name": "Sensores",
+            "description": "Un sensor por usuario con el número de mensajes no leídos.",
+            "data": {
+              "sensors_enabled": "Crear sensores",
+              "sensors_show_text": "Texto del último mensaje como atributo"
+            },
+            "data_description": {
+              "sensors_show_text": "Atención: los atributos son visibles para todos los usuarios de Home Assistant."
+            }
+          },
+          "agenda": {
+            "name": "Resumen diario del calendario",
+            "description": "Cada mañana, los eventos del día como mensaje.",
+            "data": {
+              "agenda_home": "Resumen diario en el canal “Home”",
+              "agenda_time": "Hora (canal “Home”)",
+              "agenda_calendars": "Calendarios para el canal “Home”",
+              "agenda_personal": "Permitir un resumen diario personal",
+              "agenda_skip_empty": "No enviar nada los días sin eventos"
+            },
+            "data_description": {
+              "agenda_calendars": "P. ej. los calendarios del Planificador familiar. Los eventos iguales de varios calendarios aparecen solo una vez.",
+              "agenda_personal": "Cada persona puede configurar su propio resumen en “Home – Messages” desde el perfil de la tarjeta."
+            }
+          },
+          "assist": {
+            "name": "Comandos y Assist",
+            "description": "Comandos propios como /luces apagar lanzan el evento “ha_chat_command”. Los mensajes que empiezan por @Casa los responde Assist.",
+            "data": {
+              "commands": "Comandos",
+              "assist_enabled": "Responder “@Casa …” con Assist",
+              "assist_agent": "Agente de conversación"
+            },
+            "data_description": {
+              "commands": "Un comando por línea: nombre = descripción. Un “!” delante pide confirmación antes de enviar, p. ej. “!garaje = Abrir la puerta del garaje”. Las líneas que empiezan por # se ignoran. Una automatización reacciona al evento “ha_chat_command” y puede responder en el mismo chat.",
+              "assist_enabled": "Cualquier usuario del chat puede preguntar a Home Assistant, p. ej. “@Casa ¿está cerrada la puerta de entrada?”. Assist actúa con los permisos de quien pregunta. En los grupos todos ven la pregunta y la respuesta.",
+              "assist_agent": "Vacío = el agente predeterminado de Home Assistant."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "no_users": "Elige al menos un usuario.",
+      "invalid_commands": "Estas líneas de comando no son válidas o están repetidas: {bad}. Un nombre puede contener letras, números, espacios y guiones (máx. 40 caracteres)."
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Enviar mensaje de chat",
+      "description": "Envía un mensaje como “Home” a una conversación (por defecto: canal “Home”).",
+      "fields": {
+        "message": {
+          "name": "Mensaje",
+          "description": "Texto del mensaje."
+        },
+        "conversation": {
+          "name": "Conversación",
+          "description": "Nombre o ID. Vacío = canal Home."
+        },
+        "user": {
+          "name": "Usuario",
+          "description": "En lugar de una conversación: nombre visible (basta el nombre de pila), ID de usuario o persona (person.xyz). El mensaje va al canal personal “Home – Messages” de ese usuario, que solo él ve."
+        },
+        "title": {
+          "name": "Título del push",
+          "description": "Título opcional."
+        },
+        "file": {
+          "name": "Archivo",
+          "description": "Ruta a un archivo (debe estar permitido en allowlist_external_dirs)."
+        },
+        "buttons": {
+          "name": "Botones de respuesta",
+          "description": "Lista de botones, p. ej. [\"Sí\", \"No\"], o entradas con title, action y confirm (pregunta, p. ej. \"¿Seguro?\", antes de que cuente la pulsación). Una pulsación lanza el evento “ha_chat_button”."
+        },
+        "important": {
+          "name": "Prioridad máxima",
+          "description": "Atraviesa Concentración/No molestar en el iPhone (urgente) y usa en Android el canal “Chat – Wichtig”. Se marca como importante en el chat."
+        },
+        "poll": {
+          "name": "Encuesta",
+          "description": "Convierte el mensaje en una encuesta (el mensaje es la pregunta): options (2–10 respuestas), multiple (selección múltiple), anonymous (anónima), duration (termina tras tantos minutos). Lanza los eventos “ha_chat_poll_vote” y “ha_chat_poll_closed”."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread": {
+        "name": "No leídos {name}"
+      }
+    }
+  }
+}

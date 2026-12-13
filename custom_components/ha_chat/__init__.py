@@ -31,7 +31,7 @@ from .const import (
     SYSTEM_SENDER,
     VERSION,
 )
-from .http import ChatAvatarView, ChatGroupAvatarView, ChatMediaView, ChatUploadView
+from .http import ChatAvatarView, ChatExportView, ChatGroupAvatarView, ChatMediaView, ChatUploadView
 from .manager import ChatError, ChatManager
 from .store import ChatStore
 from .websocket import async_register as async_register_ws
@@ -79,6 +79,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     hass.http.register_view(ChatMediaView(hass))
     hass.http.register_view(ChatAvatarView(hass))
     hass.http.register_view(ChatGroupAvatarView(hass))
+    hass.http.register_view(ChatExportView(hass))
     await hass.http.async_register_static_paths([
         StaticPathConfig(STATIC_URL, os.path.join(os.path.dirname(__file__), "frontend"), False)
     ])

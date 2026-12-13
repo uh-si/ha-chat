@@ -40,14 +40,14 @@
               "polls_enabled": "Umfragen",
               "schedule_enabled": "Später senden",
               "reminders_enabled": "Erinnere mich",
-              "calendar_from_message": "Als Termin übernehmen (Familienkalender)"
+              "calendar_from_message": "Als Termin übernehmen (Familienplaner)"
             },
             "data_description": {
               "pins_enabled": "Bis zu 3 wichtige Nachrichten oben im Chat festhalten.",
               "polls_enabled": "Umfragen in Chats erstellen (auch über den Dienst mit dem Feld „poll“).",
               "schedule_enabled": "Nachrichten zu einem gewählten Zeitpunkt senden lassen.",
               "reminders_enabled": "Erinnerung an eine Nachricht im eigenen Kanal „Home – Messages“.",
-              "calendar_from_message": "Aus einer Nachricht einen Termin im Familienkalender anlegen. Nur sichtbar, wenn der Familienkalender installiert ist; es gelten dessen Rechte."
+              "calendar_from_message": "Aus einer Nachricht einen Termin im Familienplaner anlegen. Nur sichtbar, wenn der Familienplaner installiert ist; es gelten dessen Rechte."
             }
           },
           "quiet": {
@@ -81,15 +81,30 @@
               "agenda_skip_empty": "An Tagen ohne Termine nichts senden"
             },
             "data_description": {
-              "agenda_calendars": "Z. B. die Kalender des Familienkalenders. Gleiche Termine aus mehreren Kalendern erscheinen nur einmal.",
+              "agenda_calendars": "Z. B. die Kalender des Familienplaners. Gleiche Termine aus mehreren Kalendern erscheinen nur einmal.",
               "agenda_personal": "Jeder kann im Profil der Karte eine eigene Übersicht in „Home – Messages“ einrichten."
+            }
+          },
+          "assist": {
+            "name": "Befehle & Assist",
+            "description": "Eigene Befehle wie /licht aus lösen das Ereignis „ha_chat_command“ aus. Nachrichten, die mit @Haus beginnen, beantwortet Assist.",
+            "data": {
+              "commands": "Befehle",
+              "assist_enabled": "„@Haus …“ mit Assist beantworten",
+              "assist_agent": "Sprachassistent (Agent)"
+            },
+            "data_description": {
+              "commands": "Ein Befehl pro Zeile: name = Beschreibung. Ein „!“ davor fragt vor dem Senden nach, z. B. „!garage = Garagentor öffnen“. Zeilen mit # werden ignoriert. Eine Automation reagiert auf das Ereignis „ha_chat_command“ und kann im selben Chat antworten.",
+              "assist_enabled": "Jeder Chat-Benutzer kann Home Assistant fragen, z. B. „@Haus ist die Haustür zu?“. Assist handelt mit den Rechten der fragenden Person. In Gruppen sehen alle Frage und Antwort.",
+              "assist_agent": "Leer = Standard-Agent von Home Assistant."
             }
           }
         }
       }
     },
     "error": {
-      "no_users": "Bitte mindestens einen Benutzer auswählen."
+      "no_users": "Bitte mindestens einen Benutzer auswählen.",
+      "invalid_commands": "Diese Befehlszeilen sind ungültig oder doppelt: {bad}. Ein Name darf Buchstaben, Ziffern, Leerzeichen und Bindestriche enthalten (max. 40 Zeichen)."
     }
   },
   "services": {

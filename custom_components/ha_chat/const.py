@@ -1,7 +1,7 @@
 """Konstanten für HA Chat."""
 
 DOMAIN = "ha_chat"
-VERSION = "2.1.1"
+VERSION = "2.2.0"
 
 CONF_USERS = "users"
 CONF_RETENTION_DAYS = "retention_days"
@@ -14,7 +14,7 @@ CONF_PINS = "pins_enabled"
 CONF_POLLS = "polls_enabled"
 CONF_SCHEDULE = "schedule_enabled"          # „Später senden“
 CONF_REMINDERS = "reminders_enabled"        # „Erinnere mich“
-CONF_FK_CREATE = "calendar_from_message"    # „Als Termin übernehmen“ (Familienkalender)
+CONF_FK_CREATE = "calendar_from_message"    # „Als Termin übernehmen“ (Familienplaner)
 # Ruhezeiten: Vorgabe für alle, die keine eigenen eingestellt haben
 CONF_QUIET_ENABLED = "quiet_enabled"
 CONF_QUIET_START = "quiet_start"
@@ -28,6 +28,10 @@ CONF_AGENDA_TIME = "agenda_time"
 CONF_AGENDA_CALENDARS = "agenda_calendars"
 CONF_AGENDA_PERSONAL = "agenda_personal"
 CONF_AGENDA_SKIP_EMPTY = "agenda_skip_empty"
+# Befehle und Assist (2.2.0)
+CONF_COMMANDS = "commands"              # eine Zeile je Befehl: „name = Beschreibung“, „!“ = mit Rückfrage
+CONF_ASSIST = "assist_enabled"          # „@Haus“ fragt den Sprachassistenten
+CONF_ASSIST_AGENT = "assist_agent"      # leer = Standard-Assistent
 
 DEFAULTS = {
     CONF_PINS: True,
@@ -45,6 +49,9 @@ DEFAULTS = {
     CONF_AGENDA_CALENDARS: [],
     CONF_AGENDA_PERSONAL: True,
     CONF_AGENDA_SKIP_EMPTY: True,
+    CONF_COMMANDS: "",
+    CONF_ASSIST: True,
+    CONF_ASSIST_AGENT: None,
 }
 
 MAX_PINS = 3
@@ -55,6 +62,7 @@ SIGNAL_UNREAD = "ha_chat_unread_changed"
 SIGNAL_USERS = "ha_chat_users_changed"
 EVENT_POLL_VOTE = "ha_chat_poll_vote"
 EVENT_POLL_CLOSED = "ha_chat_poll_closed"
+EVENT_COMMAND = "ha_chat_command"
 
 EVENT_MESSAGE = "ha_chat_message"
 EVENT_BUTTON = "ha_chat_button"

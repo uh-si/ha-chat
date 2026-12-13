@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import functools
 import logging
 import mimetypes
 import os
@@ -43,13 +44,15 @@ from .const import (
     SYSTEM_SENDER,
     SYSTEM_SENDER_NAME,
 )
-from . import i18n
+from . import export, i18n
+from .extras import ExtrasMixin
 from .features import FeaturesMixin
 from .store import ChatStore
 
 _LOGGER = logging.getLogger(__name__)
 
 SIGN_EXPIRY = timedelta(days=1)
+EXPORT_MAX_MESSAGES = 20000
 # So lange wird gewartet, ob die Nachricht direkt gelesen wird, bevor eine Push-Nachricht rausgeht.
 PUSH_DELAY_SECONDS = 4
 # Die kostenlose Push-Zustellung von Home Assistant erlaubt 500 Pushs pro Gerät und Tag (UTC).
@@ -71,7 +74,7 @@ class ChatError(HomeAssistantError):
         self.message = message
 
 
-class ChatManager(FeaturesMixin):
+class ChatManager(FeaturesMixin, ExtrasMixin):
     """Hält Zustand und Logik des Chats."""
 
     def __init__(self, hass: HomeAssistant, store: ChatStore, options: dict[str, Any]) -> None:
@@ -99,6 +102,9 @@ class ChatManager(FeaturesMixin):
         # Für wen gerade eine Nachricht aufbereitet wird (Umfragen zeigen die eigene Stimme)
         self._viewer: str | None = None
         self._ticking = False
+        # @Haus: wer gerade auf eine Antwort wartet, und das laufende Assist-Gespräch je Chat
+        self._assist_busy: set[str] = set()
+        self._assist_conv: dict[int, tuple[str, float]] = {}
         self.closed = False
 
     # ------------------------------------------------------------ Optionen
@@ -659,6 +665,7 @@ class ChatManager(FeaturesMixin):
         important: bool = False,
         poll: dict[str, Any] | None = None,
         ref: dict[str, Any] | None = None,
+        confirmed: bool = False,
     ) -> int:
         text = (text or "").strip()[:MAX_TEXT_LENGTH]
         if sender_id != SYSTEM_SENDER:
@@ -676,8 +683,8 @@ class ChatManager(FeaturesMixin):
         if not text and not attachment_id and not location:
             raise ChatError("invalid", "Leere Nachricht")
         if reply_to:
-            ref = await self._run(self.store.get_message, reply_to)
-            if ref is None or ref["conversation_id"] != conv_id:
+            orig = await self._run(self.store.get_message, reply_to)
+            if orig is None or orig["conversation_id"] != conv_id:
                 reply_to = None
         if buttons:
             buttons = [
@@ -703,6 +710,9 @@ class ChatManager(FeaturesMixin):
             self.hass.async_create_background_task(
                 self._push_when_unread(conv_id, msg_id, push_title), f"ha_chat_push_{msg_id}"
             )
+        if sender_id != SYSTEM_SENDER and text:
+            await self._handle_command(sender_id, conv_id, msg, confirmed)
+            self._maybe_assist(sender_id, conv_id, msg)
         return msg_id
 
     # ------------------------------------------------------------ Erwähnungen & Ereignisse
@@ -983,6 +993,35 @@ class ChatManager(FeaturesMixin):
             return None
         return att
 
+    # ------------------------------------------------------------ Export
+    async def async_export(self, user_id: str, conv_id: int) -> tuple[str, bytes]:
+        """Chatverlauf als HTML-Seite (nur was der Benutzer selbst sieht)."""
+        await self._check_member(conv_id, user_id)
+        view = await self.async_conversation_view(conv_id, user_id, None)
+        if view is None:
+            raise ChatError("not_found", "Unterhaltung nicht gefunden")
+        messages: list[dict[str, Any]] = []
+        before = None
+        while len(messages) < EXPORT_MAX_MESSAGES:
+            chunk = await self._run(self.store.get_messages, conv_id, before, 500, user_id)
+            if not chunk:
+                break
+            messages[:0] = chunk
+            before = chunk[0]["id"]
+            if len(chunk) < 500:
+                break
+
+        def att_path(att_id: str) -> str | None:
+            att = self.store.get_attachment(att_id)
+            return att["path"] if att and att["conversation_id"] == conv_id else None
+
+        data = await self._run(functools.partial(
+            export.build_export,
+            title=view["name"], lang=self.lang(user_id), viewer_name=self.user_name(user_id), viewer_id=user_id,
+            messages=messages, user_name=self.user_name, attachment_path=att_path,
+        ))
+        return view["name"], data
+
     # ------------------------------------------------------------ Profilbilder
     async def async_set_avatar(self, user_id: str, data: bytes) -> None:
         ext = _image_ext(data)
@@ -1158,6 +1197,10 @@ class ChatManager(FeaturesMixin):
             m["user_id"] for m in conv["members"]
             if m["last_read"] < msg_id and not any(s != m["user_id"] for s in newer)
         ]
+        ref = msg.get("ref") or {}
+        if ref.get("kind") == "assist":
+            # Antwort von @Haus: Push nur an den, der gefragt hat
+            unread = [u for u in unread if u == ref.get("asker")]
         await self._push(conv_id, msg, unread, title)
 
     async def _push(

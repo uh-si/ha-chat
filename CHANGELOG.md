@@ -1,5 +1,28 @@
 # Changelog / Änderungsprotokoll
 
+## 2.2.0 – 14.12.2026
+
+### Neu: Das Haus fragen mit „@Haus“
+- Beginnt eine Nachricht mit @Haus, antwortet der Sprachassistent von Home Assistant (Assist) im selben Chat, z. B. „@Haus ist die Haustür abgeschlossen?“ oder „@Haus Licht in der Küche aus“. Die Antwort erscheint als Antwort auf die Frage, mit dem Absender „Haus“.
+- Assist handelt mit den Rechten der fragenden Person. In Gruppen sehen alle Frage und Antwort, die Push-Benachrichtigung über die Antwort bekommt nur, wer gefragt hat.
+- Rückfragen innerhalb von 5 Minuten setzen das Gespräch fort. „@“ am Anfang einer Nachricht schlägt „Haus“ vor. Abschaltbar und Assistent wählbar in den Optionen („Befehle & Assist“).
+
+### Neu: Eigene Befehle mit „/“
+- Der Administrator legt in den Optionen Befehle fest, z. B. „licht aus = Alle Lichter aus“. „/“ am Anfang einer Nachricht zeigt die Liste zur Auswahl; Befehle sind im Chat am Blitz zu erkennen.
+- Jeder Befehl ist für alle im Chat sichtbar und löst das Ereignis ha_chat_command aus (mit Befehl, Zusatztext, Chat und Benutzer). Eine Automation kann im selben Chat antworten.
+- Mit „!“ vor dem Namen fragt die Karte vor dem Senden nach („„/garage zu“ ausführen?“).
+
+### Neu: Chat exportieren
+- Chat-Menü -> „Chat exportieren“ öffnet eine Seite mit allen Nachrichten, die man in diesem Chat sieht: mit Tagesüberschriften, Antworten, Umfrageergebnissen und verkleinerten Fotos; andere Dateien mit Name und Größe. Über „Teilen“ bzw. „Drucken“ als PDF sichern.
+- Der Link gilt 10 Minuten und nur für den angemeldeten Benutzer.
+
+### Neu: Weitere Sprachen
+- Die Karten, Push-Benachrichtigungen, Systemmeldungen, der Export und die Einstellungen der Integration gibt es jetzt auch auf Spanisch, Französisch, Italienisch und Ungarisch (wie beim Familienplaner). Die Sprache folgt dem Home-Assistant-Profil oder wird im Karten-Editor fest gewählt. Auch „Als Termin übernehmen“ erkennt Datum und Uhrzeit in diesen Sprachen.
+
+### Verbessert
+- Der Hinweistext im Eingabefeld ist wieder vollständig lesbar: Ist das Feld zu schmal (z. B. auf dem iPhone bei „Wichtige Nachricht schreiben“), erscheint eine kürzere Fassung statt eines abgeschnittenen Textes.
+- Der Familienkalender heißt jetzt „Familienplaner“; die Texte im Chat wurden angepasst.
+
 ## 2.1.1 – 06.12.2026
 
 ### Geändert

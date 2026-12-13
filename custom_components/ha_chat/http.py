@@ -182,3 +182,34 @@ class ChatGroupAvatarView(_BaseView):
                 "Content-Security-Policy": "default-src 'none'; sandbox",
             },
         )
+
+
+class ChatExportView(_BaseView):
+    """Chatverlauf als HTML-Seite. Wird über einen kurzlebigen signierten Link geöffnet."""
+
+    url = "/api/ha_chat/export/{conv_id}"
+    name = "api:ha_chat:export"
+    requires_auth = True
+
+    async def get(self, request: web.Request, conv_id: str) -> web.Response:
+        manager = self._manager()
+        user = _user(request)
+        if manager is None or user is None or not manager.is_allowed(user.id):
+            return web.Response(status=403)
+        try:
+            name, data = await manager.async_export(user.id, int(conv_id))
+        except (ValueError, Exception):  # noqa: BLE001  (unbekannt oder kein Mitglied)
+            return web.Response(status=404)
+        safe = quote(f"HA Chat - {name}.html")
+        return web.Response(
+            body=data,
+            headers={
+                "Content-Type": "text/html; charset=utf-8",
+                "Content-Disposition": f"inline; filename*=UTF-8''{safe}",
+                "Cache-Control": "private, no-store",
+                "X-Content-Type-Options": "nosniff",
+                # Die Seite enthält kein Skript; Fotos sind eingebettet
+                "Content-Security-Policy": "default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
+                "Referrer-Policy": "no-referrer",
+            },
+        )
