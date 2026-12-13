@@ -1,5 +1,7 @@
 # HA Chat
 
+[![Downloads](https://img.shields.io/github/downloads/uh-si/ha-chat/total?label=Downloads&color=0288d1)](https://github.com/uh-si/ha-chat/releases) [![Version](https://img.shields.io/github/v/release/uh-si/ha-chat?label=Version&color=43a047)](https://github.com/uh-si/ha-chat/releases/latest)
+
 **A private messenger for Home Assistant – for the family on the phone, tablet and PC. Fully local, no cloud.**
 
 **[➜ Open in your Home Assistant Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=uh-si&repository=ha-chat&category=integration)**
