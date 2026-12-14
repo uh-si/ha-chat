@@ -2,6 +2,8 @@
 
 [![Downloads](https://img.shields.io/github/downloads/uh-si/ha-chat/total?label=Downloads&color=0288d1)](https://github.com/uh-si/ha-chat/releases) [![Version](https://img.shields.io/github/v/release/uh-si/ha-chat?label=Version&color=43a047)](https://github.com/uh-si/ha-chat/releases/latest)
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/uhsi)
+
 **Ein privater Messenger für Home Assistant – für die Familie auf Handy, Tablet und PC. Komplett lokal, ohne Cloud.**
 
 **[➜ In deinem Home Assistant Marketplace öffnen](https://my.home-assistant.io/redirect/marketplace_repository/?owner=uh-si&repository=ha-chat&category=integration)**
