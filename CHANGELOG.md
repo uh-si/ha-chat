@@ -1,5 +1,11 @@
 # Changelog / Änderungsprotokoll
 
+## 2.3.1 – 14.12.2026
+
+### Behoben: Eingabefeld mit offener Tastatur auf dem iPhone
+- In 2.3.0 rutschten auf manchen Dashboards beim Tippen das Eingabefeld und die Nachrichten trotzdem nach oben weg. Der Chat wird jetzt beim Öffnen der Tastatur genau so hoch wie der sichtbare Bereich und die Seite so ausgerichtet, dass der Kopf des Chats oben steht, darunter die neuesten Nachrichten und das Eingabefeld direkt über der Tastatur – auch wenn iOS die Seite beim Tippen nochmals verschiebt. Funktioniert mit und ohne Kopfleiste von Home Assistant.
+- Fehlersuche: Fünfmal auf die Versionszeile unten in der Chatliste tippen blendet Messwerte zur Tastatur ein (nochmals fünfmal tippen blendet sie aus).
+
 ## 2.3.0 – 14.12.2026
 
 ### Neu: Eingabefeld im Stil von Messenger-Apps

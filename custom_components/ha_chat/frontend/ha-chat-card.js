@@ -3,7 +3,7 @@
  * custom:ha-chat-compact-card  Kompakte Kachel mit ungelesenen Nachrichten und Schnellantwort
  */
 (() => {
-  const VERSION = "2.3.0";
+  const VERSION = "2.3.1";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -2885,6 +2885,7 @@
   .wrap.narrow .list{padding:10px;border-radius:22px}
   .wrap.narrow .chat{gap:6px}
   .wrap.kb{border-radius:0;background:var(--hc-bg);box-sizing:border-box;min-height:0}
+  .kbdiag{position:absolute;left:8px;right:8px;top:50%;z-index:20;background:rgba(0,0,0,.78);color:#fff;font:11px/1.35 monospace;padding:6px 8px;border-radius:8px;pointer-events:none;word-break:break-all}
   .wrap.kb .chead{min-height:40px}
   .wrap.kb-s .pinbar,.wrap.kb-xs .tools,.wrap.kb-xs .prio small{display:none!important}
   .wrap.kb{padding:6px}.wrap.kb-s .list{display:none}.wrap.kb .chat{gap:4px}.wrap.kb-xs .chead{min-height:36px}.wrap.kb-xs .chead .av{transform:scale(.8)}
@@ -3338,6 +3339,12 @@
       this.$items = $(".items");
       this.$mebox = $(".mebox");
       this.$ver = $(".ver");
+      // Fünfmal auf die Versionszeile tippen: Messwerte für die Bildschirmtastatur einblenden (Fehlersuche)
+      this.$ver.addEventListener("click", () => {
+        const now = Date.now();
+        this._verTaps = (this._verTaps || []).filter((t) => now - t < 2500).concat(now);
+        if (this._verTaps.length >= 5) { this._verTaps = []; this._kbDebug = !this._kbDebug; this._kbDiag(); }
+      });
       this.$chips = $(".infochips");
       this.$search = $(".search input");
       this.$chead = $(".chead");
@@ -3473,8 +3480,16 @@
       const narrow = this._wrap.classList.contains("narrow");
       // Bildschirmtastatur offen (Handy/Tablet, Eingabefeld aktiv): Chat füllt genau den sichtbaren
       // Bereich darüber – Kopf oben, Eingabefeld direkt über der Tastatur (wie in Messenger-Apps)
+      if (this._kbDebug) requestAnimationFrame(() => this._kbDiag());
       if (this._kbActive()) return this._kb(true);
       if (this._kbOn) this._kb(false);
+      // Abstand der Karte vom oberen Rand ohne Tastatur (für die Ausrichtung beim Tippen)
+      {
+        const t = this.getBoundingClientRect().top;
+        const vh0 = window.innerHeight || 0;
+        const header = parseFloat(getComputedStyle(this).getPropertyValue("--header-height")) || 56;
+        if (!(window.scrollY > 4)) this._restTop = t >= 0 && t < vh0 * 0.45 ? t : header + this._safeInsets().top;
+      }
       if (!narrow || this.config?.fit_screen === false || this.config?._popup) {
         const want = this.config?.height || "600px";
         if (this._wrap.style.height !== want) this._wrap.style.height = want;
@@ -3507,10 +3522,18 @@
     _kbActive() {
       const vv = window.visualViewport;
       if (!vv || !this._isTouch() || this.config?._popup) return false;
-      if (this.shadowRoot?.activeElement !== this.$ta) return false;
-      return (window.innerHeight || 0) - vv.height > 120;
+      if (this.shadowRoot?.activeElement !== this.$ta) {
+        // volle Höhe merken, solange keine Tastatur offen ist (manche Apps verkleinern auch innerHeight)
+        this._vvFull = vv.height;
+        return false;
+      }
+      const full = Math.max(window.innerHeight || 0, this._vvFull || 0);
+      return full - vv.height > 120;
     }
 
+    // Tastatur offen: Karte genau so hoch wie der sichtbare Bereich (abzüglich einer Kopfleiste von Home
+    // Assistant über der Karte) und die Seite so verschieben, dass die Karte oben im sichtbaren Bereich steht.
+    // Bewusst ohne "position: fixed" – in Dashboards (Abschnitte/Container) wirkt fixed nicht zuverlässig.
     _kb(on) {
       const w = this._wrap;
       if (!w) return;
@@ -3519,32 +3542,72 @@
       if (!on) {
         if (!this._kbOn) return;
         this._kbOn = false;
+        document.removeEventListener("scroll", this._kbScroll, true);
         w.classList.remove("kb", "kb-s", "kb-xs");
-        w.style.position = w.style.top = w.style.left = w.style.width = w.style.paddingTop = w.style.zIndex = "";
+        w.style.paddingTop = "";
         w.style.height = "";
-        requestAnimationFrame(() => { this._fit(); if (atBottom && box) box.scrollTop = box.scrollHeight; });
+        this._fit();
+        if (atBottom && box) box.scrollTop = box.scrollHeight;
         return;
       }
       const vv = window.visualViewport;
-      this._kbOn = true;
+      if (!this._kbOn) {
+        this._kbOn = true;
+        // iOS schiebt die Seite beim Tippen gern nach oben – dann neu ausrichten (eigene Bereiche ausgenommen)
+        this._kbScroll ||= (e) => { if (!e.composedPath?.().includes(this)) this._fitHandler?.(); };
+        document.addEventListener("scroll", this._kbScroll, { capture: true, passive: true });
+      }
       w.classList.add("kb");
       // Wenig Platz (Querformat, kleines Handy): angeheftete Leiste bzw. Symbolleiste ausblenden
       w.classList.toggle("kb-s", vv.height < 380);
       w.classList.toggle("kb-xs", vv.height < 300);
       const ins = this._safeInsets();
-      // oben unter der Statusleiste bleiben, wenn der sichtbare Bereich ganz oben beginnt
-      const padTop = vv.offsetTop < ins.top ? Math.round(ins.top - vv.offsetTop) : 0;
-      Object.assign(w.style, { position: "fixed", left: vv.offsetLeft + "px", top: vv.offsetTop + "px", width: vv.width + "px",
-        height: Math.round(vv.height) + "px", paddingTop: padTop ? padTop + 6 + "px" : "", zIndex: "8" });
-      // Liegt die Karte in einem verschobenen Bereich (transform), wirkt "fixed" nicht wie erwartet:
-      // dann nur die Höhe an den sichtbaren Bereich anpassen
-      const r = w.getBoundingClientRect();
-      if (Math.abs(r.top - vv.offsetTop) > 2 && Math.abs(r.top) > 2) {
-        w.style.position = w.style.top = w.style.left = w.style.width = w.style.zIndex = "";
-        const top = Math.max(0, w.getBoundingClientRect().top);
-        w.style.height = Math.max(240, Math.round(vv.height - top)) + "px";
-      }
+      // Abstand oben: so weit, wie die Karte ohne Tastatur vom oberen Rand entfernt steht (Kopfleiste von
+      // Home Assistant), höchstens ein Drittel des sichtbaren Bereichs
+      const off = Math.max(0, Math.min(this._restTop ?? 0, vv.height / 3));
+      const padTop = off < ins.top ? Math.round(ins.top - off) : 0;
+      const pt = padTop ? padTop + 4 + "px" : "";
+      if (w.style.paddingTop !== pt) w.style.paddingTop = pt;
+      const h = Math.max(120, Math.round(vv.height - off));
+      if (w.style.height !== h + "px") w.style.height = h + "px";
+      this._kbAlign(vv.offsetTop + off);
       if (atBottom && box) box.scrollTop = box.scrollHeight;
+    }
+
+    // Seite (bzw. den scrollenden Bereich des Dashboards) so verschieben, dass die Karte bei "want" beginnt
+    _kbAlign(want) {
+      const delta = Math.round(this.getBoundingClientRect().top - want);
+      if (Math.abs(delta) < 2) return;
+      const sc = this._scrollParent();
+      if (sc) sc.scrollTop += delta;
+      else window.scrollBy(0, delta);
+      // Reicht der Bereich nicht (Seite zu kurz), zusätzlich das Fenster verschieben
+      const rest = Math.round(this.getBoundingClientRect().top - want);
+      if (sc && Math.abs(rest) >= 2) window.scrollBy(0, rest);
+    }
+
+    _kbDiag() {
+      let el = this.shadowRoot.querySelector(".kbdiag");
+      if (!this._kbDebug) { el?.remove(); return; }
+      if (!el) { el = document.createElement("div"); el.className = "kbdiag"; this._wrap.appendChild(el); }
+      const vv = window.visualViewport || {};
+      const r = this._wrap.getBoundingClientRect(), c = this.$composer.getBoundingClientRect();
+      const sc = this._scrollParent();
+      el.textContent = `${VERSION} · ih ${window.innerHeight} · vv ${Math.round(vv.height)}/${Math.round(vv.offsetTop)} · full ${Math.round(this._vvFull || 0)}`
+        + ` · sy ${Math.round(window.scrollY)} · sc ${sc ? sc.tagName.toLowerCase() + " " + Math.round(sc.scrollTop) : "-"}`
+        + ` · card ${Math.round(r.top)}–${Math.round(r.bottom)} · in ${Math.round(c.bottom)} · rest ${Math.round(this._restTop ?? -1)}`
+        + ` · kb ${this._kbOn ? 1 : 0} · ins ${Math.round(this._safeInsets().top)}/${Math.round(this._safeInsets().bottom)} · touch ${this._isTouch() ? 1 : 0}`;
+    }
+
+    _scrollParent() {
+      let el = this;
+      for (let i = 0; i < 40 && el; i++) {
+        el = el.assignedSlot || el.parentElement || el.getRootNode?.().host;
+        if (!el || el === document.body || el === document.documentElement) return null;
+        const cs = getComputedStyle(el);
+        if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1) return el;
+      }
+      return null;
     }
 
     // Abstände zu Notch/Statusleiste (oben) und Wischleiste/runden Displayecken (unten) in Pixeln.
