@@ -3,7 +3,7 @@
  * custom:ha-chat-compact-card  Kompakte Kachel mit ungelesenen Nachrichten und Schnellantwort
  */
 (() => {
-  const VERSION = "2.3.1";
+  const VERSION = "2.3.2";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -2888,7 +2888,7 @@
   .kbdiag{position:absolute;left:8px;right:8px;top:50%;z-index:20;background:rgba(0,0,0,.78);color:#fff;font:11px/1.35 monospace;padding:6px 8px;border-radius:8px;pointer-events:none;word-break:break-all}
   .wrap.kb .chead{min-height:40px}
   .wrap.kb-s .pinbar,.wrap.kb-xs .tools,.wrap.kb-xs .prio small{display:none!important}
-  .wrap.kb{padding:6px}.wrap.kb-s .list{display:none}.wrap.kb .chat{gap:4px}.wrap.kb-xs .chead{min-height:36px}.wrap.kb-xs .chead .av{transform:scale(.8)}
+  .wrap.kb{padding:6px}.wrap.kb-s .list{display:none}.wrap.kb .chat{gap:4px}.wrap.kb-s .chead{min-height:36px;padding-top:0;padding-bottom:0}.wrap.kb-s .chead .av{transform:scale(.8)}
   .wrap.narrow .msgs{border-radius:22px}
   .wrap.narrow .chead{padding:2px 2px 0 0}
   .wrap.narrow .ctitle .n{font-size:17px}
@@ -3544,6 +3544,8 @@
         this._kbOn = false;
         document.removeEventListener("scroll", this._kbScroll, true);
         w.classList.remove("kb", "kb-s", "kb-xs");
+        this._taMax = 0;
+        this._autosize();
         w.style.paddingTop = "";
         w.style.height = "";
         this._fit();
@@ -3558,9 +3560,6 @@
         document.addEventListener("scroll", this._kbScroll, { capture: true, passive: true });
       }
       w.classList.add("kb");
-      // Wenig Platz (Querformat, kleines Handy): angeheftete Leiste bzw. Symbolleiste ausblenden
-      w.classList.toggle("kb-s", vv.height < 380);
-      w.classList.toggle("kb-xs", vv.height < 300);
       const ins = this._safeInsets();
       // Abstand oben: so weit, wie die Karte ohne Tastatur vom oberen Rand entfernt steht (Kopfleiste von
       // Home Assistant), höchstens ein Drittel des sichtbaren Bereichs
@@ -3570,6 +3569,14 @@
       if (w.style.paddingTop !== pt) w.style.paddingTop = pt;
       const h = Math.max(120, Math.round(vv.height - off));
       if (w.style.height !== h + "px") w.style.height = h + "px";
+      // Je weniger Platz (Kopfleiste von Home Assistant, große Emoji-Tastatur), desto kompakter:
+      // angeheftete Leiste/Liste aus, kleinerer Kopf, Eingabefeld höchstens 2–3 Zeilen (scrollt dann),
+      // Symbolleiste nur bei sehr wenig Platz aus – die Nachrichten sollen sichtbar bleiben
+      const avail = h - padTop;
+      w.classList.toggle("kb-s", avail < 420);
+      w.classList.toggle("kb-xs", avail < 220);
+      const taMax = avail < 330 ? 66 : avail < 480 ? 88 : 140;
+      if (this._taMax !== taMax) { this._taMax = taMax; this._autosize(); }
       this._kbAlign(vv.offsetTop + off);
       if (atBottom && box) box.scrollTop = box.scrollHeight;
     }
@@ -4792,7 +4799,7 @@
 
     _autosize() {
       this.$ta.style.height = "auto";
-      this.$ta.style.height = Math.min(140, this.$ta.scrollHeight + 2) + "px";
+      this.$ta.style.height = Math.min(this._taMax || 140, this.$ta.scrollHeight + 2) + "px";
     }
 
     _onType() {

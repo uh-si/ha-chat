@@ -1,5 +1,10 @@
 # Changelog / Änderungsprotokoll
 
+## 2.3.2 – 14.12.2026
+
+### Verbessert: Nachrichten bleiben beim Tippen sichtbar
+- Mit Kopfleiste von Home Assistant und großer Emoji-Tastatur blieb über dem Eingabefeld kaum Platz für die Nachrichten. Jetzt wird es bei wenig Platz kompakter: Das Eingabefeld wächst höchstens auf 2–3 Zeilen (längerer Text scrollt im Feld), der Kopf des Chats wird schmaler und die angeheftete Leiste wird beim Tippen ausgeblendet. Die Symbolleiste bleibt sichtbar.
+
 ## 2.3.1 – 14.12.2026
 
 ### Behoben: Eingabefeld mit offener Tastatur auf dem iPhone
