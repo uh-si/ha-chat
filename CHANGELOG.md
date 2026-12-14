@@ -1,5 +1,16 @@
 # Changelog / Änderungsprotokoll
 
+## 2.3.0 – 14.12.2026
+
+### Neu: Eingabefeld im Stil von Messenger-Apps
+- Flaches Eingabefeld ohne Rahmen, rechts ein Papierflieger in der Akzentfarbe (grau, solange nichts eingegeben ist; rot bei höchster Priorität).
+- Darunter eine Symbolleiste statt Büroklammer-Menü: Erwähnen (@), Emojis, Fotos & Videos, Kamera, Datei, Standort, Umfrage, Später senden und höchste Priorität – alles mit einem Tipp. Mit eingerichteten Befehlen kommt ein Blitz für „/“ dazu; abgeschaltete Funktionen fehlen.
+
+### Verbessert: Tastatur auf dem Handy
+- Beim Tippen bleibt das Eingabefeld direkt über der Tastatur, der Kopf des Chats oben und dazwischen die neuesten Nachrichten. Bisher konnte die ganze Seite nach oben rutschen, sodass das Eingabefeld ganz oben unter der Statusleiste stand.
+- Nach dem Senden, beim Einfügen von Emojis und beim Erwähnen bleibt die Tastatur offen.
+- Im Querformat und auf kleinen Handys wird es beim Tippen kompakter (angeheftete Leiste und Symbolleiste werden kurz ausgeblendet), damit die Nachrichten sichtbar bleiben.
+
 ## 2.2.0 – 14.12.2026
 
 ### Neu: Das Haus fragen mit „@Haus“

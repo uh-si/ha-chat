@@ -3,7 +3,7 @@
  * custom:ha-chat-compact-card  Kompakte Kachel mit ungelesenen Nachrichten und Schnellantwort
  */
 (() => {
-  const VERSION = "2.2.0";
+  const VERSION = "2.3.0";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -430,6 +430,8 @@
     "Die Seite enthält alle Nachrichten, die du in diesem Chat siehst – mit verkleinerten Fotos. Über „Teilen“ oder „Drucken“ kannst du sie als PDF sichern.": "The page contains all messages you can see in this chat – with downsized photos. Use “Share” or “Print” to save it as a PDF.",
     "Bei langen Chats mit vielen Fotos dauert das Öffnen etwas. Der Link gilt 10 Minuten.": "Long chats with many photos take a moment to open. The link is valid for 10 minutes.",
     "Export öffnen": "Open export",
+    "Erwähnen": "Mention",
+    "Befehl": "Command",
   };
   // Weitere Sprachen (gleich wie beim Familienkalender). Schlüssel = deutscher Text.
   // @@L10N-START
@@ -852,7 +854,9 @@
       "„{name}“ exportieren": "Exportar «{name}»",
       "Die Seite enthält alle Nachrichten, die du in diesem Chat siehst – mit verkleinerten Fotos. Über „Teilen“ oder „Drucken“ kannst du sie als PDF sichern.": "La página contiene todos los mensajes que ves en este chat, con las fotos reducidas. Con «Compartir» o «Imprimir» puedes guardarla como PDF.",
       "Bei langen Chats mit vielen Fotos dauert das Öffnen etwas. Der Link gilt 10 Minuten.": "Los chats largos con muchas fotos tardan un poco en abrirse. El enlace es válido durante 10 minutos.",
-      "Export öffnen": "Abrir exportación"
+      "Export öffnen": "Abrir exportación",
+      "Erwähnen": "Mencionar",
+      "Befehl": "Comando"
     },
     fr: {
       "Dateien hier ablegen": "Déposez les fichiers ici",
@@ -1272,7 +1276,9 @@
       "„{name}“ exportieren": "Exporter « {name} »",
       "Die Seite enthält alle Nachrichten, die du in diesem Chat siehst – mit verkleinerten Fotos. Über „Teilen“ oder „Drucken“ kannst du sie als PDF sichern.": "La page contient tous les messages que vous voyez dans cette discussion – avec des photos réduites. Avec « Partager » ou « Imprimer », vous pouvez l'enregistrer en PDF.",
       "Bei langen Chats mit vielen Fotos dauert das Öffnen etwas. Der Link gilt 10 Minuten.": "Les longues discussions avec beaucoup de photos mettent un moment à s'ouvrir. Le lien est valable 10 minutes.",
-      "Export öffnen": "Ouvrir l'export"
+      "Export öffnen": "Ouvrir l'export",
+      "Erwähnen": "Mentionner",
+      "Befehl": "Commande"
     },
     hu: {
       "Dateien hier ablegen": "Húzd ide a fájlokat",
@@ -1692,7 +1698,9 @@
       "„{name}“ exportieren": "„{name}” exportálása",
       "Die Seite enthält alle Nachrichten, die du in diesem Chat siehst – mit verkleinerten Fotos. Über „Teilen“ oder „Drucken“ kannst du sie als PDF sichern.": "Az oldal tartalmazza az összes üzenetet, amelyet ebben a csevegésben látsz – kicsinyített fotókkal. A „Megosztás” vagy „Nyomtatás” funkcióval PDF-ként mentheted.",
       "Bei langen Chats mit vielen Fotos dauert das Öffnen etwas. Der Link gilt 10 Minuten.": "A sok fotót tartalmazó hosszú csevegések megnyitása eltarthat egy ideig. A hivatkozás 10 percig érvényes.",
-      "Export öffnen": "Export megnyitása"
+      "Export öffnen": "Export megnyitása",
+      "Erwähnen": "Megemlítés",
+      "Befehl": "Parancs"
     },
     it: {
       "Dateien hier ablegen": "Trascina qui i file",
@@ -2112,7 +2120,9 @@
       "„{name}“ exportieren": "Esporta «{name}»",
       "Die Seite enthält alle Nachrichten, die du in diesem Chat siehst – mit verkleinerten Fotos. Über „Teilen“ oder „Drucken“ kannst du sie als PDF sichern.": "La pagina contiene tutti i messaggi che vedi in questa chat, con le foto ridotte. Con «Condividi» o «Stampa» puoi salvarla come PDF.",
       "Bei langen Chats mit vielen Fotos dauert das Öffnen etwas. Der Link gilt 10 Minuten.": "Le chat lunghe con molte foto richiedono un momento per aprirsi. Il link è valido per 10 minuti.",
-      "Export öffnen": "Apri l'esportazione"
+      "Export öffnen": "Apri l'esportazione",
+      "Erwähnen": "Menziona",
+      "Befehl": "Comando"
     }
   };
   // @@L10N-END
@@ -2350,6 +2360,8 @@
     clip: '<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7L9.2 17.2a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/>',
     camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     send: '<path d="M4 12 20 4l-6 16-3-7z"/><path d="m11 13 9-9"/>',
+    sendf: '<path d="M3.4 11.2 20.2 3.6c.6-.3 1.2.3.9.9l-7.6 16.8c-.3.7-1.3.6-1.5-.1l-1.6-6.1a1 1 0 0 0-.7-.7L3.6 12.8c-.8-.2-.9-1.2-.2-1.6z" fill="currentColor" stroke="none"/>',
+    at: '<circle cx="12" cy="12" r="3.6"/><path d="M15.6 8.6v4.6a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 6.9"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
     reply: '<path d="M10 8 4 13l6 5"/><path d="M4 13h10a6 6 0 0 1 6 6"/>',
@@ -2872,6 +2884,10 @@
   .wrap.narrow{padding:6px;gap:6px}
   .wrap.narrow .list{padding:10px;border-radius:22px}
   .wrap.narrow .chat{gap:6px}
+  .wrap.kb{border-radius:0;background:var(--hc-bg);box-sizing:border-box;min-height:0}
+  .wrap.kb .chead{min-height:40px}
+  .wrap.kb-s .pinbar,.wrap.kb-xs .tools,.wrap.kb-xs .prio small{display:none!important}
+  .wrap.kb{padding:6px}.wrap.kb-s .list{display:none}.wrap.kb .chat{gap:4px}.wrap.kb-xs .chead{min-height:36px}.wrap.kb-xs .chead .av{transform:scale(.8)}
   .wrap.narrow .msgs{border-radius:22px}
   .wrap.narrow .chead{padding:2px 2px 0 0}
   .wrap.narrow .ctitle .n{font-size:17px}
@@ -2956,12 +2972,20 @@
   @keyframes hcb{0%,60%,100%{opacity:.3}30%{opacity:1}}
   .bar{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:20px;background:var(--hc-panel)}
   .bar .q{flex:1;margin:0;cursor:default}
-  .composer{display:flex;align-items:flex-end;gap:8px;padding:0 2px 2px}
-  .composer .ib:not(.acc){width:44px;height:44px;border-radius:22px;background:var(--hc-soft);color:var(--hc-acc)}
-  .composer textarea{flex:1;resize:none;min-height:44px;max-height:140px;border-radius:22px;border:none;padding:11px 16px;font:inherit;font-size:15px;line-height:1.35;outline:none;background:var(--hc-panel);color:var(--hc-text)}
-  .composer textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .composer textarea:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--hc-acc) 45%,transparent)}
-  .err{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;background:#c62828;color:#fff;padding:8px 14px;border-radius:14px;font-size:13px;z-index:5;max-width:90%}
+  .composer{display:flex;flex-direction:column;margin:-4px -4px -6px;padding:0}
+  .crow{display:flex;align-items:flex-end;gap:2px}
+  .composer textarea{flex:1;resize:none;min-height:46px;max-height:140px;border:none;border-radius:0;padding:12px 10px 10px 12px;font:inherit;font-size:15px;line-height:1.4;outline:none;background:transparent;color:var(--hc-text)}
+  .composer textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--hc-sub);opacity:.8}
+  .sendb{width:46px;height:46px;color:var(--hc-acc)}
+  .sendb:disabled{color:var(--hc-sub);opacity:.35;cursor:default}
+  .sendb:not(:disabled):hover{background:var(--hc-soft)}
+  .sendb.imp:not(:disabled){color:#d32f2f}
+  .tools{display:flex;align-items:center;justify-content:space-between;gap:0;padding:0;overflow-x:auto;scrollbar-width:none}
+  .tools::-webkit-scrollbar{display:none}
+  .tools .ib{flex:1 1 0;width:auto;min-width:30px;max-width:56px;height:40px;color:var(--hc-sub);border-radius:12px}
+  .tools .ib svg{width:24px;height:24px;stroke-width:1.6}
+  .tools .ib.on{color:#d32f2f;background:color-mix(in srgb,#d32f2f 12%,transparent)}
+  .err{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;background:#c62828;color:#fff;padding:8px 14px;border-radius:14px;font-size:13px;z-index:5;max-width:90%}
   .ov{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:10;padding:16px}
   .dlg{background:var(--hc-bg);color:var(--hc-text);border-radius:26px;width:min(380px,100%);max-height:100%;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
   .dlg h3{margin:0;font-size:18px;font-weight:500}
@@ -2994,7 +3018,7 @@
   .msearch{display:flex;align-items:center;gap:8px;padding:10px 12px;border:none;background:var(--hc-bg);border-radius:20px;width:100%;text-align:left;color:var(--hc-acc);font-size:14px;flex-shrink:0}
   .flash .b{animation:hcflash 1.8s ease}
   @keyframes hcflash{0%,40%{box-shadow:0 0 0 3px var(--hc-acc)}100%{box-shadow:0 1px 1px rgba(0,0,0,.06)}}
-  .tolatest{position:absolute;right:20px;bottom:70px;z-index:4;width:44px;height:44px;border-radius:22px;border:1px solid var(--hc-div);background:var(--hc-bg);color:var(--hc-text);box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+  .tolatest{position:absolute;right:20px;bottom:104px;z-index:4;width:44px;height:44px;border-radius:22px;border:1px solid var(--hc-div);background:var(--hc-bg);color:var(--hc-text);box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
   .chat{position:relative}
   .tray{border-radius:20px;background:var(--hc-panel);padding:8px 12px;display:flex;flex-direction:column;gap:6px}
   .thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
@@ -3006,7 +3030,7 @@
   .trow{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--hc-sub)}
   .trow label{display:flex;align-items:center;gap:6px;cursor:pointer}
   .chat.dropping::after{content:attr(data-drop);position:absolute;inset:8px;border:2px dashed var(--hc-acc);border-radius:12px;background:color-mix(in srgb,var(--hc-acc) 10%,var(--hc-bg));display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--hc-acc);z-index:6}
-  .pop{position:absolute;left:4px;right:4px;bottom:56px;z-index:7;background:var(--hc-bg);border:1px solid var(--hc-div);border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-height:260px;overflow-y:auto}
+  .pop{position:absolute;left:4px;right:4px;bottom:90px;z-index:7;background:var(--hc-bg);border:1px solid var(--hc-div);border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-height:min(260px,calc(100% - 100px));overflow-y:auto}
   .emo{padding:6px 8px}
   .emo h4{margin:8px 4px 4px;font-size:12px;font-weight:500;color:var(--hc-sub)}
   .emo .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
@@ -3039,7 +3063,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:4px;padding:8px}
   .grid button{aspect-ratio:1;border:none;padding:0;background:var(--hc-chat);border-radius:10px;overflow:hidden;color:var(--hc-sub);display:flex;align-items:center;justify-content:center}
   .grid img{width:100%;height:100%;object-fit:cover}
-  .toast{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;background:var(--hc-text);color:var(--hc-bg);padding:8px 14px;border-radius:14px;font-size:13px;z-index:30}
+  .toast{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;background:var(--hc-text);color:var(--hc-bg);padding:8px 14px;border-radius:14px;font-size:13px;z-index:30}
   .viewer{position:absolute;inset:0;background:rgba(0,0,0,.92);z-index:20;display:flex;flex-direction:column}
   .viewer .vb{display:flex;justify-content:flex-end;gap:6px;padding:8px}
   .viewer .vb a,.viewer .vb button{color:#fff}
@@ -3250,6 +3274,7 @@
       window.addEventListener("resize", this._fitHandler);
       window.addEventListener("orientationchange", this._fitHandler);
       window.visualViewport?.addEventListener("resize", this._fitHandler);
+      window.visualViewport?.addEventListener("scroll", this._fitHandler);
       setTimeout(this._fitHandler, 300);
       window.addEventListener("location-changed", this._navHandler);
       window.addEventListener("popstate", this._navHandler);
@@ -3265,6 +3290,8 @@
       window.removeEventListener("resize", this._fitHandler);
       window.removeEventListener("orientationchange", this._fitHandler);
       window.visualViewport?.removeEventListener("resize", this._fitHandler);
+      window.visualViewport?.removeEventListener("scroll", this._fitHandler);
+      this._kb(false);
       this._ro?.disconnect();
       this._msgsRo?.disconnect();
       if (this._client && this._client.focus === this._openId) this._client.setFocus(null);
@@ -3294,10 +3321,11 @@
           <div class="pop emo" hidden></div>
           <div class="pop mlist" hidden></div>
           <div class="composer">
-            <button class="ib" data-a="attachmenu" aria-label="${T("Anhängen: Kamera, Fotos, Datei oder Standort")}" title="${T("Anhängen")}">${icon("clip")}</button>
-            <button class="ib" data-a="emoji" aria-label="${T("Emoji einfügen")}" title="${T("Emoji")}">${icon("smile")}</button>
-            <textarea rows="1" placeholder="${T("Nachricht schreiben")}" aria-label="${T("Nachricht schreiben")}"></textarea>
-            <button class="ib acc" data-a="primary" aria-label="${T("Senden")}" disabled>${icon("send")}</button>
+            <div class="crow">
+              <textarea rows="1" placeholder="${T("Nachricht schreiben")}" aria-label="${T("Nachricht schreiben")}"></textarea>
+              <button class="ib sendb" data-a="primary" aria-label="${T("Senden")}" disabled>${icon("sendf", 26)}</button>
+            </div>
+            <div class="tools" role="toolbar"></div>
           </div>
           <input type="file" class="fin" multiple hidden>
           <input type="file" class="cin" accept="image/*" capture="environment" hidden>
@@ -3389,6 +3417,14 @@
         setTimeout(() => { if (!this.shadowRoot.activeElement) this._revealCard(); }, 400);
       });
       this.$ta.addEventListener("keyup", () => this._checkMention());
+      this.$ta.addEventListener("focus", () => { setTimeout(this._fitHandler, 60); setTimeout(this._fitHandler, 400); });
+      this.$ta.addEventListener("blur", () => setTimeout(this._fitHandler, 60));
+      // Senden, Emojis, @ und Vorschläge antippen lässt das Eingabefeld aktiv – die Tastatur bleibt offen
+      // (wie in Messenger-Apps); Datei-, Kamera- und Dialog-Symbole schließen sie wie gewohnt
+      this.$chatSec.addEventListener("mousedown", (e) => {
+        if (this.shadowRoot.activeElement !== this.$ta) return;
+        if (e.target.closest('.sendb, .tools [data-t="emoji"], .tools [data-t="at"], .tools [data-t="cmd"], .tools [data-t="prio"], .emo button, .mlist button')) e.preventDefault();
+      });
       this.$ta.addEventListener("click", () => this._checkMention());
       this.$tray.addEventListener("change", (e) => { if (e.target.matches(".origchk")) this._original = e.target.checked; });
       this._ro = new ResizeObserver(() => this._layout());
@@ -3435,6 +3471,10 @@
     _fit() {
       if (!this._wrap) return;
       const narrow = this._wrap.classList.contains("narrow");
+      // Bildschirmtastatur offen (Handy/Tablet, Eingabefeld aktiv): Chat füllt genau den sichtbaren
+      // Bereich darüber – Kopf oben, Eingabefeld direkt über der Tastatur (wie in Messenger-Apps)
+      if (this._kbActive()) return this._kb(true);
+      if (this._kbOn) this._kb(false);
       if (!narrow || this.config?.fit_screen === false || this.config?._popup) {
         const want = this.config?.height || "600px";
         if (this._wrap.style.height !== want) this._wrap.style.height = want;
@@ -3462,6 +3502,49 @@
         this._wrap.style.height = h + "px";
         if (atBottom) box.scrollTop = box.scrollHeight;
       }
+    }
+
+    _kbActive() {
+      const vv = window.visualViewport;
+      if (!vv || !this._isTouch() || this.config?._popup) return false;
+      if (this.shadowRoot?.activeElement !== this.$ta) return false;
+      return (window.innerHeight || 0) - vv.height > 120;
+    }
+
+    _kb(on) {
+      const w = this._wrap;
+      if (!w) return;
+      const box = this.$msgs;
+      const atBottom = box && box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+      if (!on) {
+        if (!this._kbOn) return;
+        this._kbOn = false;
+        w.classList.remove("kb", "kb-s", "kb-xs");
+        w.style.position = w.style.top = w.style.left = w.style.width = w.style.paddingTop = w.style.zIndex = "";
+        w.style.height = "";
+        requestAnimationFrame(() => { this._fit(); if (atBottom && box) box.scrollTop = box.scrollHeight; });
+        return;
+      }
+      const vv = window.visualViewport;
+      this._kbOn = true;
+      w.classList.add("kb");
+      // Wenig Platz (Querformat, kleines Handy): angeheftete Leiste bzw. Symbolleiste ausblenden
+      w.classList.toggle("kb-s", vv.height < 380);
+      w.classList.toggle("kb-xs", vv.height < 300);
+      const ins = this._safeInsets();
+      // oben unter der Statusleiste bleiben, wenn der sichtbare Bereich ganz oben beginnt
+      const padTop = vv.offsetTop < ins.top ? Math.round(ins.top - vv.offsetTop) : 0;
+      Object.assign(w.style, { position: "fixed", left: vv.offsetLeft + "px", top: vv.offsetTop + "px", width: vv.width + "px",
+        height: Math.round(vv.height) + "px", paddingTop: padTop ? padTop + 6 + "px" : "", zIndex: "8" });
+      // Liegt die Karte in einem verschobenen Bereich (transform), wirkt "fixed" nicht wie erwartet:
+      // dann nur die Höhe an den sichtbaren Bereich anpassen
+      const r = w.getBoundingClientRect();
+      if (Math.abs(r.top - vv.offsetTop) > 2 && Math.abs(r.top) > 2) {
+        w.style.position = w.style.top = w.style.left = w.style.width = w.style.zIndex = "";
+        const top = Math.max(0, w.getBoundingClientRect().top);
+        w.style.height = Math.max(240, Math.round(vv.height - top)) + "px";
+      }
+      if (atBottom && box) box.scrollTop = box.scrollHeight;
     }
 
     // Abstände zu Notch/Statusleiste (oben) und Wischleiste/runden Displayecken (unten) in Pixeln.
@@ -3630,6 +3713,7 @@
       const showComposer = !!c;
       this.$composer.hidden = !showComposer;
       this.$composer.style.display = this.$composer.hidden ? "none" : "";
+      if (c) this._renderTools(c);
       if (!c) {
         this.$chead.innerHTML = "";
         delete this.$chead.dataset.sig; // sonst bleibt der Kopf beim erneuten Öffnen desselben Chats leer
@@ -3907,7 +3991,7 @@
       const el = e.target.closest("[data-a]");
       if (!el) return;
       const a = el.dataset.a;
-      if (a !== "emoji" && !e.target.closest(".emo")) this.$emo.hidden = true;
+      if (a !== "emoji" && !(a === "tool" && el.dataset.t === "emoji") && !e.target.closest(".emo")) this.$emo.hidden = true;
       if (a !== "mention") this.$mlist.hidden = true;
       if (a === "msg") {
         if (e.target.closest("a,video,img,.q,button")) return;
@@ -3928,6 +4012,7 @@
           this._forceBottom = true;
           return this._client.loadMessages(this._openId, true).catch((e) => this._error(e));
         case "attachmenu": return this._attachMenu();
+        case "tool": return this._tool(el.dataset.t);
         case "emoji": return this._toggleEmoji();
         case "emo": return this._insertText(el.dataset.e);
         case "mention": return this._insertMention(el.dataset.name);
@@ -4719,6 +4804,8 @@
         ? `${icon("alert")}<span><b>${T("Höchste Priorität")}</b><small>${T("Kommt bei den Empfängern auch durch „Nicht stören“ bzw. den Fokus-Modus (wenn erlaubt). Gilt für die nächste Nachricht.")}</small></span><button class="ib" data-a="prio-off" aria-label="${T("Höchste Priorität ausschalten")}">${icon("close", 18)}</button>`
         : "";
       this.$primary?.classList.toggle("imp", !!on);
+      const conv = this._openId && this._client?.convs.get(this._openId);
+      if (conv) this._renderTools(conv);
       this.$primary?.setAttribute("aria-label", on ? T("Mit höchster Priorität senden") : T("Senden"));
       this._placeholders = on
         ? [T("Wichtige Nachricht schreiben"), T("Wichtige Nachricht"), T("Wichtig")]
@@ -4823,6 +4910,53 @@
         this._renderTray();
         this._updatePrimary();
       }
+    }
+
+    // Symbolleiste unter dem Eingabefeld (wie bei Messenger-Apps): alle Anhänge und Extras direkt erreichbar
+    _renderTools(c) {
+      const box = this.$composer?.querySelector(".tools");
+      if (!box) return;
+      const t = [];
+      const b = (key, ic, label, extra = "") => t.push(`<button class="ib ${extra}" data-a="tool" data-t="${key}" aria-label="${label}" title="${label}">${icon(ic, 24)}</button>`);
+      if (c.is_group || this._feat("assist")) b("at", "at", T("Erwähnen"));
+      b("emoji", "smile", T("Emoji einfügen"));
+      b("gal", "image", T("Fotos & Videos aus der Galerie"));
+      b("cam", "camera", T("Foto aufnehmen"));
+      b("file", "file", T("Datei"));
+      b("loc", "pin", T("Standort senden"));
+      if ((this._client.info?.commands || []).length) b("cmd", "bolt", T("Befehl"));
+      if (this._feat("polls")) b("poll", "poll", T("Umfrage"));
+      if (this._feat("schedule")) b("later", "clock", T("Später senden"));
+      b("prio", "alert", this._important ? T("Höchste Priorität ausschalten") : T("Mit höchster Priorität senden"), this._important ? "on" : "");
+      const sig = t.join("");
+      if (box.dataset.sig !== sig) { box.innerHTML = sig; box.dataset.sig = sig; }
+    }
+
+    _tool(x) {
+      const startWith = (ch) => {
+        const ta = this.$ta;
+        if (ch === "/") {
+          if (!ta.value.startsWith("/")) ta.value = "/" + ta.value;
+          ta.setSelectionRange(1, 1);
+        } else {
+          const pos = ta.selectionStart ?? ta.value.length;
+          const before = ta.value.slice(0, pos);
+          ta.setRangeText((before && !/\s$/.test(before) ? " " : "") + ch, pos, ta.selectionEnd ?? pos, "end");
+        }
+        ta.focus();
+        this._onType();
+        this._checkMention();
+      };
+      if (x === "at") return startWith("@");
+      if (x === "cmd") return startWith("/");
+      if (x === "emoji") return this._toggleEmoji();
+      if (x === "cam") return this.$cin.click();
+      if (x === "gal") return this.$gin.click();
+      if (x === "file") return this.$fin.click();
+      if (x === "loc") return this._locationFlow();
+      if (x === "poll") return this._pollDialog();
+      if (x === "later") return this._scheduleDialog();
+      if (x === "prio") { this._setImportant(!this._important); if (this._important && !this._isTouch()) this.$ta.focus(); }
     }
 
     _attachMenu() {

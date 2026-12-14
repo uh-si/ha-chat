@@ -25,10 +25,16 @@
 - **Chat exportieren** als Seite mit Fotos – zum Aufheben, Drucken oder als PDF.
 - **„Für mich löschen“, Verlauf leeren** und automatisches Aufräumen nach einstellbarer Zeit.
 - **Speicher-Übersicht für Administratoren** (Datenbank, Medien, Geräte und Push-Erreichbarkeit).
-- **Fürs Handy gemacht:** Der Chat füllt den Bildschirm und berücksichtigt Notch und Wischleiste; kein Hineinzoomen in Eingabefelder auf iOS.
+- **Eingabefeld wie in Messenger-Apps:** flaches Eingabefeld mit Papierflieger, darunter eine Symbolleiste für Erwähnen, Emojis, Fotos, Kamera, Datei, Standort, Umfrage, „Später senden“ und höchste Priorität.
+- **Fürs Handy gemacht:** Der Chat füllt den Bildschirm und berücksichtigt Notch und Wischleiste; beim Tippen bleibt das Eingabefeld direkt über der Tastatur; kein Hineinzoomen in Eingabefelder auf iOS.
 - **Sechs Sprachen:** Deutsch, Englisch, Spanisch, Französisch, Italienisch und Ungarisch – jeder sieht die Karte in der Sprache seines Home-Assistant-Profils.
 - **Hell- und Dunkelmodus** passend zum Home-Assistant-Design und seiner Akzentfarbe.
 - **Kompakte Kachel** mit Zahl der ungelesenen Nachrichten, den neuesten Nachrichten und Schnellantwort.
+
+### Neu in 2.3
+
+- **Neues Eingabefeld:** flach wie in Messenger-Apps, rechts der Papierflieger, darunter eine Symbolleiste – Erwähnen, Emojis, Fotos & Videos, Kamera, Datei, Standort, Umfrage, Später senden und höchste Priorität sind mit einem Tipp erreichbar (statt über die Büroklammer).
+- **Tastatur auf dem Handy:** Beim Tippen bleibt das Eingabefeld direkt über der Tastatur, der Kopf des Chats oben. Nach dem Senden bleibt die Tastatur offen.
 
 ### Neu in 2.2
 
@@ -214,10 +220,16 @@ Dies ist ein Community-Projekt. Es wird nicht vom Home-Assistant-Projekt erstell
 - **Export a chat** as a page with photos – to keep, print or save as PDF.
 - **"Delete for me", clear history** and automatic clean-up after a configurable number of days.
 - **Storage overview for administrators** (database, media, devices and push reachability).
-- **Made for the phone:** the chat fills the screen, respects the notch and home indicator, no zooming into input fields on iOS.
+- **Message field like in messenger apps:** a flat input with a paper plane, and a toolbar below for mention, emoji, photos, camera, file, location, poll, send later and highest priority.
+- **Made for the phone:** the chat fills the screen, respects the notch and home indicator, keeps the message field right above the keyboard while typing, and does not zoom into input fields on iOS.
 - **Six languages:** German, English, Spanish, French, Italian and Hungarian – each user sees the card in the language of their Home Assistant profile.
 - **Light and dark mode** – follows your Home Assistant theme and accent colour.
 - **Compact tile** with unread count, the latest messages and a quick reply.
+
+### New in 2.3
+
+- **New message field:** flat like in messenger apps, with the paper plane on the right and a toolbar below – mention, emoji, photos & videos, camera, file, location, poll, send later and highest priority are one tap away (instead of the paperclip menu).
+- **Keyboard on the phone:** while typing, the message field stays right above the keyboard and the chat header stays at the top. The keyboard stays open after sending.
 
 ### New in 2.2
 
