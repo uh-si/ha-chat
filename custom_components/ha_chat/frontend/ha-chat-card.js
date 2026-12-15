@@ -3,7 +3,7 @@
  * custom:ha-chat-compact-card  Kompakte Kachel mit ungelesenen Nachrichten und Schnellantwort
  */
 (() => {
-  const VERSION = "2.3.3";
+  const VERSION = "2.4.0";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -432,6 +432,8 @@
     "Export öffnen": "Open export",
     "Erwähnen": "Mention",
     "Befehl": "Command",
+    "Vollbild": "Fullscreen",
+    "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Fullscreen chat on the phone – the Home Assistant header stays usable. Best on a tab of its own.",
   };
   // Weitere Sprachen (gleich wie beim Familienkalender). Schlüssel = deutscher Text.
   // @@L10N-START
@@ -856,7 +858,9 @@
       "Bei langen Chats mit vielen Fotos dauert das Öffnen etwas. Der Link gilt 10 Minuten.": "Los chats largos con muchas fotos tardan un poco en abrirse. El enlace es válido durante 10 minutos.",
       "Export öffnen": "Abrir exportación",
       "Erwähnen": "Mencionar",
-      "Befehl": "Comando"
+      "Befehl": "Comando",
+      "Vollbild": "Pantalla completa",
+      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Chat a pantalla completa en el móvil – la barra de Home Assistant sigue disponible. Mejor solo en una pestaña propia."
     },
     fr: {
       "Dateien hier ablegen": "Déposez les fichiers ici",
@@ -1278,7 +1282,9 @@
       "Bei langen Chats mit vielen Fotos dauert das Öffnen etwas. Der Link gilt 10 Minuten.": "Les longues discussions avec beaucoup de photos mettent un moment à s'ouvrir. Le lien est valable 10 minutes.",
       "Export öffnen": "Ouvrir l'export",
       "Erwähnen": "Mentionner",
-      "Befehl": "Commande"
+      "Befehl": "Commande",
+      "Vollbild": "Plein écran",
+      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Discussion en plein écran sur le téléphone – la barre de Home Assistant reste utilisable. Idéalement seule sur un onglet dédié."
     },
     hu: {
       "Dateien hier ablegen": "Húzd ide a fájlokat",
@@ -1700,7 +1706,9 @@
       "Bei langen Chats mit vielen Fotos dauert das Öffnen etwas. Der Link gilt 10 Minuten.": "A sok fotót tartalmazó hosszú csevegések megnyitása eltarthat egy ideig. A hivatkozás 10 percig érvényes.",
       "Export öffnen": "Export megnyitása",
       "Erwähnen": "Megemlítés",
-      "Befehl": "Parancs"
+      "Befehl": "Parancs",
+      "Vollbild": "Teljes képernyő",
+      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Teljes képernyős csevegés a telefonon – a Home Assistant sávja használható marad. Legjobb egy külön lapon, egyedül."
     },
     it: {
       "Dateien hier ablegen": "Trascina qui i file",
@@ -2122,7 +2130,9 @@
       "Bei langen Chats mit vielen Fotos dauert das Öffnen etwas. Der Link gilt 10 Minuten.": "Le chat lunghe con molte foto richiedono un momento per aprirsi. Il link è valido per 10 minuti.",
       "Export öffnen": "Apri l'esportazione",
       "Erwähnen": "Menziona",
-      "Befehl": "Comando"
+      "Befehl": "Comando",
+      "Vollbild": "Schermo intero",
+      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Chat a schermo intero sul telefono – la barra di Home Assistant resta utilizzabile. Meglio da sola in una scheda dedicata."
     }
   };
   // @@L10N-END
@@ -2885,6 +2895,7 @@
   .wrap.narrow .list{padding:10px;border-radius:22px}
   .wrap.narrow .chat{gap:6px}
   .wrap.kb{border-radius:0;background:var(--hc-bg);box-sizing:border-box;min-height:0}
+  .wrap.kb .pop{max-height:max(90px,calc(100% - 170px))}
   .kbdiag{position:absolute;left:8px;right:8px;top:50%;z-index:20;background:rgba(0,0,0,.78);color:#fff;font:11px/1.35 monospace;padding:6px 8px;border-radius:8px;pointer-events:none;word-break:break-all}
   .wrap.kb .chead{min-height:40px}
   .wrap.kb-s .pinbar,.wrap.kb-xs .tools,.wrap.kb-xs .prio small{display:none!important}
@@ -3490,7 +3501,7 @@
         const header = parseFloat(getComputedStyle(this).getPropertyValue("--header-height")) || 56;
         if (!(window.scrollY > 4)) this._restTop = t >= 0 && t < vh0 * 0.45 ? t : header + this._safeInsets().top;
       }
-      if (!narrow || this.config?.fit_screen === false || this.config?._popup) {
+      if (!narrow || this.config?.fit_screen === false || this.config?._popup || this.config?._overlay) {
         const want = this.config?.height || "600px";
         if (this._wrap.style.height !== want) this._wrap.style.height = want;
         return;
@@ -3521,7 +3532,7 @@
 
     _kbActive() {
       const vv = window.visualViewport;
-      if (!vv || !this._isTouch() || this.config?._popup) return false;
+      if (!vv || !this._isTouch() || this.config?._popup || this.config?._overlay) return false;
       if (this.shadowRoot?.activeElement !== this.$ta) {
         // volle Höhe merken, solange keine Tastatur offen ist (manche Apps verkleinern auch innerHeight)
         this._vvFull = vv.height;
@@ -5694,6 +5705,34 @@
     }
   }
 
+  // Handy (unabhängig von der Ausrichtung – Android meldet im Querformat die Breite der langen Seite)
+  function isPhone() {
+    const sw = screen.width || 9999, sh = screen.height || 9999;
+    return Math.min(sw, sh) < 640 || (window.innerWidth || 9999) < 500 && matchMedia?.("(pointer:coarse)").matches;
+  }
+
+  // Bei offener Tastatur in einem Vollbild: Klassen und Höhe des Eingabefelds an den Platz anpassen
+  function kbCompact(card, kb, avail) {
+    const w = card?._wrap;
+    if (!w) return;
+    w.classList.toggle("kb", kb);
+    w.classList.toggle("kb-s", kb && avail < 420);
+    w.classList.toggle("kb-xs", kb && avail < 220);
+    const taMax = !kb ? 0 : avail < 330 ? 66 : avail < 480 ? 88 : 140;
+    if ((card._taMax || 0) !== taMax) { card._taMax = taMax; card._autosize?.(); }
+  }
+
+  // Ist die Bildschirmtastatur für das Eingabefeld dieser Karte offen? (iOS: visualViewport wird kleiner,
+  // Android: zusätzlich innerHeight – deshalb die volle Höhe ohne Fokus merken)
+  function kbOpen(card, state) {
+    const vv = window.visualViewport;
+    if (!vv) return false;
+    const focused = card?.shadowRoot?.activeElement === card?.$ta;
+    if (!focused) { state.full = vv.height; return false; }
+    const full = Math.max(window.innerHeight || 0, state.full || 0);
+    return full - vv.height > 120;
+  }
+
   // ------------------------------------------------------------ Kompakte Kachel
   class HaChatCompactCard extends HTMLElement {
     static getStubConfig() {
@@ -5914,7 +5953,7 @@
       }
       this._closePopup();
       // Auf dem Handy als Vollbild (ohne Rand, Kopfzeile unter der Statusleiste), sonst als Fenster
-      const phone = Math.min(window.innerWidth, screen.width || window.innerWidth) < 640;
+      const phone = isPhone() || Math.min(window.innerWidth, screen.width || window.innerWidth) < 640;
       const pop = document.createElement("div");
       pop.style.cssText = phone
         ? "position:fixed;inset:0;z-index:9999;background:var(--card-background-color,#fff);display:flex;flex-direction:column;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)"
@@ -5967,9 +6006,8 @@
     _fitPopup() {
       const pop = this._popEl, card = this._popupCard, vv = window.visualViewport;
       if (!pop || !card || !vv) return;
-      const full = Math.max(window.innerHeight || 0, this._popFull || 0);
-      const kb = card.shadowRoot?.activeElement === card.$ta && full - vv.height > 120;
-      if (!kb) this._popFull = vv.height;
+      this._popKb ||= {};
+      const kb = kbOpen(card, this._popKb);
       const box = card.$msgs;
       const atBottom = box && box.scrollHeight - box.scrollTop - box.clientHeight < 80;
       if (kb) {
@@ -5983,15 +6021,7 @@
       }
       // Beim Tippen die Leiste mit dem X ausblenden (mehr Platz für Nachrichten); Schließen nach dem Tippen
       if (this._popBar) this._popBar.style.display = kb ? "none" : "flex";
-      const w = card._wrap;
-      if (w) {
-        const avail = kb ? vv.height : 9999;
-        w.classList.toggle("kb", kb);
-        w.classList.toggle("kb-s", kb && avail < 420);
-        w.classList.toggle("kb-xs", kb && avail < 220);
-        const taMax = !kb ? 0 : avail < 330 ? 66 : avail < 480 ? 88 : 140;
-        if ((card._taMax || 0) !== taMax) { card._taMax = taMax; card._autosize?.(); }
-      }
+      kbCompact(card, kb, kb ? vv.height : 9999);
       if (atBottom && box) requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
     }
 
@@ -6016,12 +6046,187 @@
     }
   }
 
+  // ------------------------------------------------------------ Vollbild-Karte (Handy)
+  // Auf dem Handy liegt der Chat über dem Dashboard – unterhalb der Leiste von Home Assistant, die bedienbar
+  // bleibt. Beim Tippen nutzt er den ganzen sichtbaren Bereich über der Tastatur. Das Vollbild hängt direkt
+  // am Dokument (nicht im Dashboard), daher funktioniert es auf iOS und Android zuverlässig. Auf Tablet/PC,
+  // im Bearbeitungsmodus und in der Kartenvorschau verhält sich die Karte wie die normale große Karte.
+  class HaChatFullCard extends HTMLElement {
+    static getStubConfig() {
+      return {};
+    }
+
+    static getConfigForm() {
+      return {
+        schema: [
+          { name: "language", selector: { select: { mode: "dropdown", options: LANG_OPTIONS() } } },
+          { name: "height", selector: { text: {} } },
+        ],
+        computeLabel: (s) => FORM_LABELS()[s.name],
+        computeHelper: (s) => FORM_HELPERS()[s.name],
+      };
+    }
+
+    constructor() {
+      super();
+      this.attachShadow({ mode: "open" });
+      this._kbState = {};
+      this._tick = () => this._check();
+      this._fitH = () => this._fitOverlay();
+    }
+
+    setConfig(config) {
+      this.config = { ...(config || {}) };
+      if (this._card) this._card.setConfig(this._innerConfig());
+    }
+
+    getCardSize() {
+      return 12;
+    }
+
+    getGridOptions() {
+      return { columns: 12, rows: 12, min_columns: 6, min_rows: 6 };
+    }
+
+    set hass(hass) {
+      this._hass = hass;
+      if (this._card) this._card.hass = hass;
+      else if (this.isConnected) this._check();
+    }
+
+    connectedCallback() {
+      this._path = location.pathname;
+      this._check();
+      clearInterval(this._timer);
+      this._timer = setInterval(this._tick, 400);
+      window.addEventListener("resize", this._tick);
+      window.addEventListener("location-changed", this._tick);
+      window.addEventListener("popstate", this._tick);
+      window.visualViewport?.addEventListener("resize", this._fitH);
+      window.visualViewport?.addEventListener("scroll", this._fitH);
+    }
+
+    disconnectedCallback() {
+      clearInterval(this._timer);
+      this._timer = null;
+      window.removeEventListener("resize", this._tick);
+      window.removeEventListener("location-changed", this._tick);
+      window.removeEventListener("popstate", this._tick);
+      window.visualViewport?.removeEventListener("resize", this._fitH);
+      window.visualViewport?.removeEventListener("scroll", this._fitH);
+      // Tab gewechselt / Dashboard verlassen: Vollbild sofort weg
+      this._removeOverlay();
+    }
+
+    _innerConfig() {
+      const c = { ...(this.config?.language ? { language: this.config.language } : {}) };
+      if (this._ov) return { ...c, height: "100%", _overlay: true };
+      return { ...c, height: this.config?.height || "600px" };
+    }
+
+    // Steckt die Karte in einer Vorschau oder einem Bearbeitungsdialog von Home Assistant?
+    _inEditor() {
+      if (this.preview === true || this.editMode === true) return true;
+      if (/[?&]edit=1(&|$)/.test(location.search)) return true;
+      let el = this;
+      for (let i = 0; i < 60 && el; i++) {
+        const tag = el.tagName || "";
+        if (/^HUI-(CARD-PREVIEW|CARD-PICKER|DIALOG|CARD-ELEMENT-EDITOR|SECTION-EDIT)/.test(tag) || el.hasAttribute?.("preview")) return true;
+        el = el.assignedSlot || el.parentElement || el.getRootNode?.().host;
+      }
+      return false;
+    }
+
+    _wantOverlay() {
+      if (!this.isConnected) return false;
+      if (!isPhone() || this._inEditor()) return false;
+      if (location.pathname !== this._path) return false; // anderes Dashboard/anderer Tab, Karte noch nicht entfernt
+      if (document.visibilityState === "hidden") return !!this._ov;
+      return this.getClientRects().length > 0; // im Dashboard sichtbar (nicht in einem verborgenen Bereich)
+    }
+
+    _check() {
+      if (!this._hass) return;
+      const want = this._wantOverlay();
+      if (want !== this._ov || !this._card) this._mount(want);
+      else if (want) this._fitOverlay();
+    }
+
+    _mount(want) {
+      this._ov = want;
+      if (!this._card) this._card = document.createElement("ha-chat-card");
+      const card = this._card;
+      card.setConfig(this._innerConfig());
+      card.hass = this._hass;
+      if (want) {
+        if (!this._pop) {
+          const pop = document.createElement("div");
+          pop.className = "ha-chat-fullscreen";
+          pop.style.cssText = "position:fixed;left:0;right:0;bottom:0;top:0;z-index:3;display:flex;flex-direction:column;box-sizing:border-box;"
+            + "background:var(--primary-background-color,#fafafa);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+          pop.addEventListener("focusin", () => { setTimeout(this._fitH, 50); setTimeout(this._fitH, 350); });
+          pop.addEventListener("focusout", () => setTimeout(this._fitH, 80));
+          this._pop = pop;
+        }
+        card.style.cssText = "flex:1;min-height:0;display:block";
+        this._pop.appendChild(card);
+        if (!this._pop.isConnected) document.body.appendChild(this._pop);
+        this.shadowRoot.innerHTML = "";
+        this.style.display = "block";
+        this.style.minHeight = "1px";
+        this._fitOverlay();
+      } else {
+        this._removeOverlay();
+        card.style.cssText = "";
+        this.style.minHeight = "";
+        if (this.isConnected && card.parentNode !== this.shadowRoot) this.shadowRoot.appendChild(card);
+      }
+    }
+
+    _removeOverlay() {
+      if (this._pop) {
+        this._pop.remove();
+        this._pop = null;
+        if (this._card?.parentNode && !this.shadowRoot.contains(this._card)) this._card.remove();
+        this._ov = false;
+      }
+    }
+
+    _fitOverlay() {
+      const pop = this._pop, card = this._card, vv = window.visualViewport;
+      if (!pop || !card || !this._ov) return;
+      const kb = vv ? kbOpen(card, this._kbState) : false;
+      const box = card.$msgs;
+      const atBottom = box && box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+      if (kb) {
+        // Tastatur offen: ganzer sichtbarer Bereich (auch über der Leiste von Home Assistant)
+        pop.style.bottom = "auto";
+        Object.assign(pop.style, { top: vv.offsetTop + "px", left: vv.offsetLeft + "px", width: vv.width + "px", height: vv.height + "px", zIndex: "6" });
+        pop.style.padding = "env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0px env(safe-area-inset-left,0px)";
+      } else {
+        // Unterhalb der Leiste von Home Assistant: dort, wo die Karte im Dashboard beginnt
+        if (!(window.scrollY > 4)) {
+          const t = this.getBoundingClientRect().top;
+          const header = parseFloat(getComputedStyle(this).getPropertyValue("--header-height")) || 56;
+          this._top = t >= 0 && t < (window.innerHeight || 800) * 0.5 ? Math.round(t) : header;
+        }
+        const top = this._top ?? 0;
+        Object.assign(pop.style, { top: top + "px", left: "0px", width: "", height: "", bottom: "0px", zIndex: "3" });
+        pop.style.padding = (top < 1 ? "env(safe-area-inset-top,0px)" : "0px") + " env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+      }
+      kbCompact(card, kb, kb ? vv.height : 9999);
+      if (atBottom && box) requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+    }
+  }
+
   customElements.define("ha-chat-card", HaChatCard);
   customElements.define("ha-chat-compact-card", HaChatCompactCard);
+  customElements.define("ha-chat-full-card", HaChatFullCard);
   window.customCards = window.customCards || [];
   window.customCards.push(
     { type: "ha-chat-card", name: "HA Chat", description: T("Privater Chat für berechtigte Benutzer (WhatsApp-ähnlich)."), preview: false },
-    { type: "ha-chat-compact-card", name: "HA Chat – " + T("Kompakt"), description: T("Ungelesene Nachrichten, letzte Nachrichten und Schnellantwort."), preview: false }
+    { type: "ha-chat-compact-card", name: "HA Chat – " + T("Kompakt"), description: T("Ungelesene Nachrichten, letzte Nachrichten und Schnellantwort."), preview: false },
+    { type: "ha-chat-full-card", name: "HA Chat – " + T("Vollbild"), description: T("Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab."), preview: false }
   );
   console.info(`%c HA-CHAT %c ${VERSION} `, "background:#0277bd;color:#fff;padding:2px 4px;border-radius:3px 0 0 3px", "background:#e1f5fe;color:#01579b;padding:2px 4px;border-radius:0 3px 3px 0");
 })();

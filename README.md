@@ -31,6 +31,11 @@
 - **Hell- und Dunkelmodus** passend zum Home-Assistant-Design und seiner Akzentfarbe.
 - **Kompakte Kachel** mit Zahl der ungelesenen Nachrichten, den neuesten Nachrichten und Schnellantwort.
 
+### Neu in 2.4
+
+- **Karte „HA Chat – Vollbild“ für das Handy:** Der Chat liegt über der ganzen Seite, die Leiste von Home Assistant oben bleibt bedienbar (Menü, Tabs, Dialoge) – ohne Browser Mod. Beim Tippen sitzt das Eingabefeld direkt über der Tastatur, der Kopf des Chats oben (iPhone und Android). Beim Tabwechsel verschwindet der Chat sofort; auf Tablet/PC und im Bearbeitungsmodus erscheint die normale Karte.
+- Einrichtung: eigene Ansicht (am besten **Panel**) mit nur dieser Karte.
+
 ### Neu in 2.3
 
 - **Neues Eingabefeld:** flach wie in Messenger-Apps, rechts der Papierflieger, darunter eine Symbolleiste – Erwähnen, Emojis, Fotos & Videos, Kamera, Datei, Standort, Umfrage, Später senden und höchste Priorität sind mit einem Tipp erreichbar (statt über die Büroklammer).
@@ -68,7 +73,7 @@ Voraussetzung ist Home Assistant 2026.3 oder neuer. Ab Home Assistant 2026.11 is
 
 1. Den Link oben verwenden oder **Einstellungen → Marketplace → Über Link hinzufügen** wählen und `https://github.com/uh-si/ha-chat` eingeben. Dann **Installieren** und Home Assistant neu starten.
 2. **Einstellungen → Geräte & Dienste → Integration hinzufügen → HA Chat** und die Benutzer auswählen, die chatten dürfen.
-3. Dashboard bearbeiten → **Karte hinzufügen** → **HA Chat** (ganzer Chat) oder **HA Chat – Kompakt** (Kachel). Die Karte lädt sich selbst – eine Dashboard-Ressource ist nicht nötig.
+3. Dashboard bearbeiten → **Karte hinzufügen** → **HA Chat** (ganzer Chat), **HA Chat – Kompakt** (Kachel) oder **HA Chat – Vollbild** (fürs Handy, auf einer eigenen Ansicht). Die Karte lädt sich selbst – eine Dashboard-Ressource ist nicht nötig.
 
 Beide Karten lassen sich im grafischen Karten-Editor einstellen. Benutzer, Aufbewahrung, Push und Ereignisse lassen sich später unter **Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren** ändern. Die eingeklappten Abschnitte dort schalten Funktionen ein oder aus und legen Ruhezeiten, Sensoren, Tagesübersicht sowie **Befehle & Assist** fest.
 
@@ -226,6 +231,11 @@ Dies ist ein Community-Projekt. Es wird nicht vom Home-Assistant-Projekt erstell
 - **Light and dark mode** – follows your Home Assistant theme and accent colour.
 - **Compact tile** with unread count, the latest messages and a quick reply.
 
+### New in 2.4
+
+- **"HA Chat – Vollbild" (fullscreen) card for phones:** the chat covers the whole page while the Home Assistant header stays usable (menu, tabs, dialogs) – no Browser Mod needed. While typing, the message field sits right above the keyboard and the chat header at the top (iPhone and Android). Switching tabs hides the chat immediately; tablets/PCs and edit mode show the regular card.
+- Setup: a view of its own (ideally **Panel**) containing only this card.
+
 ### New in 2.3
 
 - **New message field:** flat like in messenger apps, with the paper plane on the right and a toolbar below – mention, emoji, photos & videos, camera, file, location, poll, send later and highest priority are one tap away (instead of the paperclip menu).
@@ -255,7 +265,7 @@ Requires Home Assistant 2026.3 or newer. On Home Assistant 2026.11 and newer the
 
 1. Use the link above, or open **Settings → Marketplace**, choose **Add from link** and enter `https://github.com/uh-si/ha-chat`. Then select **Install** and restart Home Assistant.
 2. Go to **Settings → Devices & services → Add integration**, choose **HA Chat** and select the users who may use the chat.
-3. Edit a dashboard, select **Add card** and search for **HA Chat** (full chat) or **HA Chat – Kompakt** (tile). The card loads itself – no dashboard resource needed.
+3. Edit a dashboard, select **Add card** and search for **HA Chat** (full chat), **HA Chat – Kompakt** (tile) or **HA Chat – Vollbild** (fullscreen for phones, on a view of its own). The card loads itself – no dashboard resource needed.
 
 Both cards can be configured in the visual card editor. Users, message retention, push notifications and events can be changed later under **Settings → Devices & services → HA Chat → Configure**. The collapsible sections there switch features on or off and set quiet hours, sensors, the daily agenda and **Commands & Assist**.
 
