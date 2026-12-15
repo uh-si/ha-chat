@@ -1,9 +1,3 @@
-"""Funktionen ab 2.1.0.
-
-Stummschalten, Ruhezeiten, Anheften, Umfragen, Später senden, Erinnerungen,
-Tagesübersicht aus dem Kalender und die Daten für die Sensoren. Alles lässt sich in den
-Optionen der Integration ein- und ausschalten.
-"""
 from __future__ import annotations
 
 import logging
@@ -44,7 +38,7 @@ from .const import (
     SYSTEM_SENDER,
 )
 
-if TYPE_CHECKING:  # pragma: no cover
+if TYPE_CHECKING:
     from .manager import ChatManager
 
 _LOGGER = logging.getLogger(__name__)
@@ -52,8 +46,6 @@ _LOGGER = logging.getLogger(__name__)
 TIME_RE = re.compile(r"^([01]?\d|2[0-3]):([0-5]\d)(:[0-5]\d)?$")
 MUTE_DURATIONS = {"8h": 8 * 3600, "1w": 7 * 86400}
 QUIET_MODES = ("default", "off", "on")
-# Tagesübersicht: nach so vielen Stunden über der eingestellten Uhrzeit wird sie für heute ausgelassen
-# (z. B. wenn Home Assistant den ganzen Vormittag aus war)
 AGENDA_GRACE = timedelta(hours=6)
 MAX_AHEAD = 366 * 86400
 
@@ -69,7 +61,6 @@ def norm_time(value: Any, fallback: str) -> str:
 
 
 def in_window(now_min: int, start: str, end: str) -> bool:
-    """Liegt die Minute des Tages im Zeitfenster? Fenster über Mitternacht (22:00–07:00) erlaubt."""
     s, e = parse_time(start), parse_time(end)
     if not s or not e:
         return False
@@ -82,15 +73,13 @@ def in_window(now_min: int, start: str, end: str) -> bool:
 
 
 def _error(code: str, message: str) -> Exception:
-    from .manager import ChatError  # noqa: PLC0415  (zirkulärer Import)
+    from .manager import ChatError
 
     return ChatError(code, message)
 
 
 class FeaturesMixin:
-    """Wird von ChatManager geerbt."""
 
-    # ------------------------------------------------------------ Optionen
     def opt(self: ChatManager, key: str) -> Any:
         value = self.options.get(key)
         return DEFAULTS[key] if value is None else value
@@ -99,7 +88,6 @@ class FeaturesMixin:
         return FK_DOMAIN in self.hass.config.components
 
     def features(self: ChatManager) -> dict[str, Any]:
-        """Was die Karte anbieten darf."""
         return {
             "pins": bool(self.opt(CONF_PINS)),
             "polls": bool(self.opt(CONF_POLLS)),
@@ -114,12 +102,9 @@ class FeaturesMixin:
             raise _error("disabled", "Diese Funktion ist ausgeschaltet")
 
     def _unread_changed(self: ChatManager, user_ids: list[str] | None = None) -> None:
-        """Sensoren neu berechnen lassen (None = alle)."""
         async_dispatcher_send(self.hass, SIGNAL_UNREAD, user_ids)
 
-    # ------------------------------------------------------------ Stummschalten
     def muted_until(self: ChatManager, user_id: str, conv_id: int) -> float | None:
-        """-1 = dauerhaft, Zeitstempel = bis dann, None = nicht stumm."""
         until = self.mutes.get(user_id, {}).get(conv_id)
         if until is None:
             return None
@@ -155,7 +140,6 @@ class FeaturesMixin:
                     await self._run(self.store.set_mute, uid, cid, None)
                     await self._emit_conversation(cid, [uid])
 
-    # ------------------------------------------------------------ Ruhezeiten
     def quiet_window(self: ChatManager, user_id: str) -> tuple[str, str] | None:
         s = self.settings.get(user_id, {})
         mode = s.get("quiet_mode") or "default"
@@ -198,21 +182,15 @@ class FeaturesMixin:
         if mode == "on" and (not parse_time(start) or not parse_time(end)):
             raise _error("invalid", "Ungültige Uhrzeit")
         current = self.settings.setdefault(user_id, {"show_presence": True})
-        # ohne Angabe bleiben die eigenen Zeiten erhalten (z. B. beim Umschalten auf „Vorgabe“)
         start = norm_time(start, "22:00") if parse_time(start) else current.get("quiet_start")
         end = norm_time(end, "07:00") if parse_time(end) else current.get("quiet_end")
         current.update({"quiet_mode": mode, "quiet_start": start, "quiet_end": end})
         await self._run(self.store.set_quiet, user_id, mode, start, end)
-        # Ruhezeit gerade beendet? Dann gleich die Zusammenfassung schicken
         await self._quiet_summaries()
         self._unread_changed([user_id])
         return self.quiet_view(user_id)
 
     def _push_blocked(self: ChatManager, user_id: str, conv_id: int, msg: dict[str, Any]) -> bool:
-        """Push unterdrücken? Stumm: ganz still. Ruhezeit: für die Zusammenfassung merken.
-
-        Höchste Priorität kommt immer durch, eigene Erinnerungen kommen durch die Ruhezeit.
-        """
         if msg.get("important"):
             return False
         if self.muted_until(user_id, conv_id) is not None:
@@ -234,7 +212,6 @@ class FeaturesMixin:
         return False
 
     async def _quiet_summaries(self: ChatManager) -> None:
-        """Nach der Ruhezeit eine einzige Push mit dem, was noch ungelesen ist."""
         for uid in self.allowed:
             s = self.settings.get(uid) or {}
             if not s.get("quiet_missed") or self.in_quiet(uid):
@@ -274,10 +251,9 @@ class FeaturesMixin:
                         blocking=False,
                     )
                     self._push_sent(service, 0)
-                except Exception:  # noqa: BLE001
+                except Exception:
                     _LOGGER.warning("Push an %s fehlgeschlagen", service, exc_info=True)
 
-    # ------------------------------------------------------------ Anheften
     async def async_pin(self: ChatManager, user_id: str, msg_id: int, pinned: bool) -> None:
         self._need(CONF_PINS)
         msg = await self._run(self.store.get_message, msg_id)
@@ -311,7 +287,6 @@ class FeaturesMixin:
             })
         return out
 
-    # ------------------------------------------------------------ Umfragen
     async def async_create_poll(
         self: ChatManager, sender_id: str, conv_id: int, question: str, options: list[str],
         multiple: bool = False, anonymous: bool = False, closes_at: float | None = None,
@@ -402,7 +377,6 @@ class FeaturesMixin:
                 "conversation_id": msg["conversation_id"],
                 "conversation_name": (conv or {}).get("name") or "",
                 "question": msg["text"],
-                # anonyme Umfrage: auch Automationen erfahren nicht, wer abgestimmt hat
                 "user_id": None if anon else user_id,
                 "user_name": None if anon else self.user_name(user_id),
                 "options": [poll["options"][o] for o in chosen],
@@ -414,7 +388,6 @@ class FeaturesMixin:
         await self._emit_updated(msg["conversation_id"], msg_id)
 
     async def async_close_poll(self: ChatManager, user_id: str | None, msg_id: int) -> None:
-        """user_id None = automatisch (Ablaufzeit erreicht)."""
         msg = await self._run(self.store.get_message, msg_id)
         if msg is None or msg["deleted"]:
             raise _error("not_found", "Nachricht nicht gefunden")
@@ -448,7 +421,6 @@ class FeaturesMixin:
         )
         await self._emit_updated(msg["conversation_id"], msg_id)
 
-    # ------------------------------------------------------------ Später senden & Erinnerungen
     @staticmethod
     def _check_due(due: float) -> float:
         due = float(due)
@@ -532,7 +504,6 @@ class FeaturesMixin:
         await self._deliver(item, raise_errors=True)
 
     async def _deliver(self: ChatManager, item: dict[str, Any], raise_errors: bool = False) -> None:
-        # zuerst entfernen – so geht nichts doppelt raus, auch wenn das Senden scheitert
         await self._run(self.store.delete_scheduled, item["id"])
         self._emit_scheduled(item["user_id"])
         try:
@@ -547,12 +518,11 @@ class FeaturesMixin:
                 ref = {"kind": "reminder", "message_id": item["message_id"],
                        "conversation_id": item["conversation_id"]}
                 await self.async_send(SYSTEM_SENDER, personal, item["text"] or "…", ref=ref)
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:
             if raise_errors:
                 raise
             _LOGGER.warning("HA Chat: geplante Nachricht %s konnte nicht gesendet werden: %s", item["id"], err)
 
-    # ------------------------------------------------------------ Tagesübersicht
     def agenda_view(self: ChatManager, user_id: str) -> dict[str, Any]:
         a = self.settings.get(user_id, {}).get("agenda") or {}
         return {
@@ -602,7 +572,6 @@ class FeaturesMixin:
     async def async_agenda_text(
         self: ChatManager, calendars: list[str], lang: str, day: date | None = None, skip_empty: bool = True
     ) -> str | None:
-        """Termine eines Tages als Nachricht. None, wenn nichts ansteht und leere Tage entfallen."""
         day = day or dt_util.now().date()
         start = dt_util.start_of_local_day(day)
         end = start + timedelta(days=1)
@@ -612,7 +581,7 @@ class FeaturesMixin:
                 {"entity_id": calendars, "start_date_time": start.isoformat(), "end_date_time": end.isoformat()},
                 blocking=True, return_response=True,
             )
-        except Exception:  # noqa: BLE001
+        except Exception:
             _LOGGER.warning("HA Chat: Termine konnten nicht gelesen werden", exc_info=True)
             return None
         names = {c["entity_id"]: c["name"] for c in self.calendars()}
@@ -626,7 +595,7 @@ class FeaturesMixin:
                     item["cals"].append(label)
         lines = []
         for (summary, s, e), item in sorted(merged.items(), key=lambda kv: (len(kv[0][1]) > 10, kv[0][1], kv[0][0])):
-            if len(s) <= 10:  # ganztägig: nur Datum
+            if len(s) <= 10:
                 when = i18n.text("all_day", lang)
             else:
                 sd, ed = _parse_dt(s), _parse_dt(e)
@@ -664,7 +633,6 @@ class FeaturesMixin:
                 if text:
                     await self.async_send(SYSTEM_SENDER, await self.async_personal_home(uid), text)
 
-    # ------------------------------------------------------------ Takt (alle 30 Sekunden)
     async def async_tick(self: ChatManager, *_: Any) -> None:
         if self._ticking or self.closed:
             return
@@ -675,17 +643,16 @@ class FeaturesMixin:
             for msg_id in await self._run(self.store.open_polls_due, time.time()):
                 try:
                     await self.async_close_poll(None, msg_id)
-                except Exception:  # noqa: BLE001
+                except Exception:
                     _LOGGER.debug("Umfrage %s konnte nicht beendet werden", msg_id, exc_info=True)
             await self._expire_mutes()
             await self._quiet_summaries()
             await self._agenda_tick()
-        except Exception:  # noqa: BLE001
+        except Exception:
             _LOGGER.exception("HA Chat: Fehler im Zeitplan")
         finally:
             self._ticking = False
 
-    # ------------------------------------------------------------ Sensoren
     async def async_sensor_data(self: ChatManager, user_id: str) -> dict[str, Any]:
         rows = await self._run(self.store.unread_by_conversation, user_id)
         chats: dict[str, int] = {}

@@ -1,4 +1,3 @@
-"""HTTP-Endpunkte für Datei-Upload und Medien-Abruf."""
 from __future__ import annotations
 
 import os
@@ -11,9 +10,6 @@ from homeassistant.components.http import HomeAssistantView
 from . import i18n
 from .const import DOMAIN, MAX_UPLOAD_BYTES
 
-# Nur diese Typen werden im Browser direkt angezeigt; alles andere (z. B. SVG, HTML, PDF)
-# wird als Download ausgeliefert, damit hochgeladene Dateien keinen Code im
-# Home-Assistant-Kontext ausführen können.
 INLINE_TYPES = {
     "image/jpeg", "image/png", "image/gif", "image/webp", "image/avif", "image/heic", "image/heif", "image/bmp",
     "video/mp4", "video/webm", "video/quicktime", "video/ogg", "video/3gpp",
@@ -23,7 +19,7 @@ INLINE_TYPES = {
 
 try:
     from homeassistant.helpers.http import KEY_HASS_USER
-except ImportError:  # ältere Versionen
+except ImportError:
     KEY_HASS_USER = "hass_user"
 
 
@@ -40,7 +36,6 @@ class _BaseView(HomeAssistantView):
 
 
 class ChatUploadView(_BaseView):
-    """Nimmt Dateien (Bilder, Videos, Dokumente) entgegen."""
 
     url = "/api/ha_chat/upload"
     name = "api:ha_chat:upload"
@@ -99,7 +94,6 @@ class ChatUploadView(_BaseView):
 
 
 class ChatMediaView(_BaseView):
-    """Liefert Anhänge nur an Mitglieder der jeweiligen Unterhaltung aus."""
 
     url = "/api/ha_chat/media/{att_id}"
     name = "api:ha_chat:media"
@@ -129,7 +123,6 @@ class ChatMediaView(_BaseView):
 
 
 class ChatAvatarView(_BaseView):
-    """Liefert Profilbilder nur an berechtigte Chat-Benutzer aus."""
 
     url = "/api/ha_chat/avatar/{user_id}"
     name = "api:ha_chat:avatar"
@@ -155,7 +148,6 @@ class ChatAvatarView(_BaseView):
 
 
 class ChatGroupAvatarView(_BaseView):
-    """Liefert Gruppenbilder nur an Mitglieder der Gruppe aus."""
 
     url = "/api/ha_chat/group_avatar/{conv_id}"
     name = "api:ha_chat:group_avatar"
@@ -185,7 +177,6 @@ class ChatGroupAvatarView(_BaseView):
 
 
 class ChatExportView(_BaseView):
-    """Chatverlauf als HTML-Seite. Wird über einen kurzlebigen signierten Link geöffnet."""
 
     url = "/api/ha_chat/export/{conv_id}"
     name = "api:ha_chat:export"
@@ -198,7 +189,7 @@ class ChatExportView(_BaseView):
             return web.Response(status=403)
         try:
             name, data = await manager.async_export(user.id, int(conv_id))
-        except (ValueError, Exception):  # noqa: BLE001  (unbekannt oder kein Mitglied)
+        except (ValueError, Exception):
             return web.Response(status=404)
         safe = quote(f"HA Chat - {name}.html")
         return web.Response(
@@ -208,7 +199,6 @@ class ChatExportView(_BaseView):
                 "Content-Disposition": f"inline; filename*=UTF-8''{safe}",
                 "Cache-Control": "private, no-store",
                 "X-Content-Type-Options": "nosniff",
-                # Die Seite enthält kein Skript; Fotos sind eingebettet
                 "Content-Security-Policy": "default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
                 "Referrer-Policy": "no-referrer",
             },

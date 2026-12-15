@@ -1,4 +1,3 @@
-"""Chat-Export: eine eigenständige HTML-Seite zum Lesen, Teilen oder Drucken (als PDF)."""
 from __future__ import annotations
 
 import base64
@@ -15,8 +14,8 @@ from .const import SYSTEM_SENDER
 
 _LOGGER = logging.getLogger(__name__)
 
-MAX_IMAGES = 400            # mehr Fotos werden nur noch als Dateiname aufgeführt
-IMAGE_EDGE = 900            # längste Kante der eingebetteten Fotos (Pixel)
+MAX_IMAGES = 400
+IMAGE_EDGE = 900
 MAX_SOURCE_BYTES = 40 * 1024 * 1024
 URL_RE = re.compile(r"(https?://[^\s<]+)")
 
@@ -72,13 +71,12 @@ def _linkify(text: str) -> str:
 
 
 def _thumb(path: str) -> str | None:
-    """Foto verkleinert als data:-URL (JPEG). None, wenn es sich nicht öffnen lässt (z. B. HEIC)."""
     try:
-        import os  # noqa: PLC0415
+        import os
 
         if os.path.getsize(path) > MAX_SOURCE_BYTES:
             return None
-        from PIL import Image, ImageOps  # noqa: PLC0415
+        from PIL import Image, ImageOps
 
         with Image.open(path) as im:
             im = ImageOps.exif_transpose(im)
@@ -90,7 +88,7 @@ def _thumb(path: str) -> str | None:
             buf = io.BytesIO()
             im.convert("RGB").save(buf, "JPEG", quality=72, optimize=True)
         return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
-    except Exception:  # noqa: BLE001
+    except Exception:
         _LOGGER.debug("Foto %s nicht exportierbar", path, exc_info=True)
         return None
 
@@ -114,8 +112,7 @@ def build_export(
     user_name: Callable[[str], str],
     attachment_path: Callable[[str], str | None],
 ) -> bytes:
-    """Baut die HTML-Seite. Läuft im Executor (Fotos verkleinern)."""
-    t = lambda key, **kw: i18n.text(key, lang, **kw)  # noqa: E731
+    t = lambda key, **kw: i18n.text(key, lang, **kw)
     by_id = {m["id"]: m for m in messages}
     now = dt_util.now()
     parts = [

@@ -1,4 +1,3 @@
-"""Zentrale Logik für HA Chat: Unterhaltungen, Nachrichten, Live-Events, Push."""
 from __future__ import annotations
 
 import asyncio
@@ -53,20 +52,14 @@ _LOGGER = logging.getLogger(__name__)
 
 SIGN_EXPIRY = timedelta(days=1)
 EXPORT_MAX_MESSAGES = 20000
-# So lange wird gewartet, ob die Nachricht direkt gelesen wird, bevor eine Push-Nachricht rausgeht.
 PUSH_DELAY_SECONDS = 4
-# Die kostenlose Push-Zustellung von Home Assistant erlaubt 500 Pushs pro Gerät und Tag (UTC).
-# Ab dieser Anzahl Chat-Pushs wird gedrosselt, damit genug für andere Meldungen
-# (z. B. Alarme aus Automationen) übrig bleibt.
 PUSH_SOFT_LIMIT = 350
 PUSH_THROTTLE_SECONDS = 600
 TEST_PUSH_DELAY = 10
-# Erlaubte Dashboard-Pfade für den Sprung aus der Push (z. B. /dashboard-chat/0)
 VIEW_PATH_RE = re.compile(r"^/[A-Za-z0-9._~\-]+(/[A-Za-z0-9._~\-]+)*/?$")
 
 
 class ChatError(HomeAssistantError):
-    """Fehler, der an die Karte zurückgegeben wird."""
 
     def __init__(self, code: str, message: str) -> None:
         super().__init__(message)
@@ -75,39 +68,27 @@ class ChatError(HomeAssistantError):
 
 
 class ChatManager(FeaturesMixin, ExtrasMixin):
-    """Hält Zustand und Logik des Chats."""
 
     def __init__(self, hass: HomeAssistant, store: ChatStore, options: dict[str, Any]) -> None:
         self.hass = hass
         self.store = store
         self.options = options
         self.user_names: dict[str, str] = {}
-        # user_id -> {"path": ..., "updated_at": ...}
         self.avatars: dict[str, dict[str, Any]] = {}
-        # user_id -> {key: (connection, msg_id)}
         self._subs: dict[str, dict[int, tuple[Any, int]]] = {}
-        # id(connection) -> conversation_id, das gerade offen und sichtbar ist
         self._focus: dict[int, int | None] = {}
-        # id(connection) -> user_id, solange die Karte dort aktiv benutzt wird ("online")
         self._active: dict[int, str] = {}
-        # user_id -> {"show_presence": bool, "last_seen": float | None}
         self.settings: dict[str, dict[str, Any]] = {}
-        # Notify-Dienst -> [UTC-Tag, Anzahl Chat-Pushs]
         self._push_count: dict[str, list[Any]] = {}
-        # (Notify-Dienst, conversation_id) -> Zeitpunkt der letzten Push
         self._push_last: dict[tuple[str, int], float] = {}
         self._throttle_warned: set[str] = set()
-        # user_id -> {conversation_id: stumm bis (-1 = dauerhaft)}
         self.mutes: dict[str, dict[int, float]] = {}
-        # Für wen gerade eine Nachricht aufbereitet wird (Umfragen zeigen die eigene Stimme)
         self._viewer: str | None = None
         self._ticking = False
-        # @Haus: wer gerade auf eine Antwort wartet, und das laufende Assist-Gespräch je Chat
         self._assist_busy: set[str] = set()
         self._assist_conv: dict[int, tuple[str, float]] = {}
         self.closed = False
 
-    # ------------------------------------------------------------ Optionen
     @property
     def allowed(self) -> list[str]:
         return list(self.options.get(CONF_USERS, []))
@@ -120,7 +101,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         return bool(user_id) and user_id in self.allowed
 
     async def async_load_users(self) -> None:
-        """Anzeigenamen (nicht die Anmeldenamen) aller Benutzer laden."""
         names = {}
         for user in await self.hass.auth.async_get_users():
             if not user.system_generated:
@@ -139,11 +119,9 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
 
     @callback
     def emit_users_changed(self) -> None:
-        """Offene Karten laden Namen und Profilbilder neu."""
         self._emit(self.allowed, lambda _t: {"event": "users_changed"})
 
     async def async_ensure_house(self) -> None:
-        """Gemeinsamer Kanal 'Home' mit allen berechtigten Benutzern."""
         conv_id = await self._run(self.store.find_system)
         allowed = self.allowed
         if conv_id is None:
@@ -154,9 +132,7 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             return
         conv = await self._run(self.store.get_conversation, conv_id)
         if conv["name"] != HOUSE_CONVERSATION_NAME:
-            # z. B. Update von einer Version, in der der Kanal noch "Haus" hieß
             await self._run(self.store.rename, conv_id, HOUSE_CONVERSATION_NAME)
-        # persönliche Kanäle heißen immer wie PERSONAL_HOME_NAME (1.8.0 hieß er noch „Home – privat“)
         await self._run(self.store.rename_personal, PERSONAL_HOME_NAME)
         current = {m["user_id"] for m in conv["members"]}
         add = [u for u in allowed if u not in current]
@@ -168,7 +144,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         return await self.hass.async_add_executor_job(fn, *args)
 
     def resolve_user(self, value: str) -> str:
-        """Chat-Benutzer aus Benutzer-ID, Anzeigename oder Person (person.xyz) ermitteln."""
         raw = str(value or "").strip()
         if not raw:
             raise ChatError("invalid", "Kein Benutzer angegeben")
@@ -184,7 +159,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         low = raw.casefold()
         hits = [u for u in allowed if self.user_name(u).casefold() == low]
         if not hits:
-            # auch nur der Vorname, z. B. „Max“ für „Max Mustermann“
             hits = [u for u in allowed if self.user_name(u).casefold().split(" ")[0] == low]
         if len(hits) == 1:
             return hits[0]
@@ -193,14 +167,12 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         raise ChatError("not_found", f"Chat-Benutzer „{raw}“ nicht gefunden")
 
     async def async_personal_home(self, user_id: str) -> int:
-        """Persönlicher Kanal „Home – Messages“ eines Benutzers (wird bei Bedarf angelegt)."""
         conv_id = await self._run(self.store.find_personal, user_id)
         if conv_id is None:
             conv_id = await self._run(self.store.create_personal, user_id, PERSONAL_HOME_NAME, SYSTEM_SENDER)
             await self._emit_conversation(conv_id, [user_id])
         return conv_id
 
-    # ------------------------------------------------------------ Darstellung
     def user_name(self, user_id: str | None) -> str:
         if user_id == SYSTEM_SENDER:
             return SYSTEM_SENDER_NAME
@@ -208,7 +180,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
 
     @callback
     def user_picture(self, user_id: str, token_id: str | None = None) -> str | None:
-        """Eigenes Chat-Profilbild, sonst das Bild der Person in Home Assistant."""
         av = self.avatars.get(user_id)
         if av and token_id:
             url = f"/api/ha_chat/avatar/{user_id}?v={int(av['updated_at'])}"
@@ -327,7 +298,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             "pins": await self._pins_view(conv_id, user_id),
         }
 
-    # ------------------------------------------------------------ Live-Events
     @callback
     def subscribe(self, user_id: str, connection: Any, msg_id: int) -> Callable[[], None]:
         key = id(connection) * 100000 + msg_id
@@ -344,14 +314,12 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
     @callback
     def set_focus(self, connection: Any, conv_id: int | None, active: bool | None = None) -> None:
         self._focus[id(connection)] = conv_id
-        if active is None:  # ältere Karten senden nur den offenen Chat
+        if active is None:
             active = conv_id is not None
         uid = connection.user.id
-        # Nur Verbindungen mit Live-Abo zählen – nur dann wird "offline" beim Trennen sicher erkannt.
         subscribed = any(conn is connection for conn, _ in self._subs.get(uid, {}).values())
         self._set_active(id(connection), uid, bool(active) and subscribed)
 
-    # ------------------------------------------------------------ Online-Status
     def show_presence(self, user_id: str) -> bool:
         return bool(self.settings.get(user_id, {}).get("show_presence", True))
 
@@ -366,7 +334,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
 
     @callback
     def presence_view(self, viewer: str) -> dict[str, dict[str, Any]]:
-        """Wer seinen eigenen Status verbirgt, sieht auch den der anderen nicht."""
         if not self.show_presence(viewer):
             return {}
         return {
@@ -421,7 +388,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         })
 
     async def async_shutdown(self) -> None:
-        """Beim Entladen: "zuletzt online" der gerade aktiven Benutzer sichern."""
         now = time.time()
         for uid in set(self._active.values()):
             try:
@@ -446,7 +412,7 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
                     conn.send_message(
                         websocket_api.event_message(msg_id, build(conn.refresh_token_id))
                     )
-                except Exception:  # noqa: BLE001
+                except Exception:
                     _LOGGER.debug("Event konnte nicht gesendet werden", exc_info=True)
                 finally:
                     self._viewer = None
@@ -464,7 +430,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         conv = await self._run(self.store.get_conversation, conv_id)
         return [m["user_id"] for m in conv["members"]] if conv else []
 
-    # ------------------------------------------------------------ Prüfungen
     async def _check_member(self, conv_id: int, user_id: str) -> dict[str, Any]:
         conv = await self._run(self.store.get_conversation, conv_id)
         if conv is None or user_id not in [m["user_id"] for m in conv["members"]]:
@@ -477,7 +442,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             raise ChatError("not_allowed", "Nur eigene Nachrichten können geändert werden")
         return msg
 
-    # ------------------------------------------------------------ Aktionen
     async def async_list(self, user_id: str, token_id: str | None) -> list[dict[str, Any]]:
         ids = await self._run(self.store.conversations_for, user_id)
         result = []
@@ -632,7 +596,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         return conv.get("avatar_path")
 
     async def async_hide(self, user_id: str, msg_id: int) -> None:
-        """Nachricht nur für sich selbst ausblenden ("Für mich löschen")."""
         msg = await self._run(self.store.get_message, msg_id)
         if msg is None:
             raise ChatError("not_found", "Nachricht nicht gefunden")
@@ -646,7 +609,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         self._unread_changed([user_id])
 
     async def async_clear_history(self, user_id: str, conv_id: int) -> None:
-        """Alle bisherigen Nachrichten eines Chats nur für sich selbst ausblenden."""
         await self._check_member(conv_id, user_id)
         upto = await self._run(self.store.clear_history, conv_id, user_id)
         self._emit([user_id], lambda _t: {
@@ -715,9 +677,7 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             self._maybe_assist(sender_id, conv_id, msg)
         return msg_id
 
-    # ------------------------------------------------------------ Erwähnungen & Ereignisse
     def mentioned(self, members: list[str], sender_id: str, text: str) -> list[str]:
-        """Mitglieder, die mit @Anzeigename erwähnt wurden."""
         low = (text or "").lower()
         if "@" not in low:
             return []
@@ -727,7 +687,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         ]
 
     async def _fire_message_event(self, conv_id: int, msg: dict[str, Any], members: list[str]) -> None:
-        """Ereignis "ha_chat_message" für Automationen (nicht für eigene Home-Meldungen)."""
         conv = await self._run(self.store.get_conversation, conv_id)
         if conv is None:
             return
@@ -753,10 +712,8 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             context=Context(user_id=msg["sender_id"]),
         )
 
-    # ------------------------------------------------------------ Standort
     @callback
     def _tracker_fixes(self, user_id: str) -> tuple[bool, list[dict[str, Any]]]:
-        """Positionen aller Geräte-Tracker der Person, die mit diesem Benutzer verknüpft ist."""
         person = next(
             (s for s in self.hass.states.async_all("person") if s.attributes.get("user_id") == user_id),
             None,
@@ -779,7 +736,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         return True, fixes
 
     async def async_locate(self, user_id: str, refresh: bool, wait_seconds: int = 25) -> dict[str, Any]:
-        """Ermittelt den Standort aus der Companion App; fordert auf Wunsch einen frischen an."""
         has_person, before = self._tracker_fixes(user_id)
         if not has_person:
             return {"status": "no_person", "fixes": []}
@@ -792,7 +748,7 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
                         "notify", service, {"message": "request_location_update"}, blocking=False
                     )
                     requested.append(service)
-                except Exception:  # noqa: BLE001
+                except Exception:
                     _LOGGER.debug("Standortanfrage an %s fehlgeschlagen", service, exc_info=True)
         fresh: list[dict[str, Any]] = []
         if requested:
@@ -813,7 +769,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             "now": time.time(),
         }
 
-    # ------------------------------------------------------------ Weiterleiten
     async def async_forward(self, user_id: str, msg_id: int, targets: list[int]) -> int:
         src = await self._run(self.store.get_message, msg_id)
         if src is None or src["deleted"]:
@@ -826,7 +781,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             if src.get("attachment_id"):
                 att = await self._run(self.store.get_attachment, src["attachment_id"])
                 if att:
-                    # Anhänge sind pro Unterhaltung geschützt – daher eine Kopie anlegen
                     att_id, path = self.new_attachment_path(att["filename"])
                     await self._run(_copy_file, att["path"], path)
                     await self.async_register_attachment(
@@ -841,7 +795,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             count += 1
         return count
 
-    # ------------------------------------------------------------ Antwortknöpfe
     async def async_press(self, user_id: str, msg_id: int, index: int) -> None:
         msg = await self._run(self.store.get_message, msg_id)
         if msg is None or msg["deleted"]:
@@ -873,7 +826,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         await self._emit_updated(msg["conversation_id"], msg_id)
         await self.async_read(user_id, msg["conversation_id"], None)
 
-    # ------------------------------------------------------------ Gelesen von …
     async def async_read_info(self, user_id: str, msg_id: int) -> list[dict[str, Any]]:
         msg = await self._run(self.store.get_message, msg_id)
         if msg is None or msg["sender_id"] != user_id:
@@ -884,7 +836,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             for uid, at in times.items() if uid != user_id
         ]
 
-    # ------------------------------------------------------------ Medien-Übersicht
     async def async_media(
         self, user_id: str, conv_id: int, kind: str, before: int | None, limit: int, token_id: str | None
     ) -> list[dict[str, Any]]:
@@ -950,7 +901,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             "name": self.user_name(user_id),
         })
 
-    # ------------------------------------------------------------ Anhänge
     def new_attachment_path(self, filename: str) -> tuple[str, str]:
         att_id = secrets.token_urlsafe(16)
         ext = os.path.splitext(filename)[1][:10].lower()
@@ -993,9 +943,7 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
             return None
         return att
 
-    # ------------------------------------------------------------ Export
     async def async_export(self, user_id: str, conv_id: int) -> tuple[str, bytes]:
-        """Chatverlauf als HTML-Seite (nur was der Benutzer selbst sieht)."""
         await self._check_member(conv_id, user_id)
         view = await self.async_conversation_view(conv_id, user_id, None)
         if view is None:
@@ -1022,7 +970,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         ))
         return view["name"], data
 
-    # ------------------------------------------------------------ Profilbilder
     async def async_set_avatar(self, user_id: str, data: bytes) -> None:
         ext = _image_ext(data)
         path = os.path.join(self.store.media_dir, f"avatar_{secrets.token_urlsafe(12)}{ext}")
@@ -1045,10 +992,8 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         av = self.avatars.get(user_id)
         return av["path"] if av else None
 
-    # ------------------------------------------------------------ Push
     @callback
     def push_devices(self, user_id: str) -> list[dict[str, Any]]:
-        """Smartphones/Tablets (Companion App) eines Benutzers und ihr Push-Zustand."""
         devices = []
         for entry in self.hass.config_entries.async_entries("mobile_app"):
             if entry.data.get("user_id") != user_id:
@@ -1083,7 +1028,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         return cnt[1] if cnt and cnt[0] == self._utc_day() else 0
 
     def _push_allowed(self, service: str, conv_id: int) -> bool:
-        """Drosselt Chat-Pushs, wenn ein Gerät heute schon sehr viele bekommen hat."""
         if self._sent_today(service) < PUSH_SOFT_LIMIT:
             return True
         if service not in self._throttle_warned:
@@ -1105,7 +1049,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         self._push_last[(service, conv_id)] = time.time()
 
     def lang(self, user_id: str | None) -> str:
-        """Sprache eines Benutzers ("de"/"en"): von der Karte gemeldet, sonst die der Instanz."""
         stored = self.settings.get(user_id or "", {}).get("language")
         return i18n.norm(stored or self.hass.config.language)
 
@@ -1118,7 +1061,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         return lang
 
     async def async_set_view_path(self, user_id: str, kind: str, path: str) -> bool:
-        """Die Karte meldet, auf welchem Dashboard sie angezeigt wird."""
         path = (path or "").split("?", 1)[0].split("#", 1)[0].strip()
         if len(path) > 200 or not VIEW_PATH_RE.match(path) or kind not in ("card", "compact"):
             return False
@@ -1131,11 +1073,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         return True
 
     def _dashboard_link(self, conv_id: int | None, user_id: str | None = None) -> str:
-        """Ziel beim Tippen auf die Push: dort, wo der Benutzer die Chat-Karte nutzt.
-
-        Reihenfolge: zuletzt benutzte Chat-Karte > Dashboard mit der Chat-Kachel >
-        eingestellter Dashboard-Pfad der Integration.
-        """
         learned = self.settings.get(user_id or "", {})
         base = (
             learned.get("card_path") or learned.get("compact_path")
@@ -1148,17 +1085,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
 
     @staticmethod
     def _push_data(tag: str, link: str, important: bool = False) -> dict[str, Any]:
-        """Gemeinsame Push-Einstellungen.
-
-        Zustellung (alle Nachrichten): Android priority "high" – kommt sofort an, auch wenn das
-        Handy schläft (Doze). Bewusst ohne "ttl": 0 – das hieße bei Google "jetzt oder nie",
-        eine Nachricht an ein Handy ohne Empfang ginge dann verloren.
-
-        Normale Nachrichten halten sich an Fokus, "Nicht stören" und Stummschaltung.
-        Höchste Priorität: iOS "time-sensitive" (kommt durch Fokus/Nicht stören, sofern
-        erlaubt), Android eigener Kanal "Chat – Wichtig" (dort kann man "Nicht stören
-        ignorieren" erlauben). Eigenes Tag, damit die nächste normale Push sie nicht ersetzt.
-        """
         data = {
             "tag": f"{tag}_prio" if important else tag,
             "group": tag,
@@ -1175,20 +1101,11 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         return data
 
     async def _push_when_unread(self, conv_id: int, msg_id: int, title: str | None) -> None:
-        """Push nur an Empfänger, die die Nachricht nicht inzwischen aktiv gelesen haben.
-
-        Ein irgendwo geöffneter Chat (z. B. am PC) unterdrückt die Push-Nachricht nicht mehr:
-        "gelesen" meldet die Karte nur, wenn jemand das Gerät tatsächlich benutzt.
-        """
         await asyncio.sleep(PUSH_DELAY_SECONDS)
         msg = await self._run(self.store.get_message, msg_id)
         conv = await self._run(self.store.get_conversation, conv_id)
         if msg is None or msg["deleted"] or conv is None:
             return
-        # Kurz hintereinander geschriebene Nachrichten ergeben nur eine Push (die der neuesten,
-        # mit Anzahl) – das spart das Tageslimit und nervt weniger.
-        # Fragen mit Antwortknöpfen werden nie zusammengefasst (Knöpfe in der Push).
-        # Wichtige Nachrichten ebenso nicht.
         newer = (
             set() if msg.get("buttons") or msg.get("important")
             else await self._run(self.store.newer_senders, conv_id, msg_id)
@@ -1199,7 +1116,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         ]
         ref = msg.get("ref") or {}
         if ref.get("kind") == "assist":
-            # Antwort von @Haus: Push nur an den, der gefragt hat
             unread = [u for u in unread if u == ref.get("asker")]
         await self._push(conv_id, msg, unread, title)
 
@@ -1260,8 +1176,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
                 ],
             })
             if msg.get("buttons") and not msg.get("answer"):
-                # Antwortknöpfe direkt in der Benachrichtigung (Android zeigt höchstens 3)
-                # Knöpfe mit Rückfrage („Sicher?“) nur im Chat – die Push kann nicht nachfragen
                 acts = [
                     {"action": f"{ACTION_BUTTON}{msg['id']}_{i}", "title": b["title"]}
                     for i, b in enumerate(msg["buttons"]) if not b.get("confirm")
@@ -1278,11 +1192,10 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
                         blocking=False,
                     )
                     self._push_sent(service, conv_id)
-                except Exception:  # noqa: BLE001
+                except Exception:
                     _LOGGER.warning("Push an %s fehlgeschlagen", service, exc_info=True)
 
     async def async_test_push(self, user_id: str) -> dict[str, Any]:
-        """Test-Push an alle eigenen Geräte – verzögert, damit man die App vorher schließen kann."""
         devices = self.push_devices(user_id)
         services = [d["service"] for d in devices if d["service"]]
         if services:
@@ -1309,19 +1222,17 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
                     blocking=False,
                 )
                 self._push_sent(service, 0)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 _LOGGER.warning("Test-Push an %s fehlgeschlagen", service, exc_info=True)
 
     @callback
     def reachability(self) -> list[dict[str, Any]]:
-        """Für Administratoren: Wer ist per Push erreichbar?"""
         return [
             {"user_id": uid, "name": self.user_name(uid), "devices": self.push_devices(uid)}
             for uid in self.allowed
         ]
 
     async def _clear_push(self, user_id: str, conv_id: int) -> None:
-        # Befehle wie clear_notification zählen nicht zum Tageslimit der Push-Zustellung.
         for service in self.notify_services(user_id):
             for tag in (f"ha_chat_{conv_id}", f"ha_chat_{conv_id}_prio"):
                 try:
@@ -1330,7 +1241,7 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
                         {"message": "clear_notification", "data": {"tag": tag}},
                         blocking=False,
                     )
-                except Exception:  # noqa: BLE001
+                except Exception:
                     _LOGGER.debug("clear_notification fehlgeschlagen", exc_info=True)
 
     async def async_handle_notification_action(self, event: Event) -> None:
@@ -1355,9 +1266,7 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         except (ValueError, ChatError) as err:
             _LOGGER.warning("Benachrichtigungs-Aktion fehlgeschlagen: %s", err)
 
-    # ------------------------------------------------------------ Speicher (Administratoren)
     def _disk_usage(self) -> dict[str, Any]:
-        """Läuft im Executor: Belegung auf der Festplatte."""
         refs = self.store.referenced_paths()
         avatars = {os.path.abspath(p) for p in self.store.avatar_paths()}
         now = time.time()
@@ -1398,7 +1307,7 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         for entry in entries:
             if (
                 entry.is_file() and os.path.abspath(entry.path) not in refs
-                and now - entry.stat().st_mtime > 3600  # laufende Uploads nicht anfassen
+                and now - entry.stat().st_mtime > 3600
             ):
                 paths.append(entry.path)
         return paths
@@ -1466,16 +1375,14 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         except sqlite3.Error:
             _LOGGER.debug("VACUUM nicht möglich", exc_info=True)
         if members:
-            # Offene Karten laden Liste und Nachrichten neu
             self._emit(members, lambda _t: {"event": "resync"})
         if action == "delete_conversation":
-            await self.async_load_settings()  # Stummschaltungen des Chats sind mit weg
+            await self.async_load_settings()
         self._unread_changed(None)
         result = await self.async_storage()
         result["done"] = {"action": action, "files": len(paths), "messages": removed_messages}
         return result
 
-    # ------------------------------------------------------------ Bereinigung
     async def async_cleanup(self, *_: Any) -> None:
         paths = await self._run(self.store.cleanup, self.retention_days * 86400)
         for p in paths:
@@ -1486,7 +1393,6 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
 
 
 def _image_ext(data: bytes) -> str:
-    """Prüft ein Profil-/Gruppenbild und liefert die Dateiendung."""
     if len(data) > MAX_AVATAR_BYTES:
         raise ChatError("invalid", "Bild zu groß (max. 512 KB)")
     if data[:3] == b"\xff\xd8\xff":
@@ -1494,8 +1400,6 @@ def _image_ext(data: bytes) -> str:
     if data[:8] == b"\x89PNG\r\n\x1a\n":
         return ".png"
     raise ChatError("invalid", "Nur JPEG- oder PNG-Bilder sind erlaubt")
-
-
 
 
 def _write_file(path: str, data: bytes) -> None:
@@ -1520,7 +1424,6 @@ def _copy_file(src: str, dst: str) -> None:
 
 
 def _clean_location(loc: dict[str, Any]) -> dict[str, Any]:
-    """Prüft und begrenzt Standortdaten aus der Karte."""
     try:
         lat = float(loc["lat"])
         lon = float(loc["lon"])

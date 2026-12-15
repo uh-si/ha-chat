@@ -1,16 +1,8 @@
-/* HA Chat – Karten für Home Assistant
- * custom:ha-chat-card          Vollständiger Chat (zweispaltig ab 640 px Breite, sonst einspaltig)
- * custom:ha-chat-compact-card  Kompakte Kachel mit ungelesenen Nachrichten und Schnellantwort
- */
 (() => {
   const VERSION = "2.4.0";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
-  // ------------------------------------------------------------ Sprache (Deutsch / Englisch)
-  // Alle Texte stehen hier auf Deutsch; EN enthält die englische Übersetzung. Welche Sprache gilt:
-  // Kartenoption „language“ (de/en), sonst die Sprache aus dem Home-Assistant-Profil des Benutzers
-  // (Deutsch → Deutsch, alle anderen → Englisch). Weitere Sprachen: neue Tabelle wie EN anlegen.
   const EN = {
     "Dateien hier ablegen": "Drop files here",
     "Ich": "Me",
@@ -435,8 +427,6 @@
     "Vollbild": "Fullscreen",
     "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Fullscreen chat on the phone – the Home Assistant header stays usable. Best on a tab of its own.",
   };
-  // Weitere Sprachen (gleich wie beim Familienkalender). Schlüssel = deutscher Text.
-  // @@L10N-START
   const L10N = {
     es: {
       "Dateien hier ablegen": "Suelta los archivos aquí",
@@ -2135,7 +2125,6 @@
       "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Chat a schermo intero sul telefono – la barra di Home Assistant resta utilizzabile. Meglio da sola in una scheda dedicata."
     }
   };
-  // @@L10N-END
   const LANGS = ["de", "en", "es", "fr", "hu", "it"];
   const LOCALES = { de: "de-DE", en: "en-GB", es: "es-ES", fr: "fr-FR", hu: "hu-HU", it: "it-IT" };
   const langOf = (code) => {
@@ -2149,26 +2138,22 @@
     if (v) out = out.replace(/\{(\w+)\}/g, (m, k) => (v[k] ?? m));
     return out;
   };
-  // Liefert true, wenn sich die Sprache geändert hat.
   const setLang = (hass, cfgLang) => {
     if (LANGS.includes(cfgLang)) I18N.forced = cfgLang;
     const hl = hass?.locale?.language || hass?.language || "";
     const lang = I18N.forced || (hl ? langOf(hl) : I18N.lang);
-    // Regionale Variante behalten, wenn sie zur Sprache passt (z. B. en-US, de-AT, fr-CA)
     const locale = hl && langOf(hl) === lang && hl.includes("-") ? hl : LOCALES[lang];
     const changed = lang !== I18N.lang || locale !== I18N.locale;
     I18N.lang = lang;
     I18N.locale = locale;
     return changed;
   };
-  // Systemmeldungen des Servers (gespeichert auf Deutsch) in der Sprache des Lesers
   const sysText = (m) => {
     const s = m?.text || "";
     if (m?.sender_id !== SYSTEM || I18N.lang === "de") return s;
     const g = s.match(/^(.+) hat die Gruppe verlassen$/);
     return g ? T("{name} hat die Gruppe verlassen", { name: g[1] }) : s;
   };
-  // Visueller Karten-Editor
   const LANG_OPTIONS = () => [
     { value: "auto", label: T("Automatisch (Sprache des Benutzerprofils)") },
     { value: "de", label: "Deutsch" },
@@ -2187,7 +2172,6 @@
     navigation_path: T("z. B. /dashboard-chat/0 – leer lassen, um den Chat in einem Fenster zu öffnen"),
   });
 
-  // ------------------------------------------------------------ Hilfsfunktionen
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const linkify = (s) =>
@@ -2216,7 +2200,6 @@
     if (diff < 7) return d.toLocaleDateString(I18N.locale, { weekday: "short" });
     return d.toLocaleDateString(I18N.locale, { day: "2-digit", month: "2-digit" });
   };
-  // Muss zu INLINE_TYPES in http.py passen: nur diese Typen werden direkt angezeigt.
   const INLINE = new Set(["image/jpeg", "image/png", "image/gif", "image/webp", "image/avif", "image/heic", "image/heif", "image/bmp",
     "video/mp4", "video/webm", "video/quicktime", "video/ogg", "video/3gpp"]);
   const mediaKind = (mime) => {
@@ -2225,9 +2208,7 @@
     return m.split("/")[0];
   };
   const fmtSize = (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB");
-  // Die ersten zwei Buchstaben des Vornamens: erster groß, zweiter klein (z. B. „Markus“ → „Ma“)
   const initials = (name) => {
-    // erstes Wort mit Buchstaben/Ziffern (überspringt z. B. ein vorangestelltes Emoji)
     const word = String(name || "").trim().split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+/u, "")).find(Boolean) || "";
     const ch = Array.from(word);
     if (!ch.length) return "?";
@@ -2253,7 +2234,6 @@
     const att = m.attachment ? attLabel(m.attachment.mime) : "";
     return imp + (att && m.text ? `${att}: ${sysText(m)}` : att || sysText(m));
   };
-  // Ausschnitt um den Suchbegriff mit Hervorhebung (sicher escaped)
   const highlight = (text, q) => {
     const t = String(text || "");
     const i = t.toLowerCase().indexOf(q.toLowerCase());
@@ -2295,8 +2275,6 @@
     return T("{n} Tagen", { n: Math.round(sec / 86400) });
   };
 
-  // Bilder vor dem Hochladen verkleinern (längste Seite max. 1920 px, JPEG). Entfernt dabei
-  // auch Metadaten wie den GPS-Standort. GIFs (Animation) und SVGs bleiben unverändert.
   const shrinkImage = (file, max = 1920, quality = 0.85) =>
     new Promise((resolve) => {
       if (!/^image\/(jpeg|png|webp|heic|heif|bmp|avif)$/i.test(file.type)) return resolve(file);
@@ -2324,7 +2302,6 @@
       img.src = url;
     });
 
-  // Kleine Kartenvorschau aus OpenStreetMap-Kacheln (wird vom anzeigenden Gerät geladen).
   const mapHtml = (l, w, h) => {
     const z = 16, n = 2 ** z;
     const latR = (l.lat * Math.PI) / 180;
@@ -2413,7 +2390,6 @@
   const icon = (name, size = 20) =>
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name]}</svg>`;
 
-  // ------------------------------------------------------------ 2.1.0: Zeitpunkte, Umfragen, Kalender
   const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const localInput = (ts) => { const d = new Date(ts * 1000); return `${isoDate(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
   const addHour = (hm) => { const [h, m] = String(hm || "09:00").split(":").map(Number); return `${pad(Math.min(23, (h || 0) + 1))}:${pad(h >= 23 ? 59 : m || 0)}`; };
@@ -2427,7 +2403,6 @@
     return d.toLocaleDateString(I18N.locale, { weekday: "short", day: "2-digit", month: "2-digit" }) + ", " + time;
   };
   const muteText = (until) => (until === -1 ? T("Stummgeschaltet: immer") : T("Stummgeschaltet bis {when}", { when: fmtWhen(until) }));
-  // „/licht aus küche“ -> [Befehl „licht aus“, „küche“]; der längste passende Name gewinnt (wie im Server)
   const matchCommand = (text, commands) => {
     if (!text || text[0] !== "/" || !commands?.length) return null;
     const body = text.slice(1).split(/\s+/).filter(Boolean).join(" ");
@@ -2436,7 +2411,6 @@
     for (const c of commands) if ((low === c.name || low.startsWith(c.name + " ")) && (!best || c.name.length > best.name.length)) best = c;
     return best ? [best, body.slice(best.name.length).trim()] : null;
   };
-  // Antworten von „@Haus“ zeigen „Haus“ statt „Home“ als Absender
   const senderName = (m) => (m?.ref?.kind === "assist" ? T("Haus") : m?.sender_name || "");
   const quietText = (q) => {
     if (!q) return "";
@@ -2454,7 +2428,6 @@
     if (p.kind) { const a = attLabel(p.kind); return t ? `${a}: ${t}` : a; }
     return t;
   };
-  // Schnellwahl für Zeitpunkte (Später senden, Erinnerungen, Umfrage-Ende)
   const whenChoices = () => {
     const now = new Date();
     const at = (days, h, m = 0) => { const d = new Date(now); d.setDate(d.getDate() + days); d.setHours(h, m, 0, 0); return d.getTime() / 1000; };
@@ -2481,13 +2454,11 @@
     }));
     inp.addEventListener("input", () => dlg.querySelectorAll(".whens .chipb").forEach((x) => x.classList.remove("on")));
   };
-  // Datum und Uhrzeit aus einer Nachricht erraten („Zahnarzt Do 15 Uhr“, „morgen 9:30“, „12.3. um 18 Uhr“, “Friday 3pm”)
   const WEEKDAYS = [
     ["sonntag", "sunday", "so", "sun"], ["montag", "monday", "mo", "mon"], ["dienstag", "tuesday", "di", "tue", "tues"],
     ["mittwoch", "wednesday", "mi", "wed"], ["donnerstag", "thursday", "do", "thu", "thur", "thurs"],
     ["freitag", "friday", "fr", "fri"], ["samstag", "saturday", "sa", "sat"],
   ];
-  // Zusätzlich die Wörter der eingestellten Sprache (nur dieser – „ma“ heißt auf Ungarisch „heute“, auf Italienisch „aber“)
   const WHEN_WORDS = {
     es: { d2: "pasado mañana", d1: "mañana", d0: "hoy|esta noche", days: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"] },
     fr: { d2: "après-demain", d1: "demain", d0: "aujourd'hui|aujourd’hui|ce soir", days: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"] },
@@ -2500,7 +2471,6 @@
     let s = orig.toLowerCase();
     if (s.length !== orig.length) s = orig.replace(/[A-ZÄÖÜ]/g, (c) => c.toLowerCase());
     const spans = [];
-    // Treffer merken (Position im Text) und im Suchtext mit Leerzeichen gleicher Länge überschreiben
     const take = (re, group = 0) => {
       const m = s.match(re);
       if (!m) return null;
@@ -2527,7 +2497,6 @@
     else {
       for (let i = 0; i < 7 && !date; i++) {
         for (const w of WW ? [...WEEKDAYS[i], WW.days[i]] : WEEKDAYS[i]) {
-          // Kurzformen („Do“, „Sa“, “Sun”) nur mit Punkt oder Uhrzeit dahinter – „so“ ist sonst ein normales Wort
           const res = w.length > 4
             ? [new RegExp(NL + "((?:am |on |next |nächsten |el |le |il |)?" + w + ")" + NR, "u")]
             : [new RegExp(NL + "(" + w + "\\.)" + NR, "u"), new RegExp(NL + "(" + w + ")(?=\\s+(?:um |at |ab )?\\d)", "u")];
@@ -2558,7 +2527,6 @@
     return { date, time, title: (title || orig.trim()).slice(0, 200) };
   };
 
-  // Profilbilder als abgerundete Quadrate mit Pastell-Hintergrund (round = Kreis, z. B. in Chips)
   const avatar = (name, picture, key, size = 44, isHouse = false, round = false) => {
     const r = round ? "50%" : Math.round(size * 0.36) + "px";
     const st = `width:${size}px;height:${size}px;font-size:${Math.max(9, Math.round(size * 0.36))}px;letter-spacing:-.02em;border-radius:${r};`;
@@ -2567,7 +2535,6 @@
     return `<span class="av" style="${st}--c:${colorFor(key)}">${esc(initials(name))}${img}</span>`;
   };
 
-  // ------------------------------------------------------------ Gemeinsamer Client
   class ChatClient {
     static get(hass) {
       let c = window.__haChatClient;
@@ -2584,9 +2551,9 @@
       this.listeners = new Set();
       this.info = null;
       this.convs = new Map();
-      this.msgs = new Map(); // convId -> {list, all, loading}
-      this.typing = new Map(); // convId -> {name, until}
-      this.scheduled = []; // eigene geplante Nachrichten und Erinnerungen
+      this.msgs = new Map();
+      this.typing = new Map();
+      this.scheduled = [];
       this.focus = null;
       this.lastActivity = Date.now();
       this._trackActivity();
@@ -2597,9 +2564,6 @@
       return this.hass.callWS(msg);
     }
 
-    // "Aktiv" = Fenster sichtbar UND im Vordergrund UND in der letzten Minute benutzt.
-    // Ein unbeaufsichtigt offener PC markiert dadurch nichts als gelesen, und die
-    // Push-Nachricht aufs Handy wird nicht unterdrückt.
     isActive() {
       return document.visibilityState === "visible" && document.hasFocus() && Date.now() - this.lastActivity < 60000;
     }
@@ -2619,7 +2583,6 @@
       setInterval(() => this._sendFocus(), 15000);
     }
 
-    // Karten melden sich an/ab – "online" ist man nur, solange eine Chat-Karte angezeigt wird.
     attach(listener) {
       this.listeners.add(listener);
       this._sendFocus();
@@ -2634,7 +2597,6 @@
       return this.info?.presence?.[uid] || null;
     }
 
-    // Sprung aus einer Push: ?ha_chat=<id> in der Adresse
     pendingDeepLink() {
       const v = new URLSearchParams(location.search).get("ha_chat");
       return v && /^\d+$/.test(v) ? Number(v) : null;
@@ -2648,13 +2610,10 @@
         u.searchParams.delete("ha_chat");
         history.replaceState(history.state, "", u.pathname + u.search + u.hash);
       } catch (e) {
-        /* Adresse bleibt unverändert */
       }
       return id;
     }
 
-    // Dem Server melden, auf welchem Dashboard die Karte genutzt wird (Ziel für Pushs)
-    // Sprache des Benutzers melden – der Server schreibt Push-Mitteilungen und Fehlermeldungen darin
     reportLanguage(lang) {
       if (!this._subscribed || this._reportedLang === lang) return;
       this._reportedLang = lang;
@@ -2680,7 +2639,6 @@
       await this.loadScheduled();
       this.conn.addEventListener("ready", () => this._resync());
       document.addEventListener("visibilitychange", () => this._sendFocus());
-      // Bild-Links sind 24 h gültig – bei dauerhaft offenen Dashboards (Wandtablet) regelmäßig erneuern
       setInterval(() => this._resync(), 6 * 3600 * 1000);
     }
 
@@ -2692,7 +2650,6 @@
         for (const id of this.msgs.keys()) await this.loadMessages(id, true);
         this._sendFocus(true);
       } catch (e) {
-        /* nächster Versuch beim nächsten Reconnect */
       }
     }
 
@@ -2734,7 +2691,6 @@
       return ns;
     }
 
-    // Lädt die Nachrichten rund um eine Fundstelle (Sprung aus der Suche).
     async loadAround(convId, msgId) {
       const list = await this.ws({ type: "ha_chat/messages", conversation_id: convId, around: msgId });
       const idx = list.findIndex((m) => m.id === msgId);
@@ -2777,7 +2733,6 @@
     _onEvent(ev) {
       if (ev.event === "message") {
         const st = this.msgs.get(ev.message.conversation_id);
-        // Nur anhängen, wenn das neueste Ende geladen ist (sonst entstünde eine Lücke)
         if (st && st.newest && !st.list.some((m) => m.id === ev.message.id)) st.list.push(ev.message);
         this.typing.delete(ev.message.conversation_id);
       } else if (ev.event === "message_updated") {
@@ -2871,7 +2826,6 @@
     }
   }
 
-  // ------------------------------------------------------------ Styles
   const STYLE = `
   :host{display:block}
   [hidden]{display:none!important}
@@ -3177,11 +3131,9 @@
   .sch .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
   .dlg h4{margin:4px 0 -4px;font-size:14px;font-weight:500}
   .dlg .q{cursor:default}
-  /* iPhone vergrößert die Seite, wenn ein Eingabefeld kleiner als 16 px ist – deshalb auf Touch-Geräten 16 px */
   @media (pointer:coarse){.composer textarea,.search input,.sp .bar2 input,.inp,.qr input,.adm select{font-size:16px}}
   `;
 
-  // ------------------------------------------------------------ Vollständige Chat-Karte
   class HaChatCard extends HTMLElement {
     static getStubConfig() {
       return { height: "600px" };
@@ -3209,7 +3161,6 @@
       return 10;
     }
 
-    // Sprache bestimmen; hat sie sich seit dem letzten Zeichnen geändert, alles neu beschriften
     _syncLang(hass) {
       setLang(hass, this.config?.language);
       const prev = this._lang;
@@ -3217,7 +3168,6 @@
       if (prev && prev !== I18N.lang && this._wrap) this._relabel();
     }
 
-    // Nach einem Sprachwechsel: feste Beschriftungen neu setzen und alles neu zeichnen
     _relabel() {
       const root = this.shadowRoot;
       if (!root || !this._wrap) return;
@@ -3277,7 +3227,6 @@
       if (this.$msgs) this._msgsRo?.observe(this.$msgs);
       if (this._openId) this._client?.setFocus(this._openId);
       if (!this._navHandler) {
-        // Push angetippt, während die App schon offen war: Adresse ändert sich ohne Neuladen
         this._navHandler = () => setTimeout(() => this._checkDeepLink(), 60);
       }
       if (!this._fitHandler) {
@@ -3350,7 +3299,6 @@
       this.$items = $(".items");
       this.$mebox = $(".mebox");
       this.$ver = $(".ver");
-      // Fünfmal auf die Versionszeile tippen: Messwerte für die Bildschirmtastatur einblenden (Fehlersuche)
       this.$ver.addEventListener("click", () => {
         const now = Date.now();
         this._verTaps = (this._verTaps || []).filter((t) => now - t < 2500).concat(now);
@@ -3398,13 +3346,11 @@
         if (e.key === "Escape") this._clearMode();
       });
       this.$msgs.addEventListener("scroll", () => this._onMsgsScroll(), { passive: true });
-      // Größe des Verlaufs ändert sich (Tastatur, Drehen, Karte wird sichtbar): unten bleiben bzw. Position halten
       this._msgsRo = new ResizeObserver(() => this._keepPosition());
       this._msgsRo.observe(this.$msgs);
       for (const inp of [this.$fin, this.$cin, this.$gin]) {
         inp.addEventListener("change", () => { const files = [...(inp.files || [])]; inp.value = ""; this._stageFiles(files); });
       }
-      // Am PC: Dateien ins Chatfenster ziehen oder mit Strg+V einfügen
       this.$chatSec.addEventListener("dragover", (e) => {
         if (!this._openId || ![...(e.dataTransfer?.types || [])].includes("Files")) return;
         e.preventDefault();
@@ -3424,7 +3370,6 @@
       });
       this.$ta.addEventListener("focus", () => {
         if (!this._wrap.classList.contains("narrow")) return;
-        // Bildschirmtastatur: nach dem Einblenden zu den neuesten Nachrichten
         setTimeout(() => {
           const st = this._openId && this._client.msgs.get(this._openId);
           if (st?.newest) { this.$msgs.scrollTop = this.$msgs.scrollHeight; this._stick = true; }
@@ -3437,8 +3382,6 @@
       this.$ta.addEventListener("keyup", () => this._checkMention());
       this.$ta.addEventListener("focus", () => { setTimeout(this._fitHandler, 60); setTimeout(this._fitHandler, 400); });
       this.$ta.addEventListener("blur", () => setTimeout(this._fitHandler, 60));
-      // Senden, Emojis, @ und Vorschläge antippen lässt das Eingabefeld aktiv – die Tastatur bleibt offen
-      // (wie in Messenger-Apps); Datei-, Kamera- und Dialog-Symbole schließen sie wie gewohnt
       this.$chatSec.addEventListener("mousedown", (e) => {
         if (this.shadowRoot.activeElement !== this.$ta) return;
         if (e.target.closest('.sendb, .tools [data-t="emoji"], .tools [data-t="at"], .tools [data-t="cmd"], .tools [data-t="prio"], .emo button, .mlist button')) e.preventDefault();
@@ -3484,17 +3427,12 @@
       this._fit();
     }
 
-    // Auf dem Handy (schmale Karte) füllt der Chat genau den sichtbaren Bildschirm – unabhängig
-    // von der eingestellten Höhe. Abschaltbar mit "fit_screen: false" in der Kartenkonfiguration.
     _fit() {
       if (!this._wrap) return;
       const narrow = this._wrap.classList.contains("narrow");
-      // Bildschirmtastatur offen (Handy/Tablet, Eingabefeld aktiv): Chat füllt genau den sichtbaren
-      // Bereich darüber – Kopf oben, Eingabefeld direkt über der Tastatur (wie in Messenger-Apps)
       if (this._kbDebug) requestAnimationFrame(() => this._kbDiag());
       if (this._kbActive()) return this._kb(true);
       if (this._kbOn) this._kb(false);
-      // Abstand der Karte vom oberen Rand ohne Tastatur (für die Ausrichtung beim Tippen)
       {
         const t = this.getBoundingClientRect().top;
         const vh0 = window.innerHeight || 0;
@@ -3508,16 +3446,12 @@
       }
       const vh = window.innerHeight || document.documentElement.clientHeight;
       const top = this.getBoundingClientRect().top + (window.scrollY || 0);
-      // Unten frei lassen: beim iPhone ohne Home-Taste den Bereich der Wischleiste bzw. der
-      // abgerundeten Displayecken (safe-area-inset-bottom), damit die runden Kartenecken ganz sichtbar sind
       const ins = this._safeInsets();
       const gap = Math.max(8, Math.round(ins.bottom) + 6);
       let h;
       if (top >= 0 && top < vh * 0.45) {
-        // Karte steht oben (z. B. Dashboard "Chat"): bis kurz über den unteren Bildschirmrand
         h = vh - top - gap;
       } else {
-        // Karte weiter unten: genau eine Bildschirmhöhe unterhalb der Kopfleiste
         const header = parseFloat(getComputedStyle(this).getPropertyValue("--header-height")) || 56;
         h = vh - header - ins.top - 8 - gap;
       }
@@ -3534,7 +3468,6 @@
       const vv = window.visualViewport;
       if (!vv || !this._isTouch() || this.config?._popup || this.config?._overlay) return false;
       if (this.shadowRoot?.activeElement !== this.$ta) {
-        // volle Höhe merken, solange keine Tastatur offen ist (manche Apps verkleinern auch innerHeight)
         this._vvFull = vv.height;
         return false;
       }
@@ -3542,9 +3475,6 @@
       return full - vv.height > 120;
     }
 
-    // Tastatur offen: Karte genau so hoch wie der sichtbare Bereich (abzüglich einer Kopfleiste von Home
-    // Assistant über der Karte) und die Seite so verschieben, dass die Karte oben im sichtbaren Bereich steht.
-    // Bewusst ohne "position: fixed" – in Dashboards (Abschnitte/Container) wirkt fixed nicht zuverlässig.
     _kb(on) {
       const w = this._wrap;
       if (!w) return;
@@ -3566,23 +3496,17 @@
       const vv = window.visualViewport;
       if (!this._kbOn) {
         this._kbOn = true;
-        // iOS schiebt die Seite beim Tippen gern nach oben – dann neu ausrichten (eigene Bereiche ausgenommen)
         this._kbScroll ||= (e) => { if (!e.composedPath?.().includes(this)) this._fitHandler?.(); };
         document.addEventListener("scroll", this._kbScroll, { capture: true, passive: true });
       }
       w.classList.add("kb");
       const ins = this._safeInsets();
-      // Abstand oben: so weit, wie die Karte ohne Tastatur vom oberen Rand entfernt steht (Kopfleiste von
-      // Home Assistant), höchstens ein Drittel des sichtbaren Bereichs
       const off = Math.max(0, Math.min(this._restTop ?? 0, vv.height / 3));
       const padTop = off < ins.top ? Math.round(ins.top - off) : 0;
       const pt = padTop ? padTop + 4 + "px" : "";
       if (w.style.paddingTop !== pt) w.style.paddingTop = pt;
       const h = Math.max(120, Math.round(vv.height - off));
       if (w.style.height !== h + "px") w.style.height = h + "px";
-      // Je weniger Platz (Kopfleiste von Home Assistant, große Emoji-Tastatur), desto kompakter:
-      // angeheftete Leiste/Liste aus, kleinerer Kopf, Eingabefeld höchstens 2–3 Zeilen (scrollt dann),
-      // Symbolleiste nur bei sehr wenig Platz aus – die Nachrichten sollen sichtbar bleiben
       const avail = h - padTop;
       w.classList.toggle("kb-s", avail < 420);
       w.classList.toggle("kb-xs", avail < 220);
@@ -3592,14 +3516,12 @@
       if (atBottom && box) box.scrollTop = box.scrollHeight;
     }
 
-    // Seite (bzw. den scrollenden Bereich des Dashboards) so verschieben, dass die Karte bei "want" beginnt
     _kbAlign(want) {
       const delta = Math.round(this.getBoundingClientRect().top - want);
       if (Math.abs(delta) < 2) return;
       const sc = this._scrollParent();
       if (sc) sc.scrollTop += delta;
       else window.scrollBy(0, delta);
-      // Reicht der Bereich nicht (Seite zu kurz), zusätzlich das Fenster verschieben
       const rest = Math.round(this.getBoundingClientRect().top - want);
       if (sc && Math.abs(rest) >= 2) window.scrollBy(0, rest);
     }
@@ -3628,8 +3550,6 @@
       return null;
     }
 
-    // Abstände zu Notch/Statusleiste (oben) und Wischleiste/runden Displayecken (unten) in Pixeln.
-    // Wird bei Größen- oder Ausrichtungswechsel neu gemessen.
     _safeInsets() {
       if (this._insets) return this._insets;
       const probe = document.createElement("div");
@@ -3639,7 +3559,6 @@
       let top = parseFloat(cs.paddingTop) || 0;
       let bottom = parseFloat(cs.paddingBottom) || 0;
       probe.remove();
-      // Manche HA-Versionen/Apps liefern die Werte zusätzlich als CSS-Variablen
       const rs = getComputedStyle(document.documentElement);
       top = Math.max(top, parseFloat(rs.getPropertyValue("--safe-area-inset-top")) || 0);
       bottom = Math.max(bottom, parseFloat(rs.getPropertyValue("--safe-area-inset-bottom")) || 0);
@@ -3668,8 +3587,6 @@
       this._renderChat();
     }
 
-    // Versionsnummer ganz klein unter der Chatliste. Passt die geladene Karte nicht zur
-    // installierten Integration (alte Karte noch im App-Speicher), Hinweis mit "neu laden".
     _renderVersion() {
       const server = this._client.info?.version;
       const mismatch = !!server && server !== VERSION;
@@ -3702,7 +3619,6 @@
       this.$chips.hidden = !html;
     }
 
-    // --------------------------------------------------------- Liste
     _renderList() {
       const q = this.$search.value.trim().toLowerCase();
       const items = this._client.sortedConversations().filter((c) => !q || c.name.toLowerCase().includes(q));
@@ -3737,7 +3653,6 @@
       return this._client.info?.me;
     }
 
-    // Online-Status des Gegenübers in einem Direktchat
     _isOnline(c) {
       return !c.is_group && !!c.other_id && c.other_id !== this._me() && !!this._client.presence(c.other_id)?.online;
     }
@@ -3755,8 +3670,6 @@
       return t && t.until > Date.now() ? t.name : null;
     }
 
-    // --------------------------------------------------------- Unterhaltung
-    // Angefangene Texte bleiben je Chat erhalten (und landen nicht versehentlich im nächsten Chat)
     _swapDraft(nextId) {
       this._drafts = this._drafts || {};
       if (this._openId && this._mode?.type !== "edit") this._drafts[this._openId] = this.$ta.value;
@@ -3782,7 +3695,6 @@
       this._layout();
       this._client.setFocus(id);
       if (id) {
-        // Wurde vorher zu einer alten Fundstelle gesprungen, beim normalen Öffnen wieder die neuesten laden
         const st = this._client.msgs.get(id);
         this._client.loadMessages(id, !!st && !st.newest).catch((e) => this._error(e));
       }
@@ -3797,7 +3709,7 @@
       if (c) this._renderTools(c);
       if (!c) {
         this.$chead.innerHTML = "";
-        delete this.$chead.dataset.sig; // sonst bleibt der Kopf beim erneuten Öffnen desselben Chats leer
+        delete this.$chead.dataset.sig;
         this.$chead.style.display = "none";
         this._renderPins(null);
         this.$msgs.innerHTML = `<div class="empty">${icon("chat", 48)}<div>${T("Wähle links einen Chat aus oder starte einen neuen.")}</div></div>`;
@@ -3886,7 +3798,6 @@
       this.$latest.hidden = !!st.newest;
       if (this._jumpTo) {
         const target = box.querySelector(`.m[data-id="${this._jumpTo}"]`);
-        // Nur springen, wenn der Verlauf sichtbar ist – sonst beim Sichtbarwerden (ResizeObserver)
         if (target && box.clientHeight > 0) {
           this._centerMsg(target);
           target.classList.remove("flash");
@@ -3906,13 +3817,10 @@
       box.querySelectorAll("img.media").forEach((img) => {
         if (!img._hc) {
           img._hc = true;
-          // Bilder ohne feste Größe verschieben beim Laden den Inhalt: unten bleiben bzw. Leseposition halten
           img._h0 = img.offsetHeight;
           img.addEventListener("load", () => this._imgLoaded(img), { once: true });
         }
       });
-      // Steht man (noch) ganz oben oder passt alles ohne Scrollen auf den Bildschirm, käme kein
-      // Scroll-Ereignis mehr – dann die nächsten älteren Nachrichten von selbst holen
       if (!st.all && !st.loading && !this._jumpTo && box.clientHeight > 0 && (box.scrollTop < 300 || box.scrollHeight <= box.clientHeight + 300)) {
         this._client.loadOlder(c.id).catch(() => {});
       }
@@ -3923,7 +3831,6 @@
       if (!box.clientHeight || !this._openId || !img.isConnected) return;
       const st = this._client.msgs.get(this._openId);
       if ((this._forceBottom || this._stick) && st?.newest) { box.scrollTop = box.scrollHeight; return; }
-      // Nur wenn das Bild oberhalb des sichtbaren Bereichs beginnt, schiebt es den gelesenen Inhalt nach unten
       const grow = img.offsetHeight - (img._h0 || 0);
       if (grow && img.getBoundingClientRect().top < box.getBoundingClientRect().top) box.scrollTop += grow;
       this._saveAnchor();
@@ -3940,13 +3847,11 @@
       else if (!st.newest && box.scrollHeight - box.scrollTop - box.clientHeight < 300) this._client.loadNewer(this._openId).catch(() => {});
     }
 
-    // Merkt sich die oberste sichtbare Nachricht und ihren Abstand zum oberen Rand
     _saveAnchor() {
       const box = this.$msgs;
       if (!box.clientHeight) return;
       const top = box.getBoundingClientRect().top;
       const kids = box.children;
-      // Binäre Suche nach dem ersten sichtbaren Eintrag (schnell auch bei vielen Nachrichten)
       let lo = 0, hi = kids.length;
       while (lo < hi) {
         const mid = (lo + hi) >> 1;
@@ -3954,7 +3859,7 @@
       }
       for (let i = lo; i < kids.length; i++) {
         const k = kids[i].dataset.key || "";
-        if (!/^m\d+$/.test(k)) continue; // nur echte Nachrichten (nicht Platzhalter oder Datums-Trenner)
+        if (!/^m\d+$/.test(k)) continue;
         this._anchor = { key: k, off: kids[i].getBoundingClientRect().top - top };
         return;
       }
@@ -3981,7 +3886,6 @@
       } else this._restoreAnchor();
     }
 
-    // Nachricht in der Mitte des Verlaufs zeigen – nur der Verlauf scrollt, nie die ganze Seite
     _centerMsg(target, smooth = false) {
       const box = this.$msgs;
       const top = box.scrollTop + (target.getBoundingClientRect().top - box.getBoundingClientRect().top) - (box.clientHeight - target.offsetHeight) / 2;
@@ -3990,7 +3894,6 @@
       else box.scrollTop = y;
     }
 
-    // Karte ganz zeigen (z. B. wenn iOS die Seite nach dem Schließen der Tastatur verschoben hat)
     _revealCard() {
       if (!this.isConnected) return;
       const header = parseFloat(getComputedStyle(this).getPropertyValue("--header-height")) || 56;
@@ -4031,7 +3934,6 @@
           const l = m.location;
           inner += `<a class="loc" href="${esc(mapsLink(l))}" target="_blank" rel="noopener" aria-label="${T("Standort in Karten-App öffnen")}">${mapHtml(l, 240, 130)}<span class="lt"><b>📍 ${T("Standort")}</b><small>${l.acc ? `±${l.acc} m · ` : ""}${esc(fmtDateTime(l.ts))} · ${T("in Karten öffnen")}</small></span></a>`;
         }
-        // Uhrzeit und Haken stehen wie im Messenger unten rechts im Text (wenn danach nichts mehr kommt)
         const remindLink = remind && this._client.convs.has(remind.conversation_id) && remind.message_id;
         if (m.poll) inner += this._pollHtml(m);
         else if (m.text && remindLink) inner += `<div class="t">${linkify(m.text)}</div><div class="qbtns"><button class="qb" data-a="goto" data-c="${remind.conversation_id}" data-id="${remind.message_id}">${T("Zur Nachricht")}</button></div>`;
@@ -4067,7 +3969,6 @@
       return this._client.msgs.get(this._openId)?.list.find((m) => m.id === id);
     }
 
-    // --------------------------------------------------------- Klicks
     _onClick(e) {
       const el = e.target.closest("[data-a]");
       if (!el) return;
@@ -4101,7 +4002,6 @@
         case "unstage": return this._unstage(Number(el.dataset.i));
         case "press": {
           const press = () => this._ws({ type: "ha_chat/press", message_id: id, index: Number(el.dataset.i) });
-          // Knopf mit Rückfrage (Dienst: buttons: [{title: "Erledigt", confirm: "Sicher?"}])
           if (el.dataset.c) return this._confirm(el.dataset.c, el.textContent.trim() || "OK", press);
           return press().catch(() => {});
         }
@@ -4162,7 +4062,6 @@
       }
     }
 
-    // --------------------------------------------------------- Nachrichtenmenü
     _hideMessage(id) {
       this._confirm(T("Nur für dich löschen?"), T("Löschen"), () => this._ws({ type: "ha_chat/hide", message_id: id }),
         T("Die Nachricht verschwindet nur bei dir. Alle anderen sehen sie weiterhin."));
@@ -4243,7 +4142,6 @@
       });
     }
 
-    // --------------------------------------------------------- Neue Chats & Gruppen
     _userPicker(title, users, okLabel, withName, action) {
       if (!users.length) {
         this._dialog(`<h3>${esc(title)}</h3><div>${T("Keine weiteren berechtigten Personen vorhanden.")}</div><div class="btns"><button class="btn" data-a="close">OK</button></div>`);
@@ -4456,7 +4354,6 @@
       );
     }
 
-    // --------------------------------------------------------- Suche
     _searchPanel(convId, initial) {
       const conv = convId ? this._client.convs.get(convId) : null;
       this.$layer.innerHTML = `<div class="sp" role="dialog" aria-modal="true" aria-label="${T("Nachrichten durchsuchen")}">
@@ -4598,7 +4495,6 @@
       );
     }
 
-    // --------------------------------------------------------- Erreichbarkeit
     _tipsHtml(open) {
       const li = (list) => list.map((s) => `<li>${T(s)}</li>`).join("");
       const ios = `<b>iPhone / iPad</b><ul class="tips">${li([
@@ -4636,7 +4532,6 @@
         <div class="btns"><button class="btn" data-a="close">${T("Schließen")}</button></div>`);
     }
 
-    // Bestätigung innerhalb eines Vollbild-Panels (ohne das Panel zu schließen)
     _innerConfirm(host, text, hint, okLabel) {
       return new Promise((resolve) => {
         const ov = document.createElement("div");
@@ -4654,7 +4549,6 @@
       });
     }
 
-    // --------------------------------------------------------- Speicher & Geräte (Administratoren)
     _adminPanel(tab) {
       this.$layer.innerHTML = `<div class="sp adm" role="dialog" aria-modal="true" aria-label="${T("Speicher & Geräte")}">
         <div class="bar2"><button class="ib" data-a="close" aria-label="${T("Schließen")}">${icon("back")}</button>
@@ -4745,7 +4639,6 @@
       load();
     }
 
-    // Schneidet ein Bild quadratisch zu, verkleinert es und entfernt dabei alle Metadaten (z. B. GPS).
     _squareJpeg(file, size) {
       return new Promise((resolve, reject) => {
         const url = URL.createObjectURL(file);
@@ -4782,7 +4675,6 @@
       this.$layer.querySelector('.viewer [data-a="close"]').focus();
     }
 
-    // --------------------------------------------------------- Verfassen
     _renderReplyBar() {
       const m = this._mode?.msg;
       if (!this._mode) {
@@ -4876,7 +4768,6 @@
       }
     }
 
-    // "Mit höchster Priorität senden" gilt für die nächste Nachricht (bzw. die nächsten Anhänge).
     _setImportant(on) {
       this._important = !!on;
       if (!this.$prio) return;
@@ -4894,8 +4785,6 @@
       this._fitPlaceholder();
     }
 
-    // Der Platzhalter muss in eine Zeile passen – sonst bricht er um und wird im einzeiligen
-    // Eingabefeld abgeschnitten (schmale Handys, lange Übersetzungen). Längster passender Text gewinnt.
     _fitPlaceholder() {
       const ta = this.$ta;
       if (!ta) return;
@@ -4915,7 +4804,6 @@
       if (ta.placeholder !== pick) ta.placeholder = pick;
     }
 
-    // --------------------------------------------------------- Ablage (Fotos, Videos, Dateien)
     _stageFiles(files) {
       if (!this._openId || !files.length) return;
       for (const f of files) {
@@ -4993,7 +4881,6 @@
       }
     }
 
-    // Symbolleiste unter dem Eingabefeld (wie bei Messenger-Apps): alle Anhänge und Extras direkt erreichbar
     _renderTools(c) {
       const box = this.$composer?.querySelector(".tools");
       if (!box) return;
@@ -5067,7 +4954,6 @@
       );
     }
 
-    // --------------------------------------------------------- Emojis & Erwähnungen
     _hidePops() {
       if (this.$emo) this.$emo.hidden = true;
       if (this.$mlist) this.$mlist.hidden = true;
@@ -5080,7 +4966,7 @@
     _toggleEmoji() {
       if (!this.$emo.hidden) { this.$emo.hidden = true; return; }
       const recent = this._recentEmojis();
-      const groups = recent.length ? { "Zuletzt verwendet": recent.join(" "), ...EMOJIS } : EMOJIS; // Überschriften werden unten übersetzt
+      const groups = recent.length ? { "Zuletzt verwendet": recent.join(" "), ...EMOJIS } : EMOJIS;
       this.$emo.innerHTML = Object.entries(groups).map(([t, list]) => `<h4>${esc(T(t))}</h4><div class="g">${list.split(" ").filter(Boolean).map((e) => `<button data-a="emo" data-e="${esc(e)}" aria-label="${esc(e)}">${esc(e)}</button>`).join("")}</div>`).join("");
       this.$mlist.hidden = true;
       this.$emo.hidden = false;
@@ -5095,7 +4981,7 @@
       try {
         const r = [t, ...this._recentEmojis().filter((x) => x !== t)].slice(0, 16);
         localStorage.setItem("ha_chat_recent_emojis", JSON.stringify(r));
-      } catch (e) { /* ohne Speicher keine Verlaufsliste */ }
+      } catch (e) {  }
     }
 
     _checkMention() {
@@ -5103,7 +4989,6 @@
       const hide = () => { this.$mlist.hidden = true; };
       if (!c || this._mode?.type === "edit") return hide();
       const before = this.$ta.value.slice(0, this.$ta.selectionStart ?? 0);
-      // Eigene Befehle: „/“ am Anfang der Nachricht
       const cm = before.match(/^\/([^\n/]{0,40})$/);
       const commands = this._client.info?.commands || [];
       if (cm && commands.length) {
@@ -5119,7 +5004,6 @@
       if (!m) return hide();
       const q = m[2].toLowerCase();
       const items = [];
-      // „@Haus“ fragt Assist – nur ganz am Anfang der Nachricht
       const house = T("Haus");
       if (this._feat("assist") && before.length === m[2].length + 1 && house.toLowerCase().startsWith(q)) {
         items.push(`<button data-a="mention" data-name="${esc(house)}"><span class="cmdi">${icon("house", 18)}</span><span class="cmdt"><b>${esc(house)}</b><small>${T("Assist fragen, z. B. „Ist die Haustür zu?“")}</small></span></button>`);
@@ -5165,7 +5049,6 @@
       setTimeout(() => el.remove(), 2500);
     }
 
-    // --------------------------------------------------------- 2.1.0: Stummschalten, Anheften, Umfragen, Geplant, Kalender
     _feat(k) {
       return !!this._client.info?.features?.[k];
     }
@@ -5191,7 +5074,6 @@
       );
     }
 
-    // Angeheftete Nachrichten: Leiste unter dem Kopf, Tippen springt hin und wechselt zur nächsten
     _renderPins(c) {
       const bar = this.$pinbar;
       const pins = (c && this._feat("pins") && c.pins) || [];
@@ -5202,11 +5084,10 @@
         delete bar.dataset.key;
         return;
       }
-      // Neue oder gelöste Anheftung: wieder mit der neuesten beginnen
       const key = pins.map((x) => x.id).join(",");
       if (bar.dataset.key !== key) { bar.dataset.key = key; this._pinIdx = 0; }
       const idx = Math.min(this._pinIdx || 0, pins.length - 1);
-      const p = pins[pins.length - 1 - idx]; // neueste zuerst
+      const p = pins[pins.length - 1 - idx];
       const sig = JSON.stringify([pins, idx]);
       bar.hidden = false;
       if (bar.dataset.sig === sig) return;
@@ -5268,7 +5149,6 @@
         (dlg) => {
           const opts = dlg.querySelector(".opts");
           bindWhen(dlg);
-          // Wie im Messenger: Wer in die letzte Antwort schreibt, bekommt automatisch eine neue Zeile
           opts.addEventListener("input", () => {
             const all = [...opts.querySelectorAll(".popt")];
             if (all[all.length - 1].value.trim() && all.length < 10) opts.insertAdjacentHTML("beforeend", optHtml());
@@ -5289,7 +5169,7 @@
               msg.closes_at = due;
             }
             this._forceBottom = true;
-            try { await this._ws(msg); this._closeLayer(); } catch (e) { /* Meldung kommt aus _ws */ }
+            try { await this._ws(msg); this._closeLayer(); } catch (e) {  }
           });
         }
       );
@@ -5355,12 +5235,11 @@
       );
     }
 
-    // Export: kurzlebiger Link zu einer druckbaren Seite (öffnet im Browser; dort „Teilen“/„Drucken“ → PDF)
     async _exportChat(c) {
       let r;
       try { r = await this._ws({ type: "ha_chat/export_link", conversation_id: c.id }); } catch (e) { return; }
       let url = r.url;
-      try { if (this._hass?.hassUrl) url = this._hass.hassUrl(r.url); } catch (e) { /* relativer Link genügt */ }
+      try { if (this._hass?.hassUrl) url = this._hass.hassUrl(r.url); } catch (e) {  }
       this._dialog(
         `<h3>${esc(T("„{name}“ exportieren", { name: c.name }))}</h3>
          <div class="sub2">${T("Die Seite enthält alle Nachrichten, die du in diesem Chat siehst – mit verkleinerten Fotos. Über „Teilen“ oder „Drucken“ kannst du sie als PDF sichern.")}</div>
@@ -5433,7 +5312,7 @@
     async _agendaDialog() {
       const a = this._client.info.agenda || { enabled: false, time: "07:00", calendars: [] };
       let cals = [];
-      try { cals = await this._client.ws({ type: "ha_chat/calendars" }); } catch (e) { /* leer */ }
+      try { cals = await this._client.ws({ type: "ha_chat/calendars" }); } catch (e) {  }
       this._dialog(
         `<h3>${T("Tagesübersicht")}</h3>
          <div class="sub2">${T("Jeden Morgen deine Termine des Tages als Nachricht in „Home – Messages“. An Tagen ohne Termine kommt je nach Einstellung des Administrators nichts.")}</div>
@@ -5455,7 +5334,6 @@
       );
     }
 
-    // „Als Termin übernehmen“: Termin im Familienplaner (Integration „familienkalender“) anlegen (dessen Rechte gelten)
     async _calendarDialog(m) {
       let cfg;
       try { cfg = await this._client.ws({ type: "familienkalender/config" }); } catch (e) {
@@ -5514,7 +5392,6 @@
       );
     }
 
-    // --------------------------------------------------------- Weiterleiten & Info
     _forwardDialog(m) {
       const convs = this._client.sortedConversations();
       this._dialog(
@@ -5535,7 +5412,7 @@
             try {
               const r = await this._ws({ type: "ha_chat/forward", message_id: m.id, conversation_ids: ids });
               this._toast(r.count === 1 ? T("Weitergeleitet") : T("An {n} Chats weitergeleitet", { n: r.count }));
-            } catch (e) { /* Fehler wird angezeigt */ }
+            } catch (e) {  }
           });
         }
       );
@@ -5559,7 +5436,6 @@
       );
     }
 
-    // --------------------------------------------------------- Medien-Übersicht
     _mediaPanel(convId) {
       const c = this._client.convs.get(convId);
       if (!c) return;
@@ -5570,7 +5446,6 @@
         <div class="res"></div></div>`;
       const sp = this.$layer.firstElementChild;
       const res = sp.querySelector(".res");
-      // Fokus ins Fenster, damit Esc und Tastaturbedienung funktionieren
       sp.querySelector('[data-a="close"]').focus();
       let kind = "media", items = [], done = false, loading = false;
       const draw = () => {
@@ -5627,7 +5502,6 @@
       load();
     }
 
-    // --------------------------------------------------------- Standort
     _locationFlow() {
       const conv = this._openId;
       if (!conv) return;
@@ -5647,14 +5521,13 @@
               const important = this._important && this._openId === conv;
               await this._ws({ type: "ha_chat/send", conversation_id: conv, text: "", important, location: { lat: best.lat, lon: best.lon, acc: best.acc ?? null, ts: best.ts, source: best.source } });
               if (important) this._setImportant(false);
-            } catch (e) { /* Fehler wird angezeigt */ }
+            } catch (e) {  }
           });
         }
       );
       const dlg = this.$layer.querySelector(".dlg");
       const box = dlg.querySelector(".locbox");
       const ok = dlg.querySelector("[data-ok]");
-      // Reihenfolge: GPS dieses Geräts (genau) > frischer Standort der App > alter Standort (nur mit Warnung)
       const pick = () => {
         if (st.gps && (st.gps.acc ?? 9999) <= 500) return st.gps;
         if (st.app && !st.app.old) return st.app;
@@ -5705,13 +5578,11 @@
     }
   }
 
-  // Handy (unabhängig von der Ausrichtung – Android meldet im Querformat die Breite der langen Seite)
   function isPhone() {
     const sw = screen.width || 9999, sh = screen.height || 9999;
     return Math.min(sw, sh) < 640 || (window.innerWidth || 9999) < 500 && matchMedia?.("(pointer:coarse)").matches;
   }
 
-  // Bei offener Tastatur in einem Vollbild: Klassen und Höhe des Eingabefelds an den Platz anpassen
   function kbCompact(card, kb, avail) {
     const w = card?._wrap;
     if (!w) return;
@@ -5722,8 +5593,6 @@
     if ((card._taMax || 0) !== taMax) { card._taMax = taMax; card._autosize?.(); }
   }
 
-  // Ist die Bildschirmtastatur für das Eingabefeld dieser Karte offen? (iOS: visualViewport wird kleiner,
-  // Android: zusätzlich innerHeight – deshalb die volle Höhe ohne Fokus merken)
   function kbOpen(card, state) {
     const vv = window.visualViewport;
     if (!vv) return false;
@@ -5733,7 +5602,6 @@
     return full - vv.height > 120;
   }
 
-  // ------------------------------------------------------------ Kompakte Kachel
   class HaChatCompactCard extends HTMLElement {
     static getStubConfig() {
       return {};
@@ -5801,8 +5669,6 @@
       this._checkDeepLink();
     }
 
-    // Sprung aus einer Push auf ein Dashboard, auf dem nur die Kachel liegt: Chat im Fenster öffnen.
-    // Kurz warten – liegt auch die große Chat-Karte auf der Seite, übernimmt die.
     _checkDeepLink() {
       if (!this._ready || !this.isConnected || this._client.pendingDeepLink() === null) return;
       clearTimeout(this._dlTimer);
@@ -5952,7 +5818,6 @@
         return;
       }
       this._closePopup();
-      // Auf dem Handy als Vollbild (ohne Rand, Kopfzeile unter der Statusleiste), sonst als Fenster
       const phone = isPhone() || Math.min(window.innerWidth, screen.width || window.innerWidth) < 640;
       const pop = document.createElement("div");
       pop.style.cssText = phone
@@ -5966,7 +5831,7 @@
       bar.style.cssText = "display:flex;align-items:center;justify-content:flex-end;padding:2px 6px;flex-shrink:0" + (phone ? "" : ";border-bottom:1px solid var(--divider-color,#e0e0e0)");
       if (phone) {
         this._bodyOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden"; // Dashboard dahinter nicht mitscrollen
+        document.body.style.overflow = "hidden";
       }
       const x = document.createElement("button");
       x.setAttribute("aria-label", T("Chat schließen"));
@@ -5988,14 +5853,12 @@
       this._popEl = pop;
       this._popupCard = card;
       if (phone) {
-        // Vollbild folgt dem sichtbaren Bereich: bei offener Tastatur Kopf oben, Eingabefeld direkt darüber
         this._popVV = () => this._fitPopup();
         window.visualViewport?.addEventListener("resize", this._popVV);
         window.visualViewport?.addEventListener("scroll", this._popVV);
         window.addEventListener("resize", this._popVV);
         card.addEventListener("focusin", () => setTimeout(this._popVV, 50));
         card.addEventListener("focusout", () => setTimeout(this._popVV, 80));
-        // Zurück-Geste bzw. Zurück-Taste schließt das Vollbild (statt das Dashboard zu verlassen)
         try { history.pushState({ ...(history.state || {}), haChatPopup: true }, ""); this._popHist = true; } catch (e) { this._popHist = false; }
         this._popState = () => { if (this._popEl) { this._popHist = false; this._closePopup(); } };
         window.addEventListener("popstate", this._popState);
@@ -6019,7 +5882,6 @@
         pop.style.padding = "env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
         pop.style.inset = "0";
       }
-      // Beim Tippen die Leiste mit dem X ausblenden (mehr Platz für Nachrichten); Schließen nach dem Tippen
       if (this._popBar) this._popBar.style.display = kb ? "none" : "flex";
       kbCompact(card, kb, kb ? vv.height : 9999);
       if (atBottom && box) requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
@@ -6046,11 +5908,6 @@
     }
   }
 
-  // ------------------------------------------------------------ Vollbild-Karte (Handy)
-  // Auf dem Handy liegt der Chat über dem Dashboard – unterhalb der Leiste von Home Assistant, die bedienbar
-  // bleibt. Beim Tippen nutzt er den ganzen sichtbaren Bereich über der Tastatur. Das Vollbild hängt direkt
-  // am Dokument (nicht im Dashboard), daher funktioniert es auf iOS und Android zuverlässig. Auf Tablet/PC,
-  // im Bearbeitungsmodus und in der Kartenvorschau verhält sich die Karte wie die normale große Karte.
   class HaChatFullCard extends HTMLElement {
     static getStubConfig() {
       return {};
@@ -6114,7 +5971,6 @@
       window.removeEventListener("popstate", this._tick);
       window.visualViewport?.removeEventListener("resize", this._fitH);
       window.visualViewport?.removeEventListener("scroll", this._fitH);
-      // Tab gewechselt / Dashboard verlassen: Vollbild sofort weg
       this._removeOverlay();
     }
 
@@ -6124,7 +5980,6 @@
       return { ...c, height: this.config?.height || "600px" };
     }
 
-    // Steckt die Karte in einer Vorschau oder einem Bearbeitungsdialog von Home Assistant?
     _inEditor() {
       if (this.preview === true || this.editMode === true) return true;
       if (/[?&]edit=1(&|$)/.test(location.search)) return true;
@@ -6140,9 +5995,9 @@
     _wantOverlay() {
       if (!this.isConnected) return false;
       if (!isPhone() || this._inEditor()) return false;
-      if (location.pathname !== this._path) return false; // anderes Dashboard/anderer Tab, Karte noch nicht entfernt
+      if (location.pathname !== this._path) return false;
       if (document.visibilityState === "hidden") return !!this._ov;
-      return this.getClientRects().length > 0; // im Dashboard sichtbar (nicht in einem verborgenen Bereich)
+      return this.getClientRects().length > 0;
     }
 
     _check() {
@@ -6199,12 +6054,10 @@
       const box = card.$msgs;
       const atBottom = box && box.scrollHeight - box.scrollTop - box.clientHeight < 80;
       if (kb) {
-        // Tastatur offen: ganzer sichtbarer Bereich (auch über der Leiste von Home Assistant)
         pop.style.bottom = "auto";
         Object.assign(pop.style, { top: vv.offsetTop + "px", left: vv.offsetLeft + "px", width: vv.width + "px", height: vv.height + "px", zIndex: "6" });
         pop.style.padding = "env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0px env(safe-area-inset-left,0px)";
       } else {
-        // Unterhalb der Leiste von Home Assistant: dort, wo die Karte im Dashboard beginnt
         if (!(window.scrollY > 4)) {
           const t = this.getBoundingClientRect().top;
           const header = parseFloat(getComputedStyle(this).getPropertyValue("--header-height")) || 56;

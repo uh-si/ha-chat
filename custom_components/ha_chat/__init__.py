@@ -1,4 +1,3 @@
-"""HA Chat – privater Messenger in Home Assistant."""
 from __future__ import annotations
 
 import logging
@@ -61,18 +60,16 @@ SEND_SCHEMA = vol.Schema({
         vol.Length(max=6),
     ),
     vol.Optional("important", default=False): cv.boolean,
-    # Umfrage: die Nachricht ist die Frage
     vol.Optional("poll"): vol.Schema({
         vol.Required("options"): vol.All(cv.ensure_list, [cv.string], vol.Length(min=2, max=10)),
         vol.Optional("multiple", default=False): cv.boolean,
         vol.Optional("anonymous", default=False): cv.boolean,
-        vol.Optional("duration"): vol.All(vol.Coerce(int), vol.Range(min=1, max=525600)),  # Minuten
+        vol.Optional("duration"): vol.All(vol.Coerce(int), vol.Range(min=1, max=525600)),
     }),
 })
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
-    """Einmalige Registrierung von Endpunkten, Karte und Dienst."""
     hass.data.setdefault(DOMAIN, {})
 
     hass.http.register_view(ChatUploadView(hass))
@@ -88,7 +85,6 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
     async def handle_send(call: ServiceCall) -> ServiceResponse:
         manager: ChatManager | None = hass.data[DOMAIN].get("manager")
-        # Dienste laufen aus Automationen: Fehlermeldungen in der Sprache der Instanz
         lang = hass.config.language
         if manager is None:
             raise ServiceValidationError(i18n.error("HA Chat ist nicht eingerichtet", lang))
@@ -171,7 +167,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(
         async_track_time_interval(hass, manager.async_cleanup, timedelta(hours=6))
     )
-    # geplante Nachrichten, Erinnerungen, Umfrage-Ende, Ruhezeit-Zusammenfassung, Tagesübersicht
     entry.async_on_unload(
         async_track_time_interval(hass, manager.async_tick, timedelta(seconds=30))
     )
@@ -187,12 +182,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def _async_reload(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Optionen ohne Neustart übernehmen (offene Karten bleiben verbunden)."""
     manager: ChatManager | None = hass.data.get(DOMAIN, {}).get("manager")
     if manager is None:
         return
     if bool(entry.options.get(CONF_SENSORS, DEFAULTS[CONF_SENSORS])) != hass.data[DOMAIN].get("sensors"):
-        # Sensoren an/aus: Integration komplett neu laden
         hass.config_entries.async_schedule_reload(entry.entry_id)
         return
     manager.options = dict(entry.options)
@@ -200,11 +193,10 @@ async def _async_reload(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await manager.async_ensure_house()
     manager.emit_users_changed()
     async_dispatcher_send(hass, SIGNAL_USERS)
-    manager._unread_changed(None)  # noqa: SLF001
+    manager._unread_changed(None)
 
 
 def _remove_sensor_entities(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Sensoren sind ausgeschaltet: vorhandene Einträge aus der Entitäten-Verwaltung entfernen."""
     reg = er.async_get(hass)
     for ent in er.async_entries_for_config_entry(reg, entry.entry_id):
         if ent.domain == "sensor":

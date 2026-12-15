@@ -1,4 +1,3 @@
-"""SQLite-Speicher für HA Chat (alle Methoden sind blockierend -> im Executor aufrufen)."""
 from __future__ import annotations
 
 import json
@@ -118,7 +117,6 @@ CREATE TABLE IF NOT EXISTS attachments (
 
 
 class ChatStore:
-    """Kapselt die SQLite-Datenbank."""
 
     def __init__(self, base_dir: str) -> None:
         self.base_dir = base_dir
@@ -127,7 +125,6 @@ class ChatStore:
         self._db: sqlite3.Connection | None = None
         self._db_file = "chat.db"
 
-    # ------------------------------------------------------------ Grundlagen
     def open(self, db_file: str) -> None:
         os.makedirs(self.media_dir, exist_ok=True)
         self._db_file = db_file
@@ -135,7 +132,6 @@ class ChatStore:
             os.path.join(self.base_dir, db_file), check_same_thread=False
         )
         self._db.row_factory = sqlite3.Row
-        # SQLite kann Groß-/Kleinschreibung nur für ASCII ignorieren – für Umlaute eigene Funktion
         self._db.create_function(
             "hc_lower", 1, lambda v: v.lower() if isinstance(v, str) else v, deterministic=True
         )
@@ -146,7 +142,6 @@ class ChatStore:
             self._db.commit()
 
     def _migrate(self) -> None:
-        """Neue Spalten in bestehenden Datenbanken ergänzen (Updates ohne Datenverlust)."""
         cols = {r[1] for r in self._db.execute("PRAGMA table_info(messages)").fetchall()}
         for name, ddl in (
             ("forwarded", "INTEGER NOT NULL DEFAULT 0"),
@@ -154,8 +149,8 @@ class ChatStore:
             ("answer", "TEXT"),
             ("location", "TEXT"),
             ("important", "INTEGER NOT NULL DEFAULT 0"),
-            ("poll", "TEXT"),   # Umfrage: {"options": [...], "multiple": bool, "anonymous": bool, ...}
-            ("ref", "TEXT"),    # Verweis auf eine andere Nachricht (Erinnerungen)
+            ("poll", "TEXT"),
+            ("ref", "TEXT"),
         ):
             if name not in cols:
                 self._db.execute(f"ALTER TABLE messages ADD COLUMN {name} {ddl}")
@@ -164,7 +159,7 @@ class ChatStore:
             ("description", "TEXT"),
             ("avatar_path", "TEXT"),
             ("avatar_updated", "REAL"),
-            ("owner_id", "TEXT"),  # gesetzt = persönlicher Home-Kanal dieses Benutzers
+            ("owner_id", "TEXT"),
         ):
             if name not in cols:
                 self._db.execute(f"ALTER TABLE conversations ADD COLUMN {name} {ddl}")
@@ -195,8 +190,6 @@ class ChatStore:
             self._db.commit()
             return cur.lastrowid
 
-    # Bedingung für Nachrichten (Alias m), die ein Benutzer sehen darf:
-    # nicht vor seinem "Verlauf leeren" und nicht einzeln "für mich gelöscht".
     VISIBLE = (
         " AND m.id > COALESCE((SELECT cu.cleared_upto FROM members cu"
         " WHERE cu.conversation_id=m.conversation_id AND cu.user_id=?), 0)"
@@ -208,7 +201,6 @@ class ChatStore:
             return "", ()
         return self.VISIBLE, (user_id, user_id)
 
-    # ------------------------------------------------------- Unterhaltungen
     def create_conversation(
         self, name: str | None, is_group: bool, is_system: bool,
         created_by: str, members: list[str],
@@ -221,7 +213,6 @@ class ChatStore:
                 (name, int(is_group), int(is_system), created_by, now, now),
             )
             conv_id = cur.lastrowid
-            # Neue Mitglieder sehen alte Nachrichten nicht als ungelesen
             for uid in set(members):
                 self._db.execute(
                     "INSERT OR IGNORE INTO members (conversation_id, user_id, last_read, joined_at)"
@@ -253,7 +244,6 @@ class ChatStore:
         return rows[0]["id"] if rows else None
 
     def rename_personal(self, name: str) -> int:
-        """Alle persönlichen Home-Kanäle auf den aktuellen Namen bringen (z. B. nach einer Umbenennung)."""
         with self._lock:
             cur = self._db.execute(
                 "UPDATE conversations SET name=? WHERE is_system=1 AND owner_id IS NOT NULL AND name IS NOT ?",
@@ -363,7 +353,6 @@ class ChatStore:
         self._x("INSERT OR IGNORE INTO hidden (user_id, message_id) VALUES (?,?)", (user_id, msg_id))
 
     def clear_history(self, conv_id: int, user_id: str) -> int:
-        """Blendet alle bisherigen Nachrichten eines Chats für einen Benutzer aus."""
         upto = self.last_message_id(conv_id)
         with self._lock:
             self._db.execute(
@@ -381,7 +370,6 @@ class ChatStore:
             )
             changed = cur.rowcount > 0
             if changed:
-                # Zeitpunkt merken – für "Gelesen von … um …"
                 self._db.execute(
                     "INSERT INTO reads (conversation_id, user_id, upto, at) VALUES (?,?,?,?)",
                     (conv_id, user_id, message_id, time.time()),
@@ -390,7 +378,6 @@ class ChatStore:
             return changed
 
     def read_times(self, conv_id: int, msg_id: int) -> dict[str, float | None]:
-        """Für jedes Mitglied: wann wurde die Nachricht (frühestens) gelesen?"""
         out: dict[str, float | None] = {}
         for m in self._q("SELECT user_id, last_read FROM members WHERE conversation_id=?", (conv_id,)):
             if m["last_read"] < msg_id:
@@ -403,7 +390,6 @@ class ChatStore:
             out[m["user_id"]] = row[0]["at"] if row and row[0]["at"] else 0.0
         return out
 
-    # ------------------------------------------------------------ Nachrichten
     def add_message(
         self, conv_id: int, sender_id: str, text: str,
         reply_to: int | None, attachment_id: str | None,
@@ -479,7 +465,6 @@ class ChatStore:
         return self._enrich([dict(r) for r in reversed(older)] + [dict(r) for r in rest])
 
     def search(self, user_id: str, query: str, conv_id: int | None, limit: int) -> list[dict[str, Any]]:
-        """Volltextsuche (Teilwort, ohne Groß-/Kleinschreibung) in den Chats eines Benutzers."""
         esc = query.lower().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         pattern = f"%{esc}%"
         sql = (
@@ -553,7 +538,6 @@ class ChatStore:
         return msgs
 
     def set_answer(self, msg_id: int, answer: dict[str, Any]) -> bool:
-        """Speichert die erste Antwort auf eine Knopf-Nachricht (spätere werden ignoriert)."""
         with self._lock:
             cur = self._db.execute(
                 "UPDATE messages SET answer=? WHERE id=? AND answer IS NULL AND deleted=0",
@@ -565,7 +549,6 @@ class ChatStore:
     def media_list(
         self, conv_id: int, kind: str, before: int | None, limit: int, user_id: str | None = None
     ) -> list[dict[str, Any]]:
-        """Medien (Bilder/Videos), Dateien oder Links eines Chats, neueste zuerst."""
         if kind == "links":
             where = "(m.text LIKE '%http://%' OR m.text LIKE '%https://%')"
             join = ""
@@ -616,7 +599,6 @@ class ChatStore:
         rows = self._q("SELECT emoji FROM reactions WHERE message_id=? AND user_id=?", (msg_id, user_id))
         return rows[0]["emoji"] if rows else None
 
-    # ------------------------------------------------------------ Anhänge
     def add_attachment(
         self, att_id: str, conv_id: int, uploader: str, filename: str,
         mime: str, size: int, path: str,
@@ -634,12 +616,10 @@ class ChatStore:
     def attachment_used(self, att_id: str) -> bool:
         return bool(self._q("SELECT 1 FROM messages WHERE attachment_id=?", (att_id,)))
 
-    # ------------------------------------------------------------ Profilbilder
     def get_avatars(self) -> dict[str, dict[str, Any]]:
         return {r["user_id"]: dict(r) for r in self._q("SELECT * FROM avatars")}
 
     def set_avatar(self, user_id: str, path: str) -> str | None:
-        """Speichert ein Profilbild und gibt den Pfad des alten Bildes zurück."""
         old = self._q("SELECT path FROM avatars WHERE user_id=?", (user_id,))
         self._x(
             "INSERT INTO avatars (user_id, path, updated_at) VALUES (?,?,?)"
@@ -653,12 +633,10 @@ class ChatStore:
         self._x("DELETE FROM avatars WHERE user_id=?", (user_id,))
         return old[0]["path"] if old else None
 
-    # ------------------------------------------------------------ Gruppen
     def set_description(self, conv_id: int, text: str) -> None:
         self._x("UPDATE conversations SET description=? WHERE id=?", (text or None, conv_id))
 
     def set_group_avatar(self, conv_id: int, path: str | None) -> str | None:
-        """Setzt (oder entfernt mit None) das Gruppenbild; gibt den alten Pfad zurück."""
         old = self._q("SELECT avatar_path FROM conversations WHERE id=?", (conv_id,))
         self._x(
             "UPDATE conversations SET avatar_path=?, avatar_updated=? WHERE id=?",
@@ -666,7 +644,6 @@ class ChatStore:
         )
         return old[0]["avatar_path"] if old else None
 
-    # ------------------------------------------------------------ Benutzer-Einstellungen
     def get_user_settings(self) -> dict[str, dict[str, Any]]:
         return {
             r["user_id"]: {
@@ -699,9 +676,7 @@ class ChatStore:
     def set_agenda(self, user_id: str, agenda: dict[str, Any]) -> None:
         self._set_user_columns(user_id, {"agenda": json.dumps(agenda, ensure_ascii=False)})
 
-    # ------------------------------------------------------------ Stummschalten
     def set_mute(self, user_id: str, conv_id: int, until: float | None) -> None:
-        """until: Zeitpunkt, -1 = dauerhaft, None = Stummschaltung aufheben."""
         if until is None:
             self._x("DELETE FROM mutes WHERE user_id=? AND conversation_id=?", (user_id, conv_id))
         else:
@@ -717,9 +692,7 @@ class ChatStore:
             out.setdefault(r["user_id"], {})[r["conversation_id"]] = r["until"]
         return out
 
-    # ------------------------------------------------------------ Angeheftet
     def pin(self, conv_id: int, msg_id: int, user_id: str, max_pins: int = 3) -> None:
-        """Nachricht anheften; sind es mehr als max_pins, fällt die älteste heraus."""
         with self._lock:
             self._db.execute(
                 "INSERT OR REPLACE INTO pins (conversation_id, message_id, pinned_by, pinned_at) VALUES (?,?,?,?)",
@@ -743,7 +716,6 @@ class ChatStore:
             )
         ]
 
-    # ------------------------------------------------------------ Umfragen
     def set_votes(self, msg_id: int, user_id: str, options: list[int]) -> None:
         with self._lock:
             self._db.execute("DELETE FROM poll_votes WHERE message_id=? AND user_id=?", (msg_id, user_id))
@@ -759,7 +731,6 @@ class ChatStore:
         self._x("UPDATE messages SET poll=? WHERE id=?", (json.dumps(poll, ensure_ascii=False), msg_id))
 
     def open_polls_due(self, now: float) -> list[int]:
-        """Umfragen mit Ablaufzeit, die noch nicht geschlossen sind."""
         out = []
         for r in self._q("SELECT id, poll FROM messages WHERE poll IS NOT NULL AND deleted=0"):
             p = _json(r["poll"]) or {}
@@ -767,7 +738,6 @@ class ChatStore:
                 out.append(r["id"])
         return out
 
-    # ------------------------------------------------------------ Geplant & Erinnerungen
     def add_scheduled(
         self, kind: str, user_id: str, conv_id: int | None, msg_id: int | None, text: str,
         important: bool, due: float,
@@ -797,7 +767,6 @@ class ChatStore:
     def delete_scheduled(self, sched_id: int) -> None:
         self._x("DELETE FROM scheduled WHERE id=?", (sched_id,))
 
-    # ------------------------------------------------------------ Kleine Merker (z. B. letzte Tagesvorschau)
     def kv_get(self, key: str) -> str | None:
         rows = self._q("SELECT value FROM kv WHERE key=?", (key,))
         return rows[0]["value"] if rows else None
@@ -809,7 +778,6 @@ class ChatStore:
         )
 
     def unread_by_conversation(self, user_id: str) -> list[dict[str, Any]]:
-        """Je Unterhaltung des Benutzers: Anzahl ungelesener Nachrichten und die neueste davon."""
         out = []
         for cid in self.conversations_for(user_id):
             n = self.unread_count(cid, user_id)
@@ -819,7 +787,6 @@ class ChatStore:
         return out
 
     def set_view_path(self, user_id: str, kind: str, path: str) -> None:
-        """Merkt sich, auf welchem Dashboard ein Benutzer die Chat-Karte (bzw. Kachel) nutzt."""
         col = "card_path" if kind == "card" else "compact_path"
         self._x(
             f"INSERT INTO user_settings (user_id, {col}) VALUES (?,?)"
@@ -828,7 +795,6 @@ class ChatStore:
         )
 
     def set_language(self, user_id: str, language: str) -> None:
-        """Sprache des Benutzers (für Push-Mitteilungen und Fehlermeldungen)."""
         self._x(
             "INSERT INTO user_settings (user_id, language) VALUES (?,?)"
             " ON CONFLICT(user_id) DO UPDATE SET language=excluded.language",
@@ -849,9 +815,7 @@ class ChatStore:
             (user_id, ts),
         )
 
-    # ------------------------------------------------------------ Speicher (Administratoren)
     def storage_stats(self) -> list[dict[str, Any]]:
-        """Nachrichten, Anhänge und Platzbedarf je Unterhaltung."""
         out = []
         for c in self._q("SELECT id, name, is_group, is_system, avatar_path, owner_id FROM conversations"):
             msgs = self._q(
@@ -874,8 +838,6 @@ class ChatStore:
         return out
 
     def purge_attachments(self, conv_id: int) -> list[str]:
-        """Löscht alle Anhänge eines Chats. Nachrichten mit Text bleiben (ohne Anhang) erhalten,
-        reine Anhang-Nachrichten werden zu "gelöscht"."""
         with self._lock:
             rows = self._db.execute(
                 "SELECT id, path FROM attachments WHERE conversation_id=?", (conv_id,)
@@ -898,7 +860,6 @@ class ChatStore:
         return [r["path"] for r in rows]
 
     def delete_all_messages(self, conv_id: int) -> list[str]:
-        """Leert eine Unterhaltung komplett (Nachrichten und Anhänge), der Chat selbst bleibt."""
         with self._lock:
             paths = [r["path"] for r in self._db.execute(
                 "SELECT path FROM attachments WHERE conversation_id=?", (conv_id,)
@@ -915,7 +876,6 @@ class ChatStore:
         return paths
 
     def referenced_paths(self) -> set[str]:
-        """Alle Dateien, die noch von der Datenbank verwendet werden."""
         refs = {r["path"] for r in self._q("SELECT path FROM attachments")}
         refs |= {r["path"] for r in self._q("SELECT path FROM avatars")}
         refs |= {r["avatar_path"] for r in self._q(
@@ -924,7 +884,6 @@ class ChatStore:
         return {os.path.abspath(p) for p in refs}
 
     def hidden_for(self, msg_id: int) -> set[str]:
-        """Benutzer, die diese Nachricht nicht (mehr) sehen."""
         rows = self._q("SELECT user_id FROM hidden WHERE message_id=?", (msg_id,))
         out = {r["user_id"] for r in rows}
         rows = self._q(
@@ -935,7 +894,6 @@ class ChatStore:
         return out | {r["user_id"] for r in rows}
 
     def avatar_paths(self) -> list[str]:
-        """Profilbilder und Gruppenbilder."""
         paths = [r["path"] for r in self._q("SELECT path FROM avatars")]
         paths += [r["avatar_path"] for r in self._q(
             "SELECT avatar_path FROM conversations WHERE avatar_path IS NOT NULL"
@@ -943,7 +901,6 @@ class ChatStore:
         return paths
 
     def newer_senders(self, conv_id: int, msg_id: int) -> set[str]:
-        """Absender neuerer (nicht gelöschter) Nachrichten im selben Chat."""
         return {r["sender_id"] for r in self._q(
             "SELECT DISTINCT sender_id FROM messages WHERE conversation_id=? AND id>? AND deleted=0",
             (conv_id, msg_id),
@@ -954,19 +911,15 @@ class ChatStore:
         return [base, base + "-wal", base + "-shm"]
 
     def vacuum(self) -> None:
-        """Gibt freigewordenen Platz in der Datenbankdatei frei."""
         with self._lock:
             self._db.commit()
             self._db.execute("VACUUM")
             self._db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
 
-    # ------------------------------------------------------------ Bereinigung
     def cleanup(self, max_age_seconds: float) -> list[str]:
-        """Löscht alte Nachrichten und verwaiste Anhänge, gibt Dateipfade zurück."""
         return self.cleanup_counted(max_age_seconds)[0]
 
     def cleanup_counted(self, max_age_seconds: float) -> tuple[list[str], int]:
-        """Wie cleanup(), liefert zusätzlich die Anzahl gelöschter Nachrichten."""
         cutoff = time.time() - max_age_seconds
         orphan_cutoff = time.time() - 86400
         paths: list[str] = []

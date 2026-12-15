@@ -1,4 +1,3 @@
-"""WebSocket-API der Chat-Karte."""
 from __future__ import annotations
 
 from functools import wraps
@@ -25,7 +24,6 @@ def _manager(hass: HomeAssistant) -> ChatManager | None:
 
 
 def _guarded(func):
-    """Prüft Berechtigung und wandelt ChatError in WS-Fehler um."""
 
     @wraps(func)
     async def wrapper(hass: HomeAssistant, connection, msg: dict[str, Any]) -> None:
@@ -48,7 +46,6 @@ def _guarded(func):
 
 
 def _admin_only(func):
-    """Nur für Administratoren (Speicher-Übersicht, Geräte-Übersicht)."""
 
     @wraps(func)
     async def wrapper(hass: HomeAssistant, connection, msg: dict[str, Any], manager) -> None:
@@ -212,7 +209,6 @@ async def ws_delete_conversation(hass, connection, msg, manager):
     vol.Optional("attachment_id"): vol.Any(str, None),
     vol.Optional("location"): vol.Any(dict, None),
     vol.Optional("important", default=False): bool,
-    # eigener Befehl mit Rückfrage: in der Karte bestätigt
     vol.Optional("confirmed", default=False): bool,
 })
 @websocket_api.async_response
@@ -292,7 +288,6 @@ async def ws_typing(hass, connection, msg, manager):
 @websocket_api.async_response
 @_guarded
 async def ws_focus(hass, connection, msg, manager):
-    """Welcher Chat offen ist und ob die Karte gerade benutzt wird (für "online")."""
     manager.set_focus(connection, msg.get("conversation_id"), msg.get("active"))
     connection.send_result(msg["id"])
 
@@ -312,7 +307,6 @@ async def ws_subscribe(hass, connection, msg, manager):
 @websocket_api.async_response
 @_guarded
 async def ws_set_avatar(hass, connection, msg, manager):
-    """Eigenes Profilbild setzen (Base64, von der Karte auf 256x256 JPEG verkleinert)."""
     data = _decode_image(msg["image"])
     if data is None:
         connection.send_error(msg["id"], "invalid", i18n.error("Ungültige Bilddaten", manager.lang(connection.user.id)))
@@ -386,7 +380,6 @@ async def ws_media(hass, connection, msg, manager):
 @websocket_api.async_response
 @_guarded
 async def ws_locate(hass, connection, msg, manager):
-    """Eigenen Standort aus der Companion App ermitteln (nur der eigene, nie der anderer)."""
     connection.send_result(msg["id"], await manager.async_locate(connection.user.id, msg["refresh"]))
 
 
@@ -424,7 +417,6 @@ async def ws_remove_group_avatar(hass, connection, msg, manager):
 @websocket_api.async_response
 @_guarded
 async def ws_hide(hass, connection, msg, manager):
-    """Nachricht nur für mich löschen."""
     await manager.async_hide(connection.user.id, msg["message_id"])
     connection.send_result(msg["id"])
 
@@ -436,7 +428,6 @@ async def ws_hide(hass, connection, msg, manager):
 @websocket_api.async_response
 @_guarded
 async def ws_clear_history(hass, connection, msg, manager):
-    """Verlauf eines Chats nur für mich leeren."""
     await manager.async_clear_history(connection.user.id, msg["conversation_id"])
     connection.send_result(msg["id"])
 
@@ -448,7 +439,6 @@ async def ws_clear_history(hass, connection, msg, manager):
 @websocket_api.async_response
 @_guarded
 async def ws_set_presence(hass, connection, msg, manager):
-    """Eigenen Online-Status anzeigen oder verbergen."""
     await manager.async_set_presence_visibility(connection.user.id, msg["show"])
     connection.send_result(msg["id"])
 
@@ -483,7 +473,6 @@ async def ws_storage_action(hass, connection, msg, manager):
 @_guarded
 @_admin_only
 async def ws_devices(hass, connection, msg, manager):
-    """Für Administratoren: Push-Erreichbarkeit aller Chat-Benutzer."""
     connection.send_result(msg["id"], manager.reachability())
 
 
@@ -491,7 +480,6 @@ async def ws_devices(hass, connection, msg, manager):
 @websocket_api.async_response
 @_guarded
 async def ws_test_push(hass, connection, msg, manager):
-    """Test-Push an die eigenen Geräte (nach kurzer Verzögerung)."""
     connection.send_result(msg["id"], await manager.async_test_push(connection.user.id))
 
 
@@ -502,7 +490,6 @@ async def ws_test_push(hass, connection, msg, manager):
 @websocket_api.async_response
 @_guarded
 async def ws_set_language(hass, connection, msg, manager):
-    """Die Karte meldet die Sprache des Benutzers (für Push-Mitteilungen und Fehlermeldungen)."""
     lang = await manager.async_set_language(connection.user.id, msg["language"])
     connection.send_result(msg["id"], {"language": lang})
 
@@ -515,12 +502,10 @@ async def ws_set_language(hass, connection, msg, manager):
 @websocket_api.async_response
 @_guarded
 async def ws_view_path(hass, connection, msg, manager):
-    """Die Karte meldet ihr Dashboard – Ziel für den Sprung aus der Push."""
     ok = await manager.async_set_view_path(connection.user.id, msg["kind"], msg["path"])
     connection.send_result(msg["id"], {"stored": ok})
 
 
-# ------------------------------------------------------------ ab 2.1.0
 @websocket_api.websocket_command({
     vol.Required("type"): "ha_chat/mute",
     vol.Required("conversation_id"): int,
@@ -684,8 +669,7 @@ async def ws_set_agenda(hass, connection, msg, manager):
 @websocket_api.async_response
 @_guarded
 async def ws_export_link(hass, connection, msg, manager):
-    """Kurzlebiger Link (10 Minuten) zur Export-Seite – öffnet auch im Browser ohne Anmeldung."""
-    await manager._check_member(msg["conversation_id"], connection.user.id)  # noqa: SLF001
+    await manager._check_member(msg["conversation_id"], connection.user.id)
     path = async_sign_path(
         hass, f"/api/ha_chat/export/{msg['conversation_id']}", timedelta(minutes=10),
         refresh_token_id=connection.refresh_token_id,

@@ -1,4 +1,3 @@
-"""Einrichtung und Optionen für HA Chat."""
 from __future__ import annotations
 
 from typing import Any
@@ -77,7 +76,6 @@ async def _options_schema(hass: HomeAssistant, current: dict[str, Any]) -> vol.S
     return base.extend(_sections(current))
 
 
-# Abschnitte der Optionen (eingeklappt) -> enthaltene Felder
 SECTIONS: dict[str, tuple[str, ...]] = {
     "functions": (CONF_PINS, CONF_POLLS, CONF_SCHEDULE, CONF_REMINDERS, CONF_FK_CREATE),
     "quiet": (CONF_QUIET_ENABLED, CONF_QUIET_START, CONF_QUIET_END),
@@ -136,7 +134,6 @@ def _sections(current: dict[str, Any]) -> dict[Any, Any]:
 
 def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
     data = dict(user_input)
-    # Abschnitte flach speichern
     for name in SECTIONS:
         sub = data.pop(name, None)
         if isinstance(sub, dict):
@@ -145,7 +142,6 @@ def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
         if key in data:
             data[key] = str(data[key] or DEFAULTS[key])[:5]
     if "assist" in user_input:
-        # leere Felder kommen gar nicht mit – dann gelten die Vorgaben
         data[CONF_COMMANDS] = str(data.get(CONF_COMMANDS) or "").strip()
         data[CONF_ASSIST_AGENT] = data.get(CONF_ASSIST_AGENT) or None
     if CONF_AGENDA_CALENDARS in data:
@@ -160,7 +156,6 @@ def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
 
 
 class HaChatConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Config-Flow."""
 
     VERSION = 1
 
@@ -184,7 +179,6 @@ class HaChatConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class HaChatOptionsFlow(OptionsFlow):
-    """Optionen: berechtigte Benutzer, Aufbewahrung, Push."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors = {}
@@ -197,7 +191,7 @@ class HaChatOptionsFlow(OptionsFlow):
                 errors["base"] = "invalid_commands"
             else:
                 return self.async_create_entry(data=data)
-            current = {**current, **data}  # Eingaben bei einem Fehler nicht verlieren
+            current = {**current, **data}
         return self.async_show_form(
             step_id="init",
             data_schema=await _options_schema(self.hass, current),

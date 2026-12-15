@@ -1,10 +1,3 @@
-"""Sprache der Texte, die der Server erzeugt: Push-Mitteilungen, Fehlermeldungen, Tagesübersicht, Export.
-
-Die Karte meldet die Sprache jedes Benutzers (ha_chat/set_language); ohne Angabe gilt die
-Sprache der Home-Assistant-Instanz. Unterstützt: Deutsch, Englisch, Spanisch, Französisch,
-Ungarisch, Italienisch (wie der Familienkalender) – alles andere bekommt Englisch.
-Fehlermeldungen werden im Code auf Deutsch geschrieben und hier übersetzt.
-"""
 
 from __future__ import annotations
 
@@ -14,7 +7,6 @@ SUPPORTED = ("de", "en", "es", "fr", "hu", "it")
 
 
 def norm(code: str | None) -> str:
-    """Sprachcode (z. B. "de-AT", "en-GB", "fr-CA", "pt") auf eine unterstützte Sprache abbilden."""
     base = str(code or "").lower().replace("_", "-").split("-")[0]
     return base if base in SUPPORTED else "en"
 
@@ -63,7 +55,6 @@ TEXTS: dict[str, dict[str, str]] = {
     "agenda_none": _t("Keine Termine.", "No events.", "No hay eventos.", "Aucun événement.",
                       "Nincs esemény.", "Nessun evento."),
     "all_day": _t("Ganztägig", "All day", "Todo el día", "Toute la journée", "Egész nap", "Tutto il giorno"),
-    # 2.2.0: Befehle, @Haus, Export
     "command_needs_confirm": _t(
         "Der Befehl {command} braucht eine Bestätigung. Bitte in der Chat-Karte senden – dort kommt eine Rückfrage.",
         "The command {command} needs to be confirmed. Please send it from the chat card – it will ask you there.",
@@ -129,7 +120,6 @@ MONTHS = {
 
 
 def long_date(day, lang: str | None, year: bool = False) -> str:
-    """Datum mit Wochentag, z. B. „Dienstag, 1. Dezember“ / “Tuesday, December 1” (auf Wunsch mit Jahr)."""
     lang = norm(lang)
     wd = WEEKDAYS[lang][day.weekday()]
     mon = MONTHS[lang][day.month - 1]
@@ -144,11 +134,10 @@ def long_date(day, lang: str | None, year: bool = False) -> str:
         return f"{wd} {'1er' if d == 1 else d} {mon}" + (f" {y}" if year else "")
     if lang == "it":
         return f"{wd} {d} {mon}" + (f" {y}" if year else "")
-    return (f"{y}. " if year else "") + f"{mon} {d}., {wd}"  # hu
+    return (f"{y}. " if year else "") + f"{mon} {d}., {wd}"
 
 
 def text(key: str, lang: str | None, **kwargs: object) -> str:
-    """Fester Text in der gewünschten Sprache."""
     return TEXTS[key][norm(lang)].format(**kwargs)
 
 
@@ -163,14 +152,12 @@ def attachment_label(mime: str, lang: str | None) -> str:
     return text("file", lang)
 
 
-# Systemmeldungen werden auf Deutsch gespeichert und beim Anzeigen bzw. in der Push übersetzt
 _SYSTEM: list[tuple[re.Pattern[str], dict[str, str]]] = [
     (re.compile(r"(.+) hat die Gruppe verlassen"),
      _t("{0} hat die Gruppe verlassen", "{0} left the group", "{0} ha salido del grupo", "{0} a quitté le groupe",
         "{0} kilépett a csoportból", "{0} ha lasciato il gruppo")),
 ]
 
-# Fehlermeldungen: deutscher Text (als Muster) -> Übersetzungen (Platzhalter {0} = erste Gruppe)
 _E = [
     (r"HA Chat ist nicht eingerichtet", "HA Chat is not set up", "HA Chat no está configurado",
      "HA Chat n'est pas configuré", "A HA Chat nincs beállítva", "HA Chat non è configurato"),
@@ -324,10 +311,8 @@ def _translate(table: list[tuple[re.Pattern[str], dict[str, str]]], message: str
 
 
 def error(message: str, lang: str | None) -> str:
-    """Fehlermeldung (auf Deutsch geschrieben) in der Sprache des Empfängers."""
     return _translate(_ERRORS, message, lang)
 
 
 def system_text(message: str, lang: str | None) -> str:
-    """Systemmeldung (z. B. „… hat die Gruppe verlassen“) in der Sprache des Empfängers."""
     return _translate(_SYSTEM, message, lang)
