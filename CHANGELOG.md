@@ -3,7 +3,7 @@
 ## 2.4.0 – 15.12.2026
 
 ### Neu: Karte „HA Chat – Vollbild“ für das Handy
-- Der Chat liegt über der ganzen Seite, die Leiste von Home Assistant oben bleibt bedienbar (Menü, Tabs, Dialoge). Ohne Browser Mod oder andere Zusatzprogramme.
+- Der Chat liegt über der ganzen Seite, die Leiste von Home Assistant oben bleibt bedienbar (Menü, Tabs, Dialoge). Ganz ohne Zusatzprogramme.
 - Beim Tippen nutzt der Chat den ganzen sichtbaren Bereich: Kopf oben, neueste Nachrichten, Eingabefeld direkt über der Tastatur – auf iPhone und Android. Danach ist die Leiste wieder da.
 - Beim Wechsel auf einen anderen Tab verschwindet der Chat sofort. Auf Tablet/PC, im Bearbeitungsmodus und in der Kartenvorschau erscheint die normale große Chat-Karte.
 - Einrichtung: eigene Ansicht (am besten „Panel“) mit dieser einen Karte.
@@ -14,7 +14,7 @@
 
 ## 2.3.3 – 15.12.2026
 
-### Verbessert: Chat im Vollbild aus der Kachel (ohne Browser Mod)
+### Verbessert: Chat im Vollbild aus der Kachel (ohne Zusatzprogramme)
 - Auf dem Handy öffnet die Kompakt-Kachel den Chat im Vollbild über dem Dashboard. Beim Tippen folgt das Vollbild jetzt genau dem sichtbaren Bereich: Kopf des Chats oben, Nachrichten dazwischen, Eingabefeld direkt über der Tastatur – die Leiste von Home Assistant nimmt keinen Platz weg. Langer Text scrollt im Eingabefeld, die Tastatur bleibt nach dem Senden offen.
 - Schließen mit dem X oder mit der Zurück-Geste bzw. Zurück-Taste – man landet wieder auf dem Dashboard. Beim Tippen wird die Leiste mit dem X ausgeblendet, damit mehr Nachrichten passen.
 - Dafür in der Kachel das Feld „Dashboard zum Öffnen“ leer lassen.
