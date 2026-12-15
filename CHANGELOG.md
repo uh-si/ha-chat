@@ -1,5 +1,12 @@
 # Changelog / Änderungsprotokoll
 
+## 2.3.3 – 15.12.2026
+
+### Verbessert: Chat im Vollbild aus der Kachel (ohne Browser Mod)
+- Auf dem Handy öffnet die Kompakt-Kachel den Chat im Vollbild über dem Dashboard. Beim Tippen folgt das Vollbild jetzt genau dem sichtbaren Bereich: Kopf des Chats oben, Nachrichten dazwischen, Eingabefeld direkt über der Tastatur – die Leiste von Home Assistant nimmt keinen Platz weg. Langer Text scrollt im Eingabefeld, die Tastatur bleibt nach dem Senden offen.
+- Schließen mit dem X oder mit der Zurück-Geste bzw. Zurück-Taste – man landet wieder auf dem Dashboard. Beim Tippen wird die Leiste mit dem X ausgeblendet, damit mehr Nachrichten passen.
+- Dafür in der Kachel das Feld „Dashboard zum Öffnen“ leer lassen.
+
 ## 2.3.2 – 14.12.2026
 
 ### Verbessert: Nachrichten bleiben beim Tippen sichtbar

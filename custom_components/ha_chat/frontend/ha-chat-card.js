@@ -3,7 +3,7 @@
  * custom:ha-chat-compact-card  Kompakte Kachel mit ungelesenen Nachrichten und Schnellantwort
  */
 (() => {
-  const VERSION = "2.3.2";
+  const VERSION = "2.3.3";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -5935,6 +5935,7 @@
       x.style.cssText = "width:44px;height:44px;border-radius:22px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:transparent;color:inherit";
       x.addEventListener("click", () => this._closePopup());
       bar.appendChild(x);
+      this._popBar = bar;
       const card = document.createElement("ha-chat-card");
       card.setConfig({ height: "100%", open_conversation: convId, _popup: true, ...(this.config.language ? { language: this.config.language } : {}) });
       card.style.cssText = "flex:1;min-height:0";
@@ -5947,9 +5948,62 @@
       document.body.appendChild(pop);
       this._popEl = pop;
       this._popupCard = card;
+      if (phone) {
+        // Vollbild folgt dem sichtbaren Bereich: bei offener Tastatur Kopf oben, Eingabefeld direkt darüber
+        this._popVV = () => this._fitPopup();
+        window.visualViewport?.addEventListener("resize", this._popVV);
+        window.visualViewport?.addEventListener("scroll", this._popVV);
+        window.addEventListener("resize", this._popVV);
+        card.addEventListener("focusin", () => setTimeout(this._popVV, 50));
+        card.addEventListener("focusout", () => setTimeout(this._popVV, 80));
+        // Zurück-Geste bzw. Zurück-Taste schließt das Vollbild (statt das Dashboard zu verlassen)
+        try { history.pushState({ ...(history.state || {}), haChatPopup: true }, ""); this._popHist = true; } catch (e) { this._popHist = false; }
+        this._popState = () => { if (this._popEl) { this._popHist = false; this._closePopup(); } };
+        window.addEventListener("popstate", this._popState);
+        this._fitPopup();
+      }
+    }
+
+    _fitPopup() {
+      const pop = this._popEl, card = this._popupCard, vv = window.visualViewport;
+      if (!pop || !card || !vv) return;
+      const full = Math.max(window.innerHeight || 0, this._popFull || 0);
+      const kb = card.shadowRoot?.activeElement === card.$ta && full - vv.height > 120;
+      if (!kb) this._popFull = vv.height;
+      const box = card.$msgs;
+      const atBottom = box && box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+      if (kb) {
+        pop.style.inset = "auto";
+        Object.assign(pop.style, { left: vv.offsetLeft + "px", top: vv.offsetTop + "px", width: vv.width + "px", height: vv.height + "px" });
+        pop.style.padding = "env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0px env(safe-area-inset-left,0px)";
+      } else {
+        Object.assign(pop.style, { width: "", height: "" });
+        pop.style.padding = "env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+        pop.style.inset = "0";
+      }
+      // Beim Tippen die Leiste mit dem X ausblenden (mehr Platz für Nachrichten); Schließen nach dem Tippen
+      if (this._popBar) this._popBar.style.display = kb ? "none" : "flex";
+      const w = card._wrap;
+      if (w) {
+        const avail = kb ? vv.height : 9999;
+        w.classList.toggle("kb", kb);
+        w.classList.toggle("kb-s", kb && avail < 420);
+        w.classList.toggle("kb-xs", kb && avail < 220);
+        const taMax = !kb ? 0 : avail < 330 ? 66 : avail < 480 ? 88 : 140;
+        if ((card._taMax || 0) !== taMax) { card._taMax = taMax; card._autosize?.(); }
+      }
+      if (atBottom && box) requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
     }
 
     _closePopup() {
+      if (this._popVV) {
+        window.visualViewport?.removeEventListener("resize", this._popVV);
+        window.visualViewport?.removeEventListener("scroll", this._popVV);
+        window.removeEventListener("resize", this._popVV);
+        this._popVV = null;
+      }
+      if (this._popState) { window.removeEventListener("popstate", this._popState); this._popState = null; }
+      if (this._popHist) { this._popHist = false; if (history.state?.haChatPopup) history.back(); }
       if (this._popEl && this._bodyOverflow !== undefined) {
         document.body.style.overflow = this._bodyOverflow;
         this._bodyOverflow = undefined;
