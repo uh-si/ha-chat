@@ -1,5 +1,5 @@
 (() => {
-  const VERSION = "2.4.0";
+  const VERSION = "2.4.1";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -3401,7 +3401,7 @@
 
     _applyTheme(hass) {
       if (!this._wrap) return void setTimeout(() => this._wrap && this._applyTheme(hass), 0);
-      this._wrap.classList.toggle("dark", !!hass?.themes?.darkMode);
+      this._wrap.classList.toggle("dark", this._forceDark ?? !!hass?.themes?.darkMode);
     }
 
     _reportView() {
@@ -5578,6 +5578,29 @@
     }
   }
 
+  const THEME_VARS = ["--primary-color", "--accent-color", "--primary-background-color", "--secondary-background-color",
+    "--card-background-color", "--ha-card-background", "--primary-text-color", "--secondary-text-color", "--text-primary-color",
+    "--divider-color", "--error-color", "--success-color", "--warning-color", "--rgb-primary-color", "--state-icon-color",
+    "--ha-card-border-radius", "--paper-font-body1_-_font-family", "--mdc-theme-primary", "--header-height"];
+
+  function copyTheme(from, to) {
+    if (!from?.isConnected || !to) return null;
+    const cs = getComputedStyle(from);
+    for (const v of THEME_VARS) {
+      const val = cs.getPropertyValue(v).trim();
+      if (val) to.style.setProperty(v, val); else to.style.removeProperty(v);
+    }
+    to.style.fontFamily = cs.fontFamily;
+    const probe = document.createElement("span");
+    probe.style.cssText = "position:absolute;visibility:hidden;color:var(--card-background-color,var(--ha-card-background,var(--primary-background-color,#fff)))";
+    from.shadowRoot ? from.shadowRoot.appendChild(probe) : from.appendChild(probe);
+    const m = getComputedStyle(probe).color.match(/[\d.]+/g);
+    probe.remove();
+    if (!m) return null;
+    const [r, g, b] = m.map(Number);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b < 110;
+  }
+
   function isPhone() {
     const sw = screen.width || 9999, sh = screen.height || 9999;
     return Math.min(sw, sh) < 640 || (window.innerWidth || 9999) < 500 && matchMedia?.("(pointer:coarse)").matches;
@@ -5647,7 +5670,11 @@
     set hass(hass) {
       this._hass = hass;
       this._syncLang(hass);
-      if (this._popupCard) this._popupCard.hass = hass;
+      if (this._popupCard) {
+        const dark = copyTheme(this, this._popEl);
+        if (dark !== null) { this._popupCard._forceDark = dark; }
+        this._popupCard.hass = hass;
+      }
       if (this.$w) this.$w.classList.toggle("dark", !!hass?.themes?.darkMode);
       if (!this._client) {
         this._client = ChatClient.get(hass);
@@ -5842,6 +5869,8 @@
       this._popBar = bar;
       const card = document.createElement("ha-chat-card");
       card.setConfig({ height: "100%", open_conversation: convId, _popup: true, ...(this.config.language ? { language: this.config.language } : {}) });
+      const dark = copyTheme(this, pop);
+      if (dark !== null) card._forceDark = dark;
       card.style.cssText = "flex:1;min-height:0";
       card.hass = this._hass;
       pw.append(bar, card);
@@ -5947,7 +5976,7 @@
 
     set hass(hass) {
       this._hass = hass;
-      if (this._card) this._card.hass = hass;
+      if (this._card) { if (this._ov) this._theme(); this._card.hass = hass; }
       else if (this.isConnected) this._check();
     }
 
@@ -6012,6 +6041,7 @@
       if (!this._card) this._card = document.createElement("ha-chat-card");
       const card = this._card;
       card.setConfig(this._innerConfig());
+      if (want) this._theme();
       card.hass = this._hass;
       if (want) {
         if (!this._pop) {
@@ -6022,6 +6052,7 @@
           pop.addEventListener("focusin", () => { setTimeout(this._fitH, 50); setTimeout(this._fitH, 350); });
           pop.addEventListener("focusout", () => setTimeout(this._fitH, 80));
           this._pop = pop;
+          this._theme();
         }
         card.style.cssText = "flex:1;min-height:0;display:block";
         this._pop.appendChild(card);
@@ -6035,6 +6066,15 @@
         card.style.cssText = "";
         this.style.minHeight = "";
         if (this.isConnected && card.parentNode !== this.shadowRoot) this.shadowRoot.appendChild(card);
+      }
+    }
+
+    _theme() {
+      if (!this._pop) return;
+      const dark = copyTheme(this, this._pop);
+      if (this._card) {
+        this._card._forceDark = dark ?? undefined;
+        this._card._wrap?.classList.toggle("dark", dark ?? !!this._hass?.themes?.darkMode);
       }
     }
 

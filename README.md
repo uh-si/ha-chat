@@ -189,7 +189,7 @@ actions:
 
 ## Updates und deine Daten
 
-Updates erscheinen unter **Einstellungen → Updates**. Chats und Medien liegen in Home Assistant unter `/config/ha_chat/` (SQLite-Datenbank und Medienordner) und bleiben bei jedem Update erhalten. Nach einem Update die Companion App einmal ganz schließen, damit die neue Karte geladen wird – die Version steht unten in der Chatliste.
+Updates erscheinen unter **Einstellungen → Updates**. Nach jedem Update **Home Assistant neu starten** (Home Assistant weist unter Einstellungen darauf hin) – erst dann laufen Integration und Karte in der neuen Version. Chats und Medien liegen in Home Assistant unter `/config/ha_chat/` (SQLite-Datenbank und Medienordner) und bleiben bei jedem Update erhalten. Nach einem Update die Companion App einmal ganz schließen, damit die neue Karte geladen wird – die Version steht unten in der Chatliste.
 
 ## Deinstallieren
 
@@ -367,7 +367,7 @@ With sensors enabled (default), each chat user gets `sensor.ha_chat_unread_<name
 
 ### Updates and your data
 
-Updates are offered under **Settings → Updates**. Chats and media are stored in Home Assistant under `/config/ha_chat/` (SQLite database and media folder) and are kept on every update. After an update, close the Companion app completely once so that the new card is loaded – the version is shown at the bottom of the chat list.
+Updates are offered under **Settings → Updates**. After every update **restart Home Assistant** (Home Assistant shows a notice under Settings) – only then do the integration and the card run the new version. Chats and media are stored in Home Assistant under `/config/ha_chat/` (SQLite database and media folder) and are kept on every update. After an update, close the Companion app completely once so that the new card is loaded – the version is shown at the bottom of the chat list.
 
 ### Uninstall
 

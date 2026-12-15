@@ -1,5 +1,11 @@
 # Changelog / Änderungsprotokoll
 
+## 2.4.1 – 15.12.2026
+
+### Verbessert: Vollbild-Karte übernimmt das Theme
+- Die Karte „HA Chat – Vollbild“ übernimmt Farben, Akzentfarbe und Hell-/Dunkelmodus des Themes – auch wenn das Theme nur für das Dashboard bzw. die Ansicht eingestellt ist.
+- Installation nur noch über den Home Assistant Marketplace; die Anleitung ist entsprechend angepasst.
+
 ## 2.4.0 – 15.12.2026
 
 ### Neu: Karte „HA Chat – Vollbild“ für das Handy
