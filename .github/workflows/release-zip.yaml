@@ -1,8 +1,5 @@
 name: Release-ZIP
 
-# Hängt bei jedem veröffentlichten Release die Datei ha_chat.zip an.
-# Der Marketplace installiert daraus und zählt darüber die Downloads.
-# Bei Bedarf manuell für ein bestehendes Release starten: Actions → Release-ZIP → Run workflow.
 
 on:
   release:
