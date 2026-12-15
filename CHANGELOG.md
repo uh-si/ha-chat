@@ -1,5 +1,10 @@
 # Changelog / Änderungsprotokoll
 
+## 2.4.2 – 15.12.2026
+
+### Behoben: Nachrichten bewegen sich beim Tippen
+- Beim Eingeben eines Textes verschob sich der Nachrichtenbereich auf dem Handy bei jedem Buchstaben ein wenig. Das Eingabefeld misst seine Höhe jetzt unsichtbar und ändert sie nur, wenn wirklich eine Zeile dazukommt – die Nachrichten bleiben ruhig stehen.
+
 ## 2.4.1 – 15.12.2026
 
 ### Verbessert: Vollbild-Karte übernimmt das Theme

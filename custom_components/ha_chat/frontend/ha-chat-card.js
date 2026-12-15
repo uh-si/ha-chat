@@ -1,5 +1,5 @@
 (() => {
-  const VERSION = "2.4.1";
+  const VERSION = "2.4.2";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -4701,8 +4701,26 @@
     }
 
     _autosize() {
-      this.$ta.style.height = "auto";
-      this.$ta.style.height = Math.min(this._taMax || 140, this.$ta.scrollHeight + 2) + "px";
+      const ta = this.$ta;
+      if (!ta) return;
+      let m = this._taMirror;
+      if (!m || !m.isConnected) {
+        m = this._taMirror = document.createElement("textarea");
+        m.setAttribute("aria-hidden", "true");
+        m.tabIndex = -1;
+        m.rows = 1;
+        m.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;height:0;min-height:0;overflow:hidden";
+        document.body.appendChild(m);
+      }
+      const w = ta.getBoundingClientRect().width;
+      if (!w) return;
+      const cs = getComputedStyle(ta);
+      for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "paddingTop", "paddingBottom", "paddingLeft", "paddingRight", "borderTopWidth", "borderBottomWidth", "borderLeftWidth", "borderRightWidth", "boxSizing", "wordBreak", "whiteSpace", "tabSize"]) m.style[k] = cs[k];
+      m.style.width = w + "px";
+      m.value = ta.value || " ";
+      const want = Math.min(this._taMax || 140, m.scrollHeight + 2);
+      const cur = parseFloat(ta.style.height) || 0;
+      if (Math.abs(want - cur) >= 1) ta.style.height = want + "px";
     }
 
     _onType() {
