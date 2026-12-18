@@ -53,6 +53,7 @@ _LOGGER = logging.getLogger(__name__)
 SIGN_EXPIRY = timedelta(days=1)
 EXPORT_MAX_MESSAGES = 20000
 PUSH_DELAY_SECONDS = 4
+BADGE_EXTRA_SECONDS = 3
 PUSH_SOFT_LIMIT = 350
 PUSH_THROTTLE_SECONDS = 600
 TEST_PUSH_DELAY = 10
@@ -88,7 +89,13 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         self._ticking = False
         self._assist_busy: set[str] = set()
         self._assist_conv: dict[int, tuple[str, float]] = {}
+        self._badge_timers: dict[str, asyncio.TimerHandle] = {}
+        self._badge_sent: dict[str, int] = {}
         self.closed = False
+
+    @staticmethod
+    def _badge_delay() -> float:
+        return PUSH_DELAY_SECONDS + BADGE_EXTRA_SECONDS
 
     @property
     def allowed(self) -> list[str]:
@@ -395,6 +402,9 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
                 await self._run(self.store.set_last_seen, uid, now)
             except (sqlite3.Error, RuntimeError):
                 pass
+        for handle in self._badge_timers.values():
+            handle.cancel()
+        self._badge_timers.clear()
         self.closed = True
 
     @callback
@@ -1186,6 +1196,7 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
                 ][:3]
                 if acts:
                     data["actions"] = acts
+            badge = await self._badge_for_push(uid, data)
             for service in self.notify_services(uid):
                 if not important and not self._push_allowed(service, conv_id):
                     continue
@@ -1196,6 +1207,7 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
                         blocking=False,
                     )
                     self._push_sent(service, conv_id)
+                    self._badge_delivered(uid, service, badge)
                 except Exception:
                     _LOGGER.warning("Push an %s fehlgeschlagen", service, exc_info=True)
 

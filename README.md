@@ -15,21 +15,28 @@
 ## Funktionen
 
 - **Chats wie im Messenger:** Einzel- und Gruppenchats (mit Bild und Beschreibung) zwischen den Home-Assistant-Benutzern. Anzeigenamen und Profilbilder kommen aus Home Assistant; jeder kann ein eigenes Bild festlegen.
-- **Fotos, Dateien und Standort:** Kamera und Galerie (mehrere auf einmal, mit Vorschau und automatischem Verkleinern), Ziehen & Ablegen und Einfügen, Dateien und der eigene Standort mit Genauigkeit und Alter.
+- **Fotos, Dateien und Standort:** über die Büroklammer Kamera, Galerie (mehrere auf einmal, mit Vorschau und automatischem Verkleinern), Ziehen & Ablegen und Einfügen, Dateien und der eigene Standort mit Genauigkeit und Alter.
 - **Reaktionen, Antworten, Bearbeiten, Weiterleiten, @Erwähnungen, Emojis, Suche** und eine Medien-Übersicht je Chat.
 - **„Gelesen von“**, Online-Status (für jeden abschaltbar) und Entwürfe je Chat.
-- **Push-Mitteilungen** über die Companion App (iOS und Android); Tippen öffnet direkt den richtigen Chat. Nachrichten lassen sich **mit höchster Priorität** senden (kommt durch Fokus/„Nicht stören“). Schnelle Folgen werden gebündelt, damit das tägliche Push-Limit nicht erreicht wird.
+- **Push-Mitteilungen** über die Companion App (iOS und Android); Tippen öffnet direkt den richtigen Chat. Nachrichten lassen sich **mit höchster Priorität** senden (kommt durch Fokus/„Nicht stören“). Schnelle Folgen werden gebündelt, damit das tägliche Push-Limit nicht erreicht wird. Auf iPhone und iPad zeigt das App-Symbol die Zahl ungelesener Nachrichten.
 - **Kanal „Home“ für Automationen:** Home Assistant schreibt in den gemeinsamen Kanal oder in den persönlichen Kanal **„Home – Messages“** eines Benutzers – mit **Antwortknöpfen** (auf Wunsch mit Rückfrage „Sicher?“), die ein Ereignis für Automationen auslösen.
 - **Das Haus fragen:** Eine Nachricht mit **@Haus** beantwortet der Sprachassistent von Home Assistant (Assist) direkt im Chat.
 - **Eigene Befehle** wie **/licht aus** lösen Automationen aus – sichtbar für alle im Chat, auf Wunsch mit Rückfrage.
 - **Chat exportieren** als Seite mit Fotos – zum Aufheben, Drucken oder als PDF.
 - **„Für mich löschen“, Verlauf leeren** und automatisches Aufräumen nach einstellbarer Zeit.
 - **Speicher-Übersicht für Administratoren** (Datenbank, Medien, Geräte und Push-Erreichbarkeit).
-- **Eingabefeld wie in Messenger-Apps:** flaches Eingabefeld mit Papierflieger, darunter eine Symbolleiste für Erwähnen, Emojis, Fotos, Kamera, Datei, Standort, Umfrage, „Später senden“ und höchste Priorität.
+- **Eingabefeld wie in Messenger-Apps:** flaches Eingabefeld mit Papierflieger, darunter eine Symbolleiste für Erwähnen, Emojis, Anhängen (Kamera, Galerie, Datei), Standort, Schnellantworten, Umfrage, „Später senden“ und höchste Priorität.
 - **Fürs Handy gemacht:** Der Chat füllt den Bildschirm und berücksichtigt Notch und Wischleiste; beim Tippen bleibt das Eingabefeld direkt über der Tastatur; kein Hineinzoomen in Eingabefelder auf iOS.
 - **Sechs Sprachen:** Deutsch, Englisch, Spanisch, Französisch, Italienisch und Ungarisch – jeder sieht die Karte in der Sprache seines Home-Assistant-Profils.
 - **Hell- und Dunkelmodus** passend zum Home-Assistant-Design und seiner Akzentfarbe.
 - **Kompakte Kachel** mit Zahl der ungelesenen Nachrichten, den neuesten Nachrichten und Schnellantwort.
+
+### Neu in 2.5
+
+- **Büroklammer statt drei Knöpfen:** Kamera, Galerie und Datei liegen jetzt zusammen hinter der Büroklammer – ein Tipp öffnet ein kleines Menü direkt über der Symbolleiste. Die Symbolleiste hat dadurch mehr Platz.
+- **Schnellantworten:** Eigene Kurztexte wie „Bin unterwegs“ oder „Essen ist fertig!“ mit einem Tipp senden. Jeder hat eigene Vorlagen (bis zu 20), sie sind auf allen eigenen Geräten gleich. In den Optionen abschaltbar.
+- **Zahl am App-Symbol (iPhone/iPad):** Das Symbol der Companion App zeigt die Anzahl ungelesener Nachrichten wie bei einem Messenger; nach dem Lesen wird sie im Hintergrund still angepasst. Stummgeschaltete Chats zählen nicht mit. Android zeigt einen Punkt, solange Mitteilungen anliegen. Damit die Zahl beim Öffnen der App stehen bleibt, in der Companion App unter *Einstellungen → Companion App → Benachrichtigungen* das Zurücksetzen beim Start ausschalten. In den Optionen abschaltbar.
+- **Übersetzungen überarbeitet:** Rechtschreibung und Grammatik in allen sechs Sprachen geprüft und verbessert.
 
 ### Neu in 2.4
 
@@ -217,21 +224,28 @@ Dies ist ein Community-Projekt. Es wird nicht vom Home-Assistant-Projekt erstell
 ### Features
 
 - **Chats like in a messenger app:** direct chats and groups (with picture and description) between Home Assistant users. Display names and profile pictures come from Home Assistant; everyone can set their own picture.
-- **Photos, files and location:** camera and gallery (several at once, with preview and automatic resizing), drag & drop and paste, files, and your current location with accuracy and age.
+- **Photos, files and location:** via the paper clip: camera, gallery (several at once, with preview and automatic resizing), drag & drop and paste, files, and your current location with accuracy and age.
 - **Reactions, replies, editing, forwarding, @mentions, emoji picker, search** and a media overview per chat.
 - **Read receipts** ("read by"), online status (can be switched off by everyone) and per-chat drafts.
-- **Push notifications** through the Home Assistant Companion app (iOS and Android). Tapping a notification opens the right chat directly. Messages can be sent *with highest priority* (breaks through Focus / Do Not Disturb). Bursts are bundled to stay well below the daily push limit.
+- **Push notifications** through the Home Assistant Companion app (iOS and Android). Tapping a notification opens the right chat directly. Messages can be sent *with highest priority* (breaks through Focus / Do Not Disturb). Bursts are bundled to stay well below the daily push limit. On iPhone and iPad the app icon shows the number of unread messages.
 - **"Home" channel for automations:** Home Assistant writes into a shared channel or into a user's personal **"Home – Messages"** channel – with **answer buttons** (optionally with a confirmation such as "Sure?") that fire an event for your automations.
 - **Ask your home:** a message starting with **@Home** is answered by the Home Assistant voice assistant (Assist) right in the chat.
 - **Custom commands** such as **/lights off** trigger automations – visible to everyone in the chat, optionally with a confirmation.
 - **Export a chat** as a page with photos – to keep, print or save as PDF.
 - **"Delete for me", clear history** and automatic clean-up after a configurable number of days.
 - **Storage overview for administrators** (database, media, devices and push reachability).
-- **Message field like in messenger apps:** a flat input with a paper plane, and a toolbar below for mention, emoji, photos, camera, file, location, poll, send later and highest priority.
+- **Message field like in messenger apps:** a flat input with a paper plane, and a toolbar below for mention, emoji, attach (camera, gallery, file), location, quick replies, poll, send later and highest priority.
 - **Made for the phone:** the chat fills the screen, respects the notch and home indicator, keeps the message field right above the keyboard while typing, and does not zoom into input fields on iOS.
 - **Six languages:** German, English, Spanish, French, Italian and Hungarian – each user sees the card in the language of their Home Assistant profile.
 - **Light and dark mode** – follows your Home Assistant theme and accent colour.
 - **Compact tile** with unread count, the latest messages and a quick reply.
+
+### New in 2.5
+
+- **Paper clip instead of three buttons:** camera, gallery and file now sit together behind the paper clip – one tap opens a small menu right above the toolbar, leaving more room in the toolbar.
+- **Quick replies:** send your own short texts such as "On my way" or "Food's ready!" with one tap. Everyone has their own templates (up to 20), the same on all of their devices. Can be turned off in the options.
+- **Badge on the app icon (iPhone/iPad):** the Companion app icon shows the number of unread messages like a messenger; after reading it is updated silently in the background. Muted chats don't count. Android shows a dot while notifications are present. To keep the number when opening the app, turn off resetting the badge on launch in the Companion app under *Settings → Companion App → Notifications*. Can be turned off in the options.
+- **Translations reviewed:** spelling and grammar checked and improved in all six languages.
 
 ### New in 2.4
 
@@ -396,6 +410,7 @@ This is a community project. It is not made, tested or supported by the Home Ass
 - **Canal «Home» para automatizaciones** con **botones de respuesta**, encuestas, mensajes fijados, enviar más tarde, recordatorios, silenciar y horas de silencio.
 - **Pregunta a tu casa:** los mensajes que empiezan por **@Casa** los responde Assist directamente en el chat.
 - **Comandos propios** como **/luces apagar** lanzan automatizaciones; **exportar un chat** como página con fotos (o PDF).
+- **Respuestas rápidas** con tus propios textos y **contador de no leídos** en el icono de la app (iPhone/iPad).
 - Disponible en **español**, alemán, inglés, francés, italiano y húngaro – según el idioma del perfil de Home Assistant.
 
 Instalación: **Ajustes → Marketplace** (o el enlace de arriba) → *HA Chat* → **Instalar**; después **Ajustes → Dispositivos y servicios → Añadir integración → HA Chat**, y en el panel **Añadir tarjeta → HA Chat**.
@@ -412,6 +427,7 @@ Instalación: **Ajustes → Marketplace** (o el enlace de arriba) → *HA Chat* 
 - **Canal « Home » pour les automatisations** avec **boutons de réponse**, sondages, messages épinglés, envoi différé, rappels, mode silencieux et heures calmes.
 - **Interrogez votre maison :** Assist répond aux messages qui commencent par **@Maison** directement dans la discussion.
 - **Commandes personnelles** comme **/lumière éteindre** pour déclencher des automatisations ; **exporter une discussion** sous forme de page avec photos (ou PDF).
+- **Réponses rapides** avec vos propres textes et **pastille du nombre de messages non lus** sur l'icône de l'app (iPhone/iPad).
 - Disponible en **français**, allemand, anglais, espagnol, italien et hongrois – selon la langue du profil Home Assistant.
 
 Installation : **Paramètres → Marketplace** (ou le lien ci-dessus) → *HA Chat* → **Installer** ; ensuite **Paramètres → Appareils et services → Ajouter une intégration → HA Chat**, puis dans le tableau de bord **Ajouter une carte → HA Chat**.
@@ -425,9 +441,10 @@ Installation : **Paramètres → Marketplace** (ou le lien ci-dessus) → *HA Ch
 - **Chat come in un'app di messaggistica:** chat singole e gruppi (con immagine e descrizione) tra gli utenti di Home Assistant.
 - **Foto, file e posizione**, reazioni, risposte, modifica, inoltro, @menzioni, emoji, ricerca e «letto da».
 - **Notifiche push** tramite l'app Companion (iOS e Android), anche con **priorità massima**.
-- **Canale «Home» per le automazioni** con **pulsanti di risposta**, sondaggi, messaggi fissati, invio posticipato, promemoria, silenzia e ore di silenzio.
+- **Canale «Home» per le automazioni** con **pulsanti di risposta**, sondaggi, messaggi fissati, invio posticipato, promemoria, silenziamento e ore di silenzio.
 - **Chiedi alla tua casa:** ai messaggi che iniziano con **@Casa** risponde Assist direttamente nella chat.
 - **Comandi personali** come **/luci spegni** avviano automazioni; **esporta una chat** come pagina con foto (o PDF).
+- **Risposte rapide** con i tuoi testi e **contatore dei messaggi non letti** sull'icona dell'app (iPhone/iPad).
 - Disponibile in **italiano**, tedesco, inglese, spagnolo, francese e ungherese – secondo la lingua del profilo di Home Assistant.
 
 Installazione: **Impostazioni → Marketplace** (o il link in alto) → *HA Chat* → **Installa**; poi **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → HA Chat** e nella dashboard **Aggiungi scheda → HA Chat**.
@@ -444,6 +461,7 @@ Installazione: **Impostazioni → Marketplace** (o il link in alto) → *HA Chat
 - **„Home” csatorna automatizálásokhoz** **válaszgombokkal**, szavazások, kitűzött üzenetek, késleltetett küldés, emlékeztetők, némítás és csendes időszak.
 - **Kérdezd az otthonodat:** a **@Ház** kezdetű üzenetekre az Assist válaszol, közvetlenül a csevegésben.
 - **Saját parancsok**, például **/lámpa ki**, automatizálásokat indítanak; **csevegés exportálása** fotókat tartalmazó oldalként (vagy PDF-ként).
+- **Gyorsválaszok** saját szövegekkel, és az **olvasatlan üzenetek száma** az alkalmazás ikonján (iPhone/iPad).
 - Elérhető **magyarul**, németül, angolul, spanyolul, franciául és olaszul – a Home Assistant-profil nyelve szerint.
 
 Telepítés: **Beállítások → Marketplace** (vagy a fenti link) → *HA Chat* → **Telepítés**; utána **Beállítások → Eszközök és szolgáltatások → Integráció hozzáadása → HA Chat**, majd az irányítópulton **Kártya hozzáadása → HA Chat**.

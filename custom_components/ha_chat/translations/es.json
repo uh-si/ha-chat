@@ -40,14 +40,18 @@
               "polls_enabled": "Encuestas",
               "schedule_enabled": "Enviar más tarde",
               "reminders_enabled": "Recuérdamelo",
-              "calendar_from_message": "Añadir como evento (Planificador familiar)"
+              "calendar_from_message": "Añadir como evento (Planificador familiar)",
+              "quick_replies_enabled": "Respuestas rápidas",
+              "app_badge": "Contador en el icono de la app (iPhone/iPad)"
             },
             "data_description": {
               "pins_enabled": "Mantener hasta 3 mensajes importantes arriba en un chat.",
               "polls_enabled": "Crear encuestas en los chats (también mediante el servicio con el campo “poll”).",
               "schedule_enabled": "Enviar mensajes a una hora elegida.",
               "reminders_enabled": "Recordatorio de un mensaje en tu propio canal “Home – Messages”.",
-              "calendar_from_message": "Crear un evento en el Planificador familiar a partir de un mensaje. Solo visible si el Planificador familiar está instalado; se aplican sus permisos."
+              "calendar_from_message": "Crear un evento en el Planificador familiar a partir de un mensaje. Solo visible si el Planificador familiar está instalado; se aplican sus permisos.",
+              "quick_replies_enabled": "Envía tus propios textos cortos con un toque (botón en la barra de herramientas).",
+              "app_badge": "Muestra el número de mensajes no leídos en el icono de la app Companion. Tras leerlos se actualiza en silencio en segundo plano. En Android el sistema muestra un punto mientras haya notificaciones."
             }
           },
           "quiet": {

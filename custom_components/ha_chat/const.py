@@ -1,6 +1,6 @@
 
 DOMAIN = "ha_chat"
-VERSION = "2.4.4"
+VERSION = "2.5.0"
 
 CONF_USERS = "users"
 CONF_RETENTION_DAYS = "retention_days"
@@ -26,6 +26,10 @@ CONF_AGENDA_SKIP_EMPTY = "agenda_skip_empty"
 CONF_COMMANDS = "commands"
 CONF_ASSIST = "assist_enabled"
 CONF_ASSIST_AGENT = "assist_agent"
+CONF_QUICK = "quick_replies_enabled"
+CONF_BADGE = "app_badge"
+MAX_QUICK = 20
+MAX_QUICK_LENGTH = 200
 
 DEFAULTS = {
     CONF_PINS: True,
@@ -33,6 +37,8 @@ DEFAULTS = {
     CONF_SCHEDULE: True,
     CONF_REMINDERS: True,
     CONF_FK_CREATE: True,
+    CONF_QUICK: True,
+    CONF_BADGE: True,
     CONF_QUIET_ENABLED: False,
     CONF_QUIET_START: "22:00",
     CONF_QUIET_END: "07:00",

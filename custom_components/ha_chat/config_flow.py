@@ -28,6 +28,8 @@ from .const import (
     CONF_REMINDERS,
     CONF_SCHEDULE,
     CONF_SENSOR_TEXT,
+    CONF_QUICK,
+    CONF_BADGE,
     CONF_SENSORS,
     DEFAULTS,
     CONF_DASHBOARD_PATH,
@@ -77,7 +79,7 @@ async def _options_schema(hass: HomeAssistant, current: dict[str, Any]) -> vol.S
 
 
 SECTIONS: dict[str, tuple[str, ...]] = {
-    "functions": (CONF_PINS, CONF_POLLS, CONF_SCHEDULE, CONF_REMINDERS, CONF_FK_CREATE),
+    "functions": (CONF_PINS, CONF_POLLS, CONF_SCHEDULE, CONF_REMINDERS, CONF_FK_CREATE, CONF_QUICK, CONF_BADGE),
     "quiet": (CONF_QUIET_ENABLED, CONF_QUIET_START, CONF_QUIET_END),
     "sensors": (CONF_SENSORS, CONF_SENSOR_TEXT),
     "agenda": (CONF_AGENDA_HOME, CONF_AGENDA_TIME, CONF_AGENDA_CALENDARS, CONF_AGENDA_PERSONAL,

@@ -40,14 +40,18 @@
               "polls_enabled": "Sondages",
               "schedule_enabled": "Envoyer plus tard",
               "reminders_enabled": "Me le rappeler",
-              "calendar_from_message": "Ajouter comme événement (Planificateur familial)"
+              "calendar_from_message": "Ajouter comme événement (Planificateur familial)",
+              "quick_replies_enabled": "Réponses rapides",
+              "app_badge": "Pastille sur l’icône de l’app (iPhone/iPad)"
             },
             "data_description": {
               "pins_enabled": "Garder jusqu’à 3 messages importants en haut d’un chat.",
               "polls_enabled": "Créer des sondages dans les chats (aussi via le service avec le champ « poll »).",
               "schedule_enabled": "Faire envoyer des messages à l’heure choisie.",
               "reminders_enabled": "Rappel d’un message dans votre propre canal « Home – Messages ».",
-              "calendar_from_message": "Créer un événement dans le Planificateur familial à partir d’un message. Visible uniquement si le Planificateur familial est installé ; ses droits s’appliquent."
+              "calendar_from_message": "Créer un événement dans le Planificateur familial à partir d’un message. Visible uniquement si le Planificateur familial est installé ; ses droits s’appliquent.",
+              "quick_replies_enabled": "Envoyer vos propres textes courts d’un seul geste (bouton dans la barre d’outils).",
+              "app_badge": "Affiche le nombre de messages non lus sur l’icône de l’app Companion. Après lecture, elle est mise à jour discrètement en arrière-plan. Sur Android, le système affiche un point tant que des notifications sont présentes."
             }
           },
           "quiet": {

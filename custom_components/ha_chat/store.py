@@ -166,7 +166,7 @@ class ChatStore:
                 self._db.execute(f"ALTER TABLE conversations ADD COLUMN {name} {ddl}")
         cols = {r[1] for r in self._db.execute("PRAGMA table_info(user_settings)").fetchall()}
         for name in ("card_path", "compact_path", "app_path", "language", "quiet_mode", "quiet_start", "quiet_end",
-                     "quiet_convs", "agenda"):
+                     "quiet_convs", "agenda", "quick"):
             if name not in cols:
                 self._db.execute(f"ALTER TABLE user_settings ADD COLUMN {name} TEXT")
         if "quiet_missed" not in cols:
@@ -656,6 +656,7 @@ class ChatStore:
                 "quiet_missed": int(r["quiet_missed"] or 0),
                 "quiet_convs": _json(r["quiet_convs"]) or [],
                 "agenda": _json(r["agenda"]) or {},
+                "quick": _json(r["quick"]),
             }
             for r in self._q("SELECT * FROM user_settings")
         }
@@ -673,6 +674,9 @@ class ChatStore:
 
     def set_quiet_missed(self, user_id: str, count: int, convs: list[int]) -> None:
         self._set_user_columns(user_id, {"quiet_missed": int(count), "quiet_convs": json.dumps(convs)})
+
+    def set_quick(self, user_id: str, texts: list[str] | None) -> None:
+        self._set_user_columns(user_id, {"quick": None if texts is None else json.dumps(texts, ensure_ascii=False)})
 
     def set_agenda(self, user_id: str, agenda: dict[str, Any]) -> None:
         self._set_user_columns(user_id, {"agenda": json.dumps(agenda, ensure_ascii=False)})

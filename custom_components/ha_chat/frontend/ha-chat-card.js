@@ -1,5 +1,5 @@
 (() => {
-  const VERSION = "2.4.4";
+  const VERSION = "2.5.0";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -30,7 +30,7 @@
     "Anhängen": "Attach",
     "Anhängen: Kamera, Fotos, Datei oder Standort": "Attach: camera, photos, file or location",
     "Antwort": "Answer",
-    "Antwort an {name} …": "Reply to {name} …",
+    "Antwort an {name} …": "Reply to {name}…",
     "Antworten": "Reply",
     "Anzahl angezeigter Nachrichten": "Number of messages shown",
     "App nicht erreichbar": "app not reachable",
@@ -46,7 +46,7 @@
     "Bild": "Image",
     "Bilder, Videos & Dateien": "Photos, videos & files",
     "Bitte Gruppennamen eingeben": "Please enter a group name",
-    "Bitte warten, das kann bis zu 25 Sekunden dauern …": "Please wait, this can take up to 25 seconds …",
+    "Bitte warten, das kann bis zu 25 Sekunden dauern …": "Please wait, this can take up to 25 seconds…",
     "Chat": "Chat",
     "Chat für beide löschen": "Delete chat for both",
     "Chat löschen": "Delete chat",
@@ -80,7 +80,7 @@
     "Du": "You",
     "Du bist für den Chat nicht freigeschaltet.": "You don't have access to the chat.",
     "Du bist für den Chat nicht freigeschaltet. Ein Administrator kann dich unter Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren hinzufügen.": "You don't have access to the chat. An administrator can add you under Settings → Devices & services → HA Chat → Configure.",
-    "Ein genauerer Standort kann noch kommen …": "A more accurate location may still arrive …",
+    "Ein genauerer Standort kann noch kommen …": "A more accurate location may still arrive…",
     "Einstellungen → Apps → Home Assistant → Benachrichtigungen: erlauben; Kategorie „Chat“ auf „Ton und Pop-up“.": "Settings → Apps → Home Assistant → Notifications: allow; set the “Chat” category to “Sound and pop-up”.",
     "Einstellungen → Mitteilungen → Home Assistant: „Mitteilungen erlauben“, Sperrbildschirm, Banner und Töne einschalten.": "Settings → Notifications → Home Assistant: turn on “Allow Notifications”, Lock Screen, Banners and Sounds.",
     "Emoji": "Emoji",
@@ -147,7 +147,7 @@
     "In diesem Chat suchen": "Search in this chat",
     "In „{name}“": "In “{name}”",
     "Info": "Info",
-    "Info: gelesen von …": "Info: read by …",
+    "Info: gelesen von …": "Info: read by…",
     "Jeder kann seine Erreichbarkeit unter Profil → „Erreichbarkeit testen“ selbst prüfen.": "Everyone can check their own reachability under Profile → “Test reachability”.",
     "Kanal": "Channel",
     "Karte {card} ≠ Integration {server} · neu laden": "Card {card} ≠ integration {server} · reload",
@@ -160,8 +160,8 @@
     "Kommt bei den Empfängern auch durch „Nicht stören“ bzw. den Fokus-Modus (wenn erlaubt). Gilt für die nächste Nachricht.": "Gets through Do Not Disturb / Focus mode for the recipients (if allowed). Applies to the next message.",
     "Kompakt": "Compact",
     "Kontaktinfo": "Contact info",
-    "Lade Nachrichten …": "Loading messages …",
-    "Lade …": "Loading …",
+    "Lade Nachrichten …": "Loading messages…",
+    "Lade …": "Loading…",
     "Laden fehlgeschlagen": "Loading failed",
     "Leeren": "Clear",
     "Links": "Links",
@@ -185,7 +185,7 @@
     "Nachrichten werden automatisch nach {n} Tagen gelöscht (änderbar unter Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren).": "Messages are deleted automatically after {n} days (can be changed under Settings → Devices & services → HA Chat → Configure).",
     "Nachrichteninfo": "Message info",
     "Neuer Chat": "New chat",
-    "Neuere Nachrichten werden geladen …": "Loading newer messages …",
+    "Neuere Nachrichten werden geladen …": "Loading newer messages…",
     "Noch keine Chats – starte mit +": "No chats yet – start with +",
     "Noch keine Chats.": "No chats yet.",
     "Noch keine Dateien": "No files yet",
@@ -216,7 +216,7 @@
     "Schließen": "Close",
     "Schnell antworten an {name}": "Quick reply to {name}",
     "Seite bzw. App neu laden": "Reload the page or app",
-    "Sende … (noch {n})": "Sending … ({n} left)",
+    "Sende … (noch {n})": "Sending… ({n} left)",
     "Senden": "Send",
     "Speicher": "Storage",
     "Speicher & Geräte": "Storage & devices",
@@ -228,11 +228,11 @@
     "Standort": "Location",
     "Standort in Karten-App öffnen": "Open location in maps app",
     "Standort senden": "Send location",
-    "Standort wird bei der Companion App angefragt …": "requesting location from the Companion app …",
+    "Standort wird bei der Companion App angefragt …": "requesting location from the Companion app…",
     "Suchbegriff": "Search term",
     "Suche fehlgeschlagen": "Search failed",
     "Suche schließen": "Close search",
-    "Suche …": "Searching …",
+    "Suche …": "Searching…",
     "Text kopieren": "Copy text",
     "Tiere & Natur": "Animals & nature",
     "Tipps, falls keine Benachrichtigung ankommt": "Tips if no notification arrives",
@@ -252,7 +252,7 @@
     "Weitere Optionen": "More options",
     "Weitergeleitet": "Forwarded",
     "Weiterleiten": "Forward",
-    "Weiterleiten an …": "Forward to …",
+    "Weiterleiten an …": "Forward to…",
     "Wichtig": "Important",
     "Wichtige Nachricht schreiben": "Write an important message",
     "Worum geht es in dieser Gruppe? (für alle Mitglieder sichtbar)": "What is this group about? (visible to all members)",
@@ -277,7 +277,7 @@
     "nur über HTTPS möglich": "only possible over HTTPS",
     "online": "online",
     "seit {date}": "since {date}",
-    "wird ermittelt …": "locating …",
+    "wird ermittelt …": "locating…",
     "z. B. /dashboard-chat/0 – leer lassen, um den Chat in einem Fenster zu öffnen": "e.g. /dashboard-chat/0 – leave empty to open the chat in a pop-up",
     "z. B. 600px oder 80vh": "e.g. 600px or 80vh",
     "zu groß (max. 100 MB)": "too large (max. 100 MB)",
@@ -287,7 +287,7 @@
     "{name} entfernen": "Remove {name}",
     "{name} hat die Gruppe verlassen": "{name} left the group",
     "{name} schreibt": "{name} is typing",
-    "{name} schreibt …": "{name} is typing …",
+    "{name} schreibt …": "{name} is typing…",
     "{n} Anhänge": "{n} attachments",
     "{n} Dateien": "{n} files",
     "{n} Dateien – der Text wird mit der ersten gesendet": "{n} files – the text is sent with the first one",
@@ -302,7 +302,7 @@
     "{n} ungelesen": "{n} unread",
     "{n} verwaiste Dateien": "{n} orphaned files",
     "Ältere Nachrichten in allen Chats löschen: älter als": "Delete older messages in all chats: older than",
-    "Ältere Nachrichten werden geladen …": "Loading older messages …",
+    "Ältere Nachrichten werden geladen …": "Loading older messages…",
     "Öffnen": "Open",
     "„App-Aktivität pausieren, wenn nicht verwendet“ ausschalten.": "Turn off “Pause app activity if unused”.",
     "heute, {time}": "today, {time}",
@@ -382,7 +382,7 @@
     "Jetzt senden": "Send now",
     "Nicht senden": "Don't send",
     "Geplante Nachrichten": "Scheduled messages",
-    "Nichts geplant. Eine Nachricht planst du über die Büroklammer → „Später senden“, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Nothing scheduled. Schedule a message with the paper clip → “Send later”, set a reminder from a message → “Remind me”.",
+    "Nichts geplant. Eine Nachricht planst du über das Uhr-Symbol unter dem Eingabefeld, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Nothing scheduled. Schedule a message with the clock icon below the input field, set a reminder from a message → “Remind me”.",
     "Entfernt": "Removed",
     "ausgeschaltet": "off",
     "In der Ruhezeit bekommst du keine Push-Benachrichtigungen, danach eine Zusammenfassung. Nachrichten mit höchster Priorität und deine Erinnerungen kommen immer durch.": "During quiet hours you get no push notifications, followed by one summary. Messages with highest priority and your reminders always come through.",
@@ -399,7 +399,7 @@
     "Keine Kalender gefunden.": "No calendars found.",
     "Bitte mindestens einen Kalender wählen": "Please choose at least one calendar",
     "Tagesübersicht gespeichert": "Daily agenda saved",
-    "Der Familienplaner ist nicht erreichbar.": "Family planner is not available.",
+    "Der Familienplaner ist nicht erreichbar.": "The family planner is not available.",
     "Du darfst im Familienplaner keine Termine anlegen. Bitte wende dich an den Administrator.": "You are not allowed to create events in the family planner. Please contact the administrator.",
     "Datum": "Date",
     "Ganztägig": "All day",
@@ -425,10 +425,32 @@
     "Erwähnen": "Mention",
     "Befehl": "Command",
     "Vollbild": "Fullscreen",
-    "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Fullscreen chat on the phone – the Home Assistant header stays usable. Best on a tab of its own.",
+    "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Fullscreen chat on the phone – the Home Assistant header stays usable. Best on a view of its own.",
+    "Schnellantworten": "Quick replies",
+    "Vorlagen bearbeiten …": "Edit templates…",
+    "Vorlage hinzufügen": "Add template",
+    "Standard wiederherstellen": "Restore defaults",
+    "Noch keine Vorlagen": "No templates yet",
+    "Vorlage": "Template",
+    "Bin unterwegs 🚗": "On my way 🚗",
+    "Komme etwas später": "Running a bit late",
+    "Bin gleich da": "Almost there",
+    "Essen ist fertig! 😋": "Food's ready! 😋",
+    "Ruf mich bitte an 📞": "Please call me 📞",
   };
   const L10N = {
     es: {
+      "Schnellantworten": "Respuestas rápidas",
+      "Vorlagen bearbeiten …": "Editar plantillas…",
+      "Vorlage hinzufügen": "Añadir plantilla",
+      "Standard wiederherstellen": "Restablecer valores predeterminados",
+      "Noch keine Vorlagen": "Aún no hay plantillas",
+      "Vorlage": "Plantilla",
+      "Bin unterwegs 🚗": "Voy de camino 🚗",
+      "Komme etwas später": "Llego un poco tarde",
+      "Bin gleich da": "Ya casi llego",
+      "Essen ist fertig! 😋": "¡La comida está lista! 😋",
+      "Ruf mich bitte an 📞": "Llámame, por favor 📞",
       "Dateien hier ablegen": "Suelta los archivos aquí",
       "Ich": "Yo",
       " und ": " y ",
@@ -455,7 +477,7 @@
       "Anhängen": "Adjuntar",
       "Anhängen: Kamera, Fotos, Datei oder Standort": "Adjuntar: cámara, fotos, archivo o ubicación",
       "Antwort": "Respuesta",
-      "Antwort an {name} …": "Responder a {name} …",
+      "Antwort an {name} …": "Responder a {name}…",
       "Antworten": "Responder",
       "Anzahl angezeigter Nachrichten": "Número de mensajes mostrados",
       "App nicht erreichbar": "app no accesible",
@@ -471,7 +493,7 @@
       "Bild": "Imagen",
       "Bilder, Videos & Dateien": "Fotos, vídeos y archivos",
       "Bitte Gruppennamen eingeben": "Escribe un nombre para el grupo",
-      "Bitte warten, das kann bis zu 25 Sekunden dauern …": "Espera, puede tardar hasta 25 segundos …",
+      "Bitte warten, das kann bis zu 25 Sekunden dauern …": "Espera, puede tardar hasta 25 segundos…",
       "Chat": "Chat",
       "Chat für beide löschen": "Eliminar el chat para ambos",
       "Chat löschen": "Eliminar chat",
@@ -490,7 +512,7 @@
       "Der Chat wird für euch beide gelöscht.": "El chat se eliminará para los dos.",
       "Der Name ist dein Anzeigename aus deinem Home-Assistant-Profil (unten links auf deinen Namen tippen).": "El nombre es el nombre visible de tu perfil de Home Assistant (toca tu nombre abajo a la izquierda).",
       "Der Standort ist ungenau (±{acc} m).": "La ubicación es imprecisa (±{acc} m).",
-      "Die App darf im Hintergrund bleiben; Wegwischen schadet nicht – die Push kommt von Apple.": "La app puede quedarse en segundo plano; cerrarla deslizando no pasa nada: el push viene de Apple.",
+      "Die App darf im Hintergrund bleiben; Wegwischen schadet nicht – die Push kommt von Apple.": "La app puede quedarse en segundo plano; cerrarla deslizándola no es un problema: el push viene de Apple.",
       "Die App nie mit „Beenden erzwingen“ stoppen – danach kommen keine Pushs, bis sie wieder geöffnet wurde.": "No detengas nunca la app con «Forzar detención»: después no llegan notificaciones hasta que se vuelva a abrir.",
       "Die Integration „HA Chat“ ist noch nicht eingerichtet (Einstellungen → Geräte & Dienste).": "La integración «HA Chat» aún no está configurada (Ajustes → Dispositivos y servicios).",
       "Die Nachricht verschwindet nur bei dir. Alle anderen sehen sie weiterhin.": "El mensaje desaparece solo para ti. Los demás lo siguen viendo.",
@@ -505,7 +527,7 @@
       "Du": "Tú",
       "Du bist für den Chat nicht freigeschaltet.": "No tienes acceso al chat.",
       "Du bist für den Chat nicht freigeschaltet. Ein Administrator kann dich unter Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren hinzufügen.": "No tienes acceso al chat. Un administrador puede añadirte en Ajustes → Dispositivos y servicios → HA Chat → Configurar.",
-      "Ein genauerer Standort kann noch kommen …": "Puede que aún llegue una ubicación más precisa …",
+      "Ein genauerer Standort kann noch kommen …": "Puede que aún llegue una ubicación más precisa…",
       "Einstellungen → Apps → Home Assistant → Benachrichtigungen: erlauben; Kategorie „Chat“ auf „Ton und Pop-up“.": "Ajustes → Aplicaciones → Home Assistant → Notificaciones: permitir; categoría «Chat» en «Sonido y ventana emergente».",
       "Einstellungen → Mitteilungen → Home Assistant: „Mitteilungen erlauben“, Sperrbildschirm, Banner und Töne einschalten.": "Ajustes → Notificaciones → Home Assistant: activa «Permitir notificaciones», Pantalla bloqueada, Avisos y Sonidos.",
       "Emoji": "Emoji",
@@ -522,7 +544,7 @@
       "Foto": "Foto",
       "Foto aufnehmen": "Hacer foto",
       "Fotos & Videos aus der Galerie": "Fotos y vídeos de la galería",
-      "Für Dringendes: kommt auch bei „Nicht stören“ an": "Para lo urgente: atraviesa No molestar",
+      "Für Dringendes: kommt auch bei „Nicht stören“ an": "Para lo urgente: llega también con No molestar",
       "Für alle Mitglieder, mit allen Nachrichten und Dateien.": "Para todos los miembros, con todos los mensajes y archivos.",
       "Für alle Mitglieder, mitsamt Anhängen. Der Chat selbst bleibt bestehen.": "Para todos los miembros, incluidos los adjuntos. El chat se mantiene.",
       "Für alle Mitglieder. Textnachrichten bleiben erhalten. Das lässt sich nicht rückgängig machen.": "Para todos los miembros. Los mensajes de texto se conservan. No se puede deshacer.",
@@ -572,7 +594,7 @@
       "In diesem Chat suchen": "Buscar en este chat",
       "In „{name}“": "En «{name}»",
       "Info": "Información",
-      "Info: gelesen von …": "Información: leído por …",
+      "Info: gelesen von …": "Información: leído por…",
       "Jeder kann seine Erreichbarkeit unter Profil → „Erreichbarkeit testen“ selbst prüfen.": "Cada uno puede comprobar su recepción en Perfil → «Probar la recepción».",
       "Kanal": "Canal",
       "Karte {card} ≠ Integration {server} · neu laden": "Tarjeta {card} ≠ integración {server} · recargar",
@@ -582,11 +604,11 @@
       "Keine Nachrichten mit „{q}“ gefunden.": "No se encontraron mensajes para «{q}».",
       "Keine neuen Nachrichten": "No hay mensajes nuevos",
       "Keine weiteren berechtigten Personen vorhanden.": "No hay más personas con acceso.",
-      "Kommt bei den Empfängern auch durch „Nicht stören“ bzw. den Fokus-Modus (wenn erlaubt). Gilt für die nächste Nachricht.": "Atraviesa el modo No molestar / Concentración de los destinatarios (si está permitido). Se aplica al siguiente mensaje.",
+      "Kommt bei den Empfängern auch durch „Nicht stören“ bzw. den Fokus-Modus (wenn erlaubt). Gilt für die nächste Nachricht.": "Llega también con el modo No molestar / Concentración de los destinatarios (si está permitido). Se aplica al siguiente mensaje.",
       "Kompakt": "Compacta",
       "Kontaktinfo": "Info. de contacto",
-      "Lade Nachrichten …": "Cargando mensajes …",
-      "Lade …": "Cargando …",
+      "Lade Nachrichten …": "Cargando mensajes…",
+      "Lade …": "Cargando…",
       "Laden fehlgeschlagen": "Error al cargar",
       "Leeren": "Vaciar",
       "Links": "Enlaces",
@@ -610,7 +632,7 @@
       "Nachrichten werden automatisch nach {n} Tagen gelöscht (änderbar unter Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren).": "Los mensajes se eliminan automáticamente después de {n} días (se puede cambiar en Ajustes → Dispositivos y servicios → HA Chat → Configurar).",
       "Nachrichteninfo": "Info. del mensaje",
       "Neuer Chat": "Nuevo chat",
-      "Neuere Nachrichten werden geladen …": "Cargando mensajes más recientes …",
+      "Neuere Nachrichten werden geladen …": "Cargando mensajes más recientes…",
       "Noch keine Chats – starte mit +": "Aún no hay chats: empieza con +",
       "Noch keine Chats.": "Aún no hay chats.",
       "Noch keine Dateien": "Aún no hay archivos",
@@ -641,7 +663,7 @@
       "Schließen": "Cerrar",
       "Schnell antworten an {name}": "Respuesta rápida a {name}",
       "Seite bzw. App neu laden": "Recarga la página o la app",
-      "Sende … (noch {n})": "Enviando … (quedan {n})",
+      "Sende … (noch {n})": "Enviando… (quedan {n})",
       "Senden": "Enviar",
       "Speicher": "Almacenamiento",
       "Speicher & Geräte": "Almacenamiento y dispositivos",
@@ -653,11 +675,11 @@
       "Standort": "Ubicación",
       "Standort in Karten-App öffnen": "Abrir la ubicación en la app de mapas",
       "Standort senden": "Enviar ubicación",
-      "Standort wird bei der Companion App angefragt …": "solicitando la ubicación a la app Companion …",
+      "Standort wird bei der Companion App angefragt …": "solicitando la ubicación a la app Companion…",
       "Suchbegriff": "Término de búsqueda",
       "Suche fehlgeschlagen": "Error en la búsqueda",
       "Suche schließen": "Cerrar la búsqueda",
-      "Suche …": "Buscando …",
+      "Suche …": "Buscando…",
       "Text kopieren": "Copiar texto",
       "Tiere & Natur": "Animales y naturaleza",
       "Tipps, falls keine Benachrichtigung ankommt": "Consejos si no llega ninguna notificación",
@@ -677,7 +699,7 @@
       "Weitere Optionen": "Más opciones",
       "Weitergeleitet": "Reenviado",
       "Weiterleiten": "Reenviar",
-      "Weiterleiten an …": "Reenviar a …",
+      "Weiterleiten an …": "Reenviar a…",
       "Wichtig": "Importante",
       "Wichtige Nachricht schreiben": "Escribe un mensaje importante",
       "Worum geht es in dieser Gruppe? (für alle Mitglieder sichtbar)": "¿De qué trata este grupo? (visible para todos los miembros)",
@@ -702,17 +724,17 @@
       "nur über HTTPS möglich": "solo es posible con HTTPS",
       "online": "en línea",
       "seit {date}": "desde {date}",
-      "wird ermittelt …": "localizando …",
+      "wird ermittelt …": "localizando…",
       "z. B. /dashboard-chat/0 – leer lassen, um den Chat in einem Fenster zu öffnen": "p. ej. /dashboard-chat/0; déjalo vacío para abrir el chat en una ventana",
       "z. B. 600px oder 80vh": "p. ej. 600px u 80vh",
       "zu groß (max. 100 MB)": "demasiado grande (máx. 100 MB)",
-      "zuletzt online am {date} um {time}": "últ. vez {date} a las {time}",
-      "zuletzt online gestern um {time}": "últ. vez ayer a las {time}",
-      "zuletzt online heute um {time}": "últ. vez hoy a las {time}",
+      "zuletzt online am {date} um {time}": "última vez el {date} a las {time}",
+      "zuletzt online gestern um {time}": "última vez ayer a las {time}",
+      "zuletzt online heute um {time}": "última vez hoy a las {time}",
       "{name} entfernen": "Quitar a {name}",
       "{name} hat die Gruppe verlassen": "{name} ha salido del grupo",
       "{name} schreibt": "{name} está escribiendo",
-      "{name} schreibt …": "{name} está escribiendo …",
+      "{name} schreibt …": "{name} está escribiendo…",
       "{n} Anhänge": "{n} archivos adjuntos",
       "{n} Dateien": "{n} archivos",
       "{n} Dateien – der Text wird mit der ersten gesendet": "{n} archivos: el texto se envía con el primero",
@@ -727,7 +749,7 @@
       "{n} ungelesen": "{n} sin leer",
       "{n} verwaiste Dateien": "{n} archivos huérfanos",
       "Ältere Nachrichten in allen Chats löschen: älter als": "Eliminar los mensajes antiguos de todos los chats: con más de",
-      "Ältere Nachrichten werden geladen …": "Cargando mensajes anteriores …",
+      "Ältere Nachrichten werden geladen …": "Cargando mensajes anteriores…",
       "Öffnen": "Abrir",
       "„App-Aktivität pausieren, wenn nicht verwendet“ ausschalten.": "Desactiva «Pausar la actividad de la app si no se usa».",
       "heute, {time}": "hoy, {time}",
@@ -807,7 +829,7 @@
       "Jetzt senden": "Enviar ahora",
       "Nicht senden": "No enviar",
       "Geplante Nachrichten": "Mensajes programados",
-      "Nichts geplant. Eine Nachricht planst du über die Büroklammer → „Später senden“, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Nada programado. Programa un mensaje con el clip → «Enviar más tarde» y un recordatorio desde un mensaje → «Recuérdamelo».",
+      "Nichts geplant. Eine Nachricht planst du über das Uhr-Symbol unter dem Eingabefeld, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Nada programado. Programa un mensaje con el icono del reloj bajo el campo de texto y un recordatorio desde un mensaje → «Recuérdamelo».",
       "Entfernt": "Eliminado",
       "ausgeschaltet": "desactivado",
       "In der Ruhezeit bekommst du keine Push-Benachrichtigungen, danach eine Zusammenfassung. Nachrichten mit höchster Priorität und deine Erinnerungen kommen immer durch.": "Durante las horas de silencio no recibes notificaciones push; después, un resumen. Los mensajes con máxima prioridad y tus recordatorios llegan siempre.",
@@ -850,9 +872,20 @@
       "Erwähnen": "Mencionar",
       "Befehl": "Comando",
       "Vollbild": "Pantalla completa",
-      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Chat a pantalla completa en el móvil – la barra de Home Assistant sigue disponible. Mejor solo en una pestaña propia."
+      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Chat a pantalla completa en el móvil; la barra de Home Assistant sigue disponible. Lo ideal es usarlo solo en una vista propia."
     },
     fr: {
+      "Schnellantworten": "Réponses rapides",
+      "Vorlagen bearbeiten …": "Modifier les modèles…",
+      "Vorlage hinzufügen": "Ajouter un modèle",
+      "Standard wiederherstellen": "Rétablir les valeurs par défaut",
+      "Noch keine Vorlagen": "Aucun modèle pour l'instant",
+      "Vorlage": "Modèle",
+      "Bin unterwegs 🚗": "Je suis en route 🚗",
+      "Komme etwas später": "J'arrive un peu plus tard",
+      "Bin gleich da": "J'arrive tout de suite",
+      "Essen ist fertig! 😋": "À table ! 😋",
+      "Ruf mich bitte an 📞": "Appelle-moi, s'il te plaît 📞",
       "Dateien hier ablegen": "Déposez les fichiers ici",
       "Ich": "Moi",
       " und ": " et ",
@@ -879,7 +912,7 @@
       "Anhängen": "Joindre",
       "Anhängen: Kamera, Fotos, Datei oder Standort": "Joindre : appareil photo, photos, fichier ou position",
       "Antwort": "Réponse",
-      "Antwort an {name} …": "Répondre à {name} …",
+      "Antwort an {name} …": "Répondre à {name}…",
       "Antworten": "Répondre",
       "Anzahl angezeigter Nachrichten": "Nombre de messages affichés",
       "App nicht erreichbar": "application injoignable",
@@ -895,7 +928,7 @@
       "Bild": "Image",
       "Bilder, Videos & Dateien": "Photos, vidéos et fichiers",
       "Bitte Gruppennamen eingeben": "Saisissez un nom de groupe",
-      "Bitte warten, das kann bis zu 25 Sekunden dauern …": "Patientez, cela peut prendre jusqu'à 25 secondes …",
+      "Bitte warten, das kann bis zu 25 Sekunden dauern …": "Patientez, cela peut prendre jusqu'à 25 secondes…",
       "Chat": "Discussion",
       "Chat für beide löschen": "Supprimer la discussion pour les deux",
       "Chat löschen": "Supprimer la discussion",
@@ -929,7 +962,7 @@
       "Du": "Vous",
       "Du bist für den Chat nicht freigeschaltet.": "Vous n'avez pas accès à la discussion.",
       "Du bist für den Chat nicht freigeschaltet. Ein Administrator kann dich unter Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren hinzufügen.": "Vous n'avez pas accès à la discussion. Un administrateur peut vous ajouter sous Paramètres → Appareils et services → HA Chat → Configurer.",
-      "Ein genauerer Standort kann noch kommen …": "Une position plus précise peut encore arriver …",
+      "Ein genauerer Standort kann noch kommen …": "Une position plus précise peut encore arriver…",
       "Einstellungen → Apps → Home Assistant → Benachrichtigungen: erlauben; Kategorie „Chat“ auf „Ton und Pop-up“.": "Paramètres → Applications → Home Assistant → Notifications : autoriser ; catégorie « Chat » sur « Son et fenêtre contextuelle ».",
       "Einstellungen → Mitteilungen → Home Assistant: „Mitteilungen erlauben“, Sperrbildschirm, Banner und Töne einschalten.": "Réglages → Notifications → Home Assistant : activez « Autoriser les notifications », Écran verrouillé, Bannières et Sons.",
       "Emoji": "Emoji",
@@ -946,7 +979,7 @@
       "Foto": "Photo",
       "Foto aufnehmen": "Prendre une photo",
       "Fotos & Videos aus der Galerie": "Photos et vidéos de la galerie",
-      "Für Dringendes: kommt auch bei „Nicht stören“ an": "Pour l'urgent : passe outre Ne pas déranger",
+      "Für Dringendes: kommt auch bei „Nicht stören“ an": "Pour les urgences : passe outre le mode Ne pas déranger",
       "Für alle Mitglieder, mit allen Nachrichten und Dateien.": "Pour tous les membres, avec tous les messages et fichiers.",
       "Für alle Mitglieder, mitsamt Anhängen. Der Chat selbst bleibt bestehen.": "Pour tous les membres, pièces jointes comprises. La discussion est conservée.",
       "Für alle Mitglieder. Textnachrichten bleiben erhalten. Das lässt sich nicht rückgängig machen.": "Pour tous les membres. Les messages texte sont conservés. Action irréversible.",
@@ -996,7 +1029,7 @@
       "In diesem Chat suchen": "Rechercher dans cette discussion",
       "In „{name}“": "Dans « {name} »",
       "Info": "Infos",
-      "Info: gelesen von …": "Infos : lu par …",
+      "Info: gelesen von …": "Infos : lu par…",
       "Jeder kann seine Erreichbarkeit unter Profil → „Erreichbarkeit testen“ selbst prüfen.": "Chacun peut vérifier sa réception sous Profil → « Tester la réception ».",
       "Kanal": "Canal",
       "Karte {card} ≠ Integration {server} · neu laden": "Carte {card} ≠ intégration {server} · recharger",
@@ -1009,8 +1042,8 @@
       "Kommt bei den Empfängern auch durch „Nicht stören“ bzw. den Fokus-Modus (wenn erlaubt). Gilt für die nächste Nachricht.": "Passe outre le mode Ne pas déranger / Concentration des destinataires (si autorisé). S'applique au prochain message.",
       "Kompakt": "Compacte",
       "Kontaktinfo": "Infos du contact",
-      "Lade Nachrichten …": "Chargement des messages …",
-      "Lade …": "Chargement …",
+      "Lade Nachrichten …": "Chargement des messages…",
+      "Lade …": "Chargement…",
       "Laden fehlgeschlagen": "Échec du chargement",
       "Leeren": "Vider",
       "Links": "Liens",
@@ -1034,7 +1067,7 @@
       "Nachrichten werden automatisch nach {n} Tagen gelöscht (änderbar unter Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren).": "Les messages sont supprimés automatiquement après {n} jours (modifiable sous Paramètres → Appareils et services → HA Chat → Configurer).",
       "Nachrichteninfo": "Infos du message",
       "Neuer Chat": "Nouvelle discussion",
-      "Neuere Nachrichten werden geladen …": "Chargement des messages plus récents …",
+      "Neuere Nachrichten werden geladen …": "Chargement des messages plus récents…",
       "Noch keine Chats – starte mit +": "Pas encore de discussion – commencez avec +",
       "Noch keine Chats.": "Pas encore de discussion.",
       "Noch keine Dateien": "Pas encore de fichiers",
@@ -1043,7 +1076,7 @@
       "Noch keine Links": "Pas encore de liens",
       "Noch keine Nachrichten": "Pas encore de messages",
       "Noch nicht gelesen ({n})": "Pas encore lu ({n})",
-      "Noch von niemandem": "Personne pour l’instant",
+      "Noch von niemandem": "Personne pour l'instant",
       "Nur für Administratoren": "Réservé aux administrateurs",
       "Nur für dich löschen?": "Supprimer uniquement pour vous ?",
       "Online-Status ist verborgen": "Le statut en ligne est masqué",
@@ -1065,7 +1098,7 @@
       "Schließen": "Fermer",
       "Schnell antworten an {name}": "Réponse rapide à {name}",
       "Seite bzw. App neu laden": "Rechargez la page ou l'application",
-      "Sende … (noch {n})": "Envoi … (encore {n})",
+      "Sende … (noch {n})": "Envoi… (encore {n})",
       "Senden": "Envoyer",
       "Speicher": "Stockage",
       "Speicher & Geräte": "Stockage et appareils",
@@ -1077,11 +1110,11 @@
       "Standort": "Position",
       "Standort in Karten-App öffnen": "Ouvrir la position dans l'application de cartes",
       "Standort senden": "Envoyer la position",
-      "Standort wird bei der Companion App angefragt …": "demande de la position à l'application Companion …",
+      "Standort wird bei der Companion App angefragt …": "demande de la position à l'application Companion…",
       "Suchbegriff": "Terme recherché",
       "Suche fehlgeschlagen": "Échec de la recherche",
       "Suche schließen": "Fermer la recherche",
-      "Suche …": "Recherche …",
+      "Suche …": "Recherche…",
       "Text kopieren": "Copier le texte",
       "Tiere & Natur": "Animaux et nature",
       "Tipps, falls keine Benachrichtigung ankommt": "Conseils si aucune notification n'arrive",
@@ -1101,7 +1134,7 @@
       "Weitere Optionen": "Plus d'options",
       "Weitergeleitet": "Transféré",
       "Weiterleiten": "Transférer",
-      "Weiterleiten an …": "Transférer à …",
+      "Weiterleiten an …": "Transférer à…",
       "Wichtig": "Important",
       "Wichtige Nachricht schreiben": "Écrire un message important",
       "Worum geht es in dieser Gruppe? (für alle Mitglieder sichtbar)": "De quoi parle ce groupe ? (visible par tous les membres)",
@@ -1126,7 +1159,7 @@
       "nur über HTTPS möglich": "possible uniquement en HTTPS",
       "online": "en ligne",
       "seit {date}": "depuis le {date}",
-      "wird ermittelt …": "localisation …",
+      "wird ermittelt …": "localisation…",
       "z. B. /dashboard-chat/0 – leer lassen, um den Chat in einem Fenster zu öffnen": "p. ex. /dashboard-chat/0 – laisser vide pour ouvrir la discussion dans une fenêtre",
       "z. B. 600px oder 80vh": "p. ex. 600px ou 80vh",
       "zu groß (max. 100 MB)": "trop volumineux (max. 100 Mo)",
@@ -1136,7 +1169,7 @@
       "{name} entfernen": "Retirer {name}",
       "{name} hat die Gruppe verlassen": "{name} a quitté le groupe",
       "{name} schreibt": "{name} écrit",
-      "{name} schreibt …": "{name} écrit …",
+      "{name} schreibt …": "{name} écrit…",
       "{n} Anhänge": "{n} pièces jointes",
       "{n} Dateien": "{n} fichiers",
       "{n} Dateien – der Text wird mit der ersten gesendet": "{n} fichiers – le texte est envoyé avec le premier",
@@ -1151,7 +1184,7 @@
       "{n} ungelesen": "{n} non lus",
       "{n} verwaiste Dateien": "{n} fichiers orphelins",
       "Ältere Nachrichten in allen Chats löschen: älter als": "Supprimer les anciens messages de toutes les discussions : plus anciens que",
-      "Ältere Nachrichten werden geladen …": "Chargement des messages plus anciens …",
+      "Ältere Nachrichten werden geladen …": "Chargement des messages plus anciens…",
       "Öffnen": "Ouvrir",
       "„App-Aktivität pausieren, wenn nicht verwendet“ ausschalten.": "Désactivez « Suspendre l'activité de l'appli si elle n'est pas utilisée ».",
       "heute, {time}": "aujourd'hui, {time}",
@@ -1231,7 +1264,7 @@
       "Jetzt senden": "Envoyer maintenant",
       "Nicht senden": "Ne pas envoyer",
       "Geplante Nachrichten": "Messages programmés",
-      "Nichts geplant. Eine Nachricht planst du über die Büroklammer → „Später senden“, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Rien de programmé. Programmez un message avec le trombone → « Envoyer plus tard », un rappel depuis un message → « Me le rappeler ».",
+      "Nichts geplant. Eine Nachricht planst du über das Uhr-Symbol unter dem Eingabefeld, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Rien de programmé. Programmez un message avec l'icône d'horloge sous le champ de saisie, un rappel depuis un message → « Me le rappeler ».",
       "Entfernt": "Supprimé",
       "ausgeschaltet": "désactivé",
       "In der Ruhezeit bekommst du keine Push-Benachrichtigungen, danach eine Zusammenfassung. Nachrichten mit höchster Priorität und deine Erinnerungen kommen immer durch.": "Pendant les heures calmes, vous ne recevez pas de notifications push, puis un seul récapitulatif. Les messages en priorité maximale et vos rappels passent toujours.",
@@ -1274,9 +1307,20 @@
       "Erwähnen": "Mentionner",
       "Befehl": "Commande",
       "Vollbild": "Plein écran",
-      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Discussion en plein écran sur le téléphone – la barre de Home Assistant reste utilisable. Idéalement seule sur un onglet dédié."
+      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Discussion en plein écran sur le téléphone – la barre de Home Assistant reste utilisable. Idéalement seule sur une vue dédiée."
     },
     hu: {
+      "Schnellantworten": "Gyorsválaszok",
+      "Vorlagen bearbeiten …": "Sablonok szerkesztése…",
+      "Vorlage hinzufügen": "Sablon hozzáadása",
+      "Standard wiederherstellen": "Alapértelmezések visszaállítása",
+      "Noch keine Vorlagen": "Még nincsenek sablonok",
+      "Vorlage": "Sablon",
+      "Bin unterwegs 🚗": "Úton vagyok 🚗",
+      "Komme etwas später": "Kicsit később érkezem",
+      "Bin gleich da": "Mindjárt ott vagyok",
+      "Essen ist fertig! 😋": "Kész az étel! 😋",
+      "Ruf mich bitte an 📞": "Hívj fel, kérlek 📞",
       "Dateien hier ablegen": "Húzd ide a fájlokat",
       "Ich": "Én",
       " und ": " és ",
@@ -1291,7 +1335,7 @@
       "Abfrage fehlgeschlagen": "A kérés sikertelen",
       "Achtung: Ein aktueller Standort war nicht verfügbar. Das ist der <b>letzte bekannte Standort von vor {age}</b>.": "Megjegyzés: nem volt elérhető aktuális helyzet. Ez az <b>utolsó ismert helyzet {age} ezelőttről</b>.",
       "Akku: „Nicht eingeschränkt“ bzw. Akku-Optimierung für Home Assistant ausschalten.": "Akkumulátor: állítsd „Korlátlan” értékre, vagy kapcsold ki az akkumulátor-optimalizálást a Home Assistant számára.",
-      "Alle": "Mind",
+      "Alle": "Összes",
       "Alle Bilder, Videos und Dateien in „{name}“ löschen?": "Törlöd az összes fotót, videót és fájlt itt: „{name}”?",
       "Alle Nachrichten in „{name}“ löschen?": "Törlöd az összes üzenetet itt: „{name}”?",
       "Alle Nachrichten löschen, die älter als {n} Tage sind?": "Törlöd a(z) {n} napnál régebbi üzeneteket?",
@@ -1303,7 +1347,7 @@
       "Anhängen": "Csatolás",
       "Anhängen: Kamera, Fotos, Datei oder Standort": "Csatolás: kamera, fotók, fájl vagy helyzet",
       "Antwort": "Válasz",
-      "Antwort an {name} …": "Válasz neki: {name} …",
+      "Antwort an {name} …": "Válasz neki: {name}…",
       "Antworten": "Válaszolás",
       "Anzahl angezeigter Nachrichten": "Megjelenített üzenetek száma",
       "App nicht erreichbar": "az app nem érhető el",
@@ -1319,7 +1363,7 @@
       "Bild": "Kép",
       "Bilder, Videos & Dateien": "Fotók, videók és fájlok",
       "Bitte Gruppennamen eingeben": "Adj meg egy csoportnevet",
-      "Bitte warten, das kann bis zu 25 Sekunden dauern …": "Várj, ez akár 25 másodpercig is tarthat …",
+      "Bitte warten, das kann bis zu 25 Sekunden dauern …": "Várj, ez akár 25 másodpercig is tarthat…",
       "Chat": "Csevegés",
       "Chat für beide löschen": "Csevegés törlése mindkettőtöknél",
       "Chat löschen": "Csevegés törlése",
@@ -1353,7 +1397,7 @@
       "Du": "Te",
       "Du bist für den Chat nicht freigeschaltet.": "Nincs hozzáférésed a csevegéshez.",
       "Du bist für den Chat nicht freigeschaltet. Ein Administrator kann dich unter Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren hinzufügen.": "Nincs hozzáférésed a csevegéshez. Egy rendszergazda hozzáadhat itt: Beállítások → Eszközök és szolgáltatások → HA Chat → Konfigurálás.",
-      "Ein genauerer Standort kann noch kommen …": "Még érkezhet pontosabb helyzet …",
+      "Ein genauerer Standort kann noch kommen …": "Még érkezhet pontosabb helyzet…",
       "Einstellungen → Apps → Home Assistant → Benachrichtigungen: erlauben; Kategorie „Chat“ auf „Ton und Pop-up“.": "Beállítások → Alkalmazások → Home Assistant → Értesítések: engedélyezés; a „Chat” kategória legyen „Hang és felugró ablak”.",
       "Einstellungen → Mitteilungen → Home Assistant: „Mitteilungen erlauben“, Sperrbildschirm, Banner und Töne einschalten.": "Beállítások → Értesítések → Home Assistant: kapcsold be az „Értesítések engedélyezése”, a Zárolási képernyő, a Szalagok és a Hangok opciót.",
       "Emoji": "Emoji",
@@ -1370,7 +1414,7 @@
       "Foto": "Fotó",
       "Foto aufnehmen": "Fotó készítése",
       "Fotos & Videos aus der Galerie": "Fotók és videók a galériából",
-      "Für Dringendes: kommt auch bei „Nicht stören“ an": "Sürgős dolgokhoz: átjut a Ne zavarjanak módon",
+      "Für Dringendes: kommt auch bei „Nicht stören“ an": "Sürgős esetekre: átjut a Ne zavarjanak módon",
       "Für alle Mitglieder, mit allen Nachrichten und Dateien.": "Minden tagnak, az összes üzenettel és fájllal.",
       "Für alle Mitglieder, mitsamt Anhängen. Der Chat selbst bleibt bestehen.": "Minden tagnak, a mellékletekkel együtt. Maga a csevegés megmarad.",
       "Für alle Mitglieder. Textnachrichten bleiben erhalten. Das lässt sich nicht rückgängig machen.": "Minden tagnak. A szöveges üzenetek megmaradnak. Nem vonható vissza.",
@@ -1420,7 +1464,7 @@
       "In diesem Chat suchen": "Keresés ebben a csevegésben",
       "In „{name}“": "Itt: „{name}”",
       "Info": "Infó",
-      "Info: gelesen von …": "Infó: olvasta …",
+      "Info: gelesen von …": "Infó: olvasta…",
       "Jeder kann seine Erreichbarkeit unter Profil → „Erreichbarkeit testen“ selbst prüfen.": "Mindenki ellenőrizheti a saját elérhetőségét: Profil → „Elérhetőség tesztelése”.",
       "Kanal": "Csatorna",
       "Karte {card} ≠ Integration {server} · neu laden": "Kártya {card} ≠ integráció {server} · újratöltés",
@@ -1433,8 +1477,8 @@
       "Kommt bei den Empfängern auch durch „Nicht stören“ bzw. den Fokus-Modus (wenn erlaubt). Gilt für die nächste Nachricht.": "A címzetteknél átjut a Ne zavarjanak / Fókusz módon (ha engedélyezett). A következő üzenetre vonatkozik.",
       "Kompakt": "Kompakt",
       "Kontaktinfo": "Kapcsolatinfó",
-      "Lade Nachrichten …": "Üzenetek betöltése …",
-      "Lade …": "Betöltés …",
+      "Lade Nachrichten …": "Üzenetek betöltése…",
+      "Lade …": "Betöltés…",
       "Laden fehlgeschlagen": "A betöltés sikertelen",
       "Leeren": "Ürítés",
       "Links": "Hivatkozások",
@@ -1458,7 +1502,7 @@
       "Nachrichten werden automatisch nach {n} Tagen gelöscht (änderbar unter Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren).": "Az üzenetek {n} nap után automatikusan törlődnek (módosítható: Beállítások → Eszközök és szolgáltatások → HA Chat → Konfigurálás).",
       "Nachrichteninfo": "Üzenetinfó",
       "Neuer Chat": "Új csevegés",
-      "Neuere Nachrichten werden geladen …": "Újabb üzenetek betöltése …",
+      "Neuere Nachrichten werden geladen …": "Újabb üzenetek betöltése…",
       "Noch keine Chats – starte mit +": "Még nincs csevegés – kezdd a + gombbal",
       "Noch keine Chats.": "Még nincs csevegés.",
       "Noch keine Dateien": "Még nincsenek fájlok",
@@ -1489,7 +1533,7 @@
       "Schließen": "Bezárás",
       "Schnell antworten an {name}": "Gyors válasz neki: {name}",
       "Seite bzw. App neu laden": "Töltsd újra az oldalt vagy az appot",
-      "Sende … (noch {n})": "Küldés … (még {n})",
+      "Sende … (noch {n})": "Küldés… (még {n})",
       "Senden": "Küldés",
       "Speicher": "Tárhely",
       "Speicher & Geräte": "Tárhely és eszközök",
@@ -1501,11 +1545,11 @@
       "Standort": "Helyzet",
       "Standort in Karten-App öffnen": "Helyzet megnyitása a térképappban",
       "Standort senden": "Helyzet küldése",
-      "Standort wird bei der Companion App angefragt …": "helyzet lekérése a Companion apptól …",
+      "Standort wird bei der Companion App angefragt …": "helyzet lekérése a Companion apptól…",
       "Suchbegriff": "Keresőszó",
       "Suche fehlgeschlagen": "A keresés sikertelen",
       "Suche schließen": "Keresés bezárása",
-      "Suche …": "Keresés …",
+      "Suche …": "Keresés…",
       "Text kopieren": "Szöveg másolása",
       "Tiere & Natur": "Állatok és természet",
       "Tipps, falls keine Benachrichtigung ankommt": "Tippek, ha nem érkezik értesítés",
@@ -1525,7 +1569,7 @@
       "Weitere Optionen": "További lehetőségek",
       "Weitergeleitet": "Továbbított",
       "Weiterleiten": "Továbbítás",
-      "Weiterleiten an …": "Továbbítás ide …",
+      "Weiterleiten an …": "Továbbítás ide…",
       "Wichtig": "Fontos",
       "Wichtige Nachricht schreiben": "Írj fontos üzenetet",
       "Worum geht es in dieser Gruppe? (für alle Mitglieder sichtbar)": "Miről szól ez a csoport? (minden tag látja)",
@@ -1550,7 +1594,7 @@
       "nur über HTTPS möglich": "csak HTTPS-en keresztül lehetséges",
       "online": "online",
       "seit {date}": "{date} óta",
-      "wird ermittelt …": "helymeghatározás …",
+      "wird ermittelt …": "helymeghatározás…",
       "z. B. /dashboard-chat/0 – leer lassen, um den Chat in einem Fenster zu öffnen": "pl. /dashboard-chat/0 – hagyd üresen, ha a csevegés ablakban nyíljon meg",
       "z. B. 600px oder 80vh": "pl. 600px vagy 80vh",
       "zu groß (max. 100 MB)": "túl nagy (max. 100 MB)",
@@ -1560,7 +1604,7 @@
       "{name} entfernen": "{name} eltávolítása",
       "{name} hat die Gruppe verlassen": "{name} kilépett a csoportból",
       "{name} schreibt": "{name} ír",
-      "{name} schreibt …": "{name} ír …",
+      "{name} schreibt …": "{name} ír…",
       "{n} Anhänge": "{n} melléklet",
       "{n} Dateien": "{n} fájl",
       "{n} Dateien – der Text wird mit der ersten gesendet": "{n} fájl – a szöveg az elsővel megy",
@@ -1575,7 +1619,7 @@
       "{n} ungelesen": "{n} olvasatlan",
       "{n} verwaiste Dateien": "{n} árva fájl",
       "Ältere Nachrichten in allen Chats löschen: älter als": "Régi üzenetek törlése minden csevegésben: régebbiek, mint",
-      "Ältere Nachrichten werden geladen …": "Régebbi üzenetek betöltése …",
+      "Ältere Nachrichten werden geladen …": "Régebbi üzenetek betöltése…",
       "Öffnen": "Megnyitás",
       "„App-Aktivität pausieren, wenn nicht verwendet“ ausschalten.": "Kapcsold ki az „Alkalmazástevékenység szüneteltetése, ha nincs használatban” opciót.",
       "heute, {time}": "ma, {time}",
@@ -1611,7 +1655,7 @@
       "Geplante Nachrichten ({n})": "Ütemezett üzenetek ({n})",
       "Ruhezeiten": "Csendes időszak",
       "Tagesübersicht": "Napi áttekintés",
-      "Geplant & Erinnerungen": "Ütemezett és emlékeztetők",
+      "Geplant & Erinnerungen": "Ütemezések és emlékeztetők",
       "{n} ausstehend": "{n} függőben",
       "Nichts geplant": "Nincs ütemezve semmi",
       "Umfrage": "Szavazás",
@@ -1653,9 +1697,9 @@
       "Erinnerung · {name}": "Emlékeztető · {name}",
       "An {name}": "Neki: {name}",
       "Jetzt senden": "Küldés most",
-      "Nicht senden": "Ne küldje el",
+      "Nicht senden": "Ne küldd el",
       "Geplante Nachrichten": "Ütemezett üzenetek",
-      "Nichts geplant. Eine Nachricht planst du über die Büroklammer → „Später senden“, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Nincs ütemezve semmi. Üzenetet a gemkapoccsal → „Küldés később” ütemezhetsz, emlékeztetőt egy üzenetből → „Emlékeztess”.",
+      "Nichts geplant. Eine Nachricht planst du über das Uhr-Symbol unter dem Eingabefeld, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Nincs ütemezve semmi. Üzenetet a beviteli mező alatti óra ikonnal ütemezhetsz, emlékeztetőt egy üzenetből → „Emlékeztess”.",
       "Entfernt": "Eltávolítva",
       "ausgeschaltet": "kikapcsolva",
       "In der Ruhezeit bekommst du keine Push-Benachrichtigungen, danach eine Zusammenfassung. Nachrichten mit höchster Priorität und deine Erinnerungen kommen immer durch.": "A csendes időszakban nem kapsz push-értesítést, utána egyetlen összefoglalót. A legmagasabb prioritású üzenetek és az emlékeztetőid mindig átjutnak.",
@@ -1698,9 +1742,20 @@
       "Erwähnen": "Megemlítés",
       "Befehl": "Parancs",
       "Vollbild": "Teljes képernyő",
-      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Teljes képernyős csevegés a telefonon – a Home Assistant sávja használható marad. Legjobb egy külön lapon, egyedül."
+      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Teljes képernyős csevegés a telefonon – a Home Assistant sávja használható marad. Legjobb egyedül egy külön nézetben."
     },
     it: {
+      "Schnellantworten": "Risposte rapide",
+      "Vorlagen bearbeiten …": "Modifica modelli…",
+      "Vorlage hinzufügen": "Aggiungi modello",
+      "Standard wiederherstellen": "Ripristina i modelli predefiniti",
+      "Noch keine Vorlagen": "Ancora nessun modello",
+      "Vorlage": "Modello",
+      "Bin unterwegs 🚗": "Sto arrivando 🚗",
+      "Komme etwas später": "Arrivo un po' più tardi",
+      "Bin gleich da": "Arrivo subito",
+      "Essen ist fertig! 😋": "È pronto in tavola! 😋",
+      "Ruf mich bitte an 📞": "Chiamami, per favore 📞",
       "Dateien hier ablegen": "Trascina qui i file",
       "Ich": "Io",
       " und ": " e ",
@@ -1727,7 +1782,7 @@
       "Anhängen": "Allega",
       "Anhängen: Kamera, Fotos, Datei oder Standort": "Allega: fotocamera, foto, file o posizione",
       "Antwort": "Risposta",
-      "Antwort an {name} …": "Rispondi a {name} …",
+      "Antwort an {name} …": "Rispondi a {name}…",
       "Antworten": "Rispondi",
       "Anzahl angezeigter Nachrichten": "Numero di messaggi mostrati",
       "App nicht erreichbar": "app non raggiungibile",
@@ -1743,7 +1798,7 @@
       "Bild": "Immagine",
       "Bilder, Videos & Dateien": "Foto, video e file",
       "Bitte Gruppennamen eingeben": "Inserisci un nome per il gruppo",
-      "Bitte warten, das kann bis zu 25 Sekunden dauern …": "Attendi, può richiedere fino a 25 secondi …",
+      "Bitte warten, das kann bis zu 25 Sekunden dauern …": "Attendi, può richiedere fino a 25 secondi…",
       "Chat": "Chat",
       "Chat für beide löschen": "Elimina la chat per entrambi",
       "Chat löschen": "Elimina chat",
@@ -1777,7 +1832,7 @@
       "Du": "Tu",
       "Du bist für den Chat nicht freigeschaltet.": "Non hai accesso alla chat.",
       "Du bist für den Chat nicht freigeschaltet. Ein Administrator kann dich unter Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren hinzufügen.": "Non hai accesso alla chat. Un amministratore può aggiungerti in Impostazioni → Dispositivi e servizi → HA Chat → Configura.",
-      "Ein genauerer Standort kann noch kommen …": "Potrebbe ancora arrivare una posizione più precisa …",
+      "Ein genauerer Standort kann noch kommen …": "Potrebbe ancora arrivare una posizione più precisa…",
       "Einstellungen → Apps → Home Assistant → Benachrichtigungen: erlauben; Kategorie „Chat“ auf „Ton und Pop-up“.": "Impostazioni → App → Home Assistant → Notifiche: consenti; categoria «Chat» su «Suono e pop-up».",
       "Einstellungen → Mitteilungen → Home Assistant: „Mitteilungen erlauben“, Sperrbildschirm, Banner und Töne einschalten.": "Impostazioni → Notifiche → Home Assistant: attiva «Consenti notifiche», Schermata di blocco, Banner e Suoni.",
       "Emoji": "Emoji",
@@ -1794,7 +1849,7 @@
       "Foto": "Foto",
       "Foto aufnehmen": "Scatta foto",
       "Fotos & Videos aus der Galerie": "Foto e video dalla galleria",
-      "Für Dringendes: kommt auch bei „Nicht stören“ an": "Per le cose urgenti: supera Non disturbare",
+      "Für Dringendes: kommt auch bei „Nicht stören“ an": "Per le urgenze: arriva anche con Non disturbare",
       "Für alle Mitglieder, mit allen Nachrichten und Dateien.": "Per tutti i membri, con tutti i messaggi e i file.",
       "Für alle Mitglieder, mitsamt Anhängen. Der Chat selbst bleibt bestehen.": "Per tutti i membri, allegati inclusi. La chat resta.",
       "Für alle Mitglieder. Textnachrichten bleiben erhalten. Das lässt sich nicht rückgängig machen.": "Per tutti i membri. I messaggi di testo restano. Non si può annullare.",
@@ -1844,7 +1899,7 @@
       "In diesem Chat suchen": "Cerca in questa chat",
       "In „{name}“": "In «{name}»",
       "Info": "Info",
-      "Info: gelesen von …": "Info: letto da …",
+      "Info: gelesen von …": "Info: letto da…",
       "Jeder kann seine Erreichbarkeit unter Profil → „Erreichbarkeit testen“ selbst prüfen.": "Ognuno può verificare la propria ricezione in Profilo → «Prova la ricezione».",
       "Kanal": "Canale",
       "Karte {card} ≠ Integration {server} · neu laden": "Scheda {card} ≠ integrazione {server} · ricarica",
@@ -1854,11 +1909,11 @@
       "Keine Nachrichten mit „{q}“ gefunden.": "Nessun messaggio trovato per «{q}».",
       "Keine neuen Nachrichten": "Nessun nuovo messaggio",
       "Keine weiteren berechtigten Personen vorhanden.": "Non ci sono altre persone con accesso.",
-      "Kommt bei den Empfängern auch durch „Nicht stören“ bzw. den Fokus-Modus (wenn erlaubt). Gilt für die nächste Nachricht.": "Supera la modalità Non disturbare / Full immersion dei destinatari (se consentito). Vale per il prossimo messaggio.",
+      "Kommt bei den Empfängern auch durch „Nicht stören“ bzw. den Fokus-Modus (wenn erlaubt). Gilt für die nächste Nachricht.": "Arriva anche con la modalità Non disturbare / Full immersion dei destinatari (se consentito). Vale per il prossimo messaggio.",
       "Kompakt": "Compatta",
       "Kontaktinfo": "Info contatto",
-      "Lade Nachrichten …": "Caricamento dei messaggi …",
-      "Lade …": "Caricamento …",
+      "Lade Nachrichten …": "Caricamento dei messaggi…",
+      "Lade …": "Caricamento…",
       "Laden fehlgeschlagen": "Caricamento non riuscito",
       "Leeren": "Svuota",
       "Links": "Link",
@@ -1882,7 +1937,7 @@
       "Nachrichten werden automatisch nach {n} Tagen gelöscht (änderbar unter Einstellungen → Geräte & Dienste → HA Chat → Konfigurieren).": "I messaggi vengono eliminati automaticamente dopo {n} giorni (modificabile in Impostazioni → Dispositivi e servizi → HA Chat → Configura).",
       "Nachrichteninfo": "Info messaggio",
       "Neuer Chat": "Nuova chat",
-      "Neuere Nachrichten werden geladen …": "Caricamento dei messaggi più recenti …",
+      "Neuere Nachrichten werden geladen …": "Caricamento dei messaggi più recenti…",
       "Noch keine Chats – starte mit +": "Ancora nessuna chat: inizia con +",
       "Noch keine Chats.": "Ancora nessuna chat.",
       "Noch keine Dateien": "Ancora nessun file",
@@ -1913,7 +1968,7 @@
       "Schließen": "Chiudi",
       "Schnell antworten an {name}": "Risposta rapida a {name}",
       "Seite bzw. App neu laden": "Ricarica la pagina o l'app",
-      "Sende … (noch {n})": "Invio … (ne mancano {n})",
+      "Sende … (noch {n})": "Invio… (ne mancano {n})",
       "Senden": "Invia",
       "Speicher": "Spazio",
       "Speicher & Geräte": "Spazio e dispositivi",
@@ -1925,11 +1980,11 @@
       "Standort": "Posizione",
       "Standort in Karten-App öffnen": "Apri la posizione nell'app delle mappe",
       "Standort senden": "Invia posizione",
-      "Standort wird bei der Companion App angefragt …": "richiesta della posizione all'app Companion …",
+      "Standort wird bei der Companion App angefragt …": "richiesta della posizione all'app Companion…",
       "Suchbegriff": "Termine di ricerca",
       "Suche fehlgeschlagen": "Ricerca non riuscita",
       "Suche schließen": "Chiudi la ricerca",
-      "Suche …": "Ricerca …",
+      "Suche …": "Ricerca…",
       "Text kopieren": "Copia testo",
       "Tiere & Natur": "Animali e natura",
       "Tipps, falls keine Benachrichtigung ankommt": "Consigli se non arriva nessuna notifica",
@@ -1949,7 +2004,7 @@
       "Weitere Optionen": "Altre opzioni",
       "Weitergeleitet": "Inoltrato",
       "Weiterleiten": "Inoltra",
-      "Weiterleiten an …": "Inoltra a …",
+      "Weiterleiten an …": "Inoltra a…",
       "Wichtig": "Importante",
       "Wichtige Nachricht schreiben": "Scrivi un messaggio importante",
       "Worum geht es in dieser Gruppe? (für alle Mitglieder sichtbar)": "Di cosa tratta questo gruppo? (visibile a tutti i membri)",
@@ -1974,7 +2029,7 @@
       "nur über HTTPS möglich": "possibile solo con HTTPS",
       "online": "online",
       "seit {date}": "dal {date}",
-      "wird ermittelt …": "localizzazione …",
+      "wird ermittelt …": "localizzazione…",
       "z. B. /dashboard-chat/0 – leer lassen, um den Chat in einem Fenster zu öffnen": "ad es. /dashboard-chat/0 – lascia vuoto per aprire la chat in una finestra",
       "z. B. 600px oder 80vh": "ad es. 600px o 80vh",
       "zu groß (max. 100 MB)": "troppo grande (max. 100 MB)",
@@ -1984,7 +2039,7 @@
       "{name} entfernen": "Rimuovi {name}",
       "{name} hat die Gruppe verlassen": "{name} ha lasciato il gruppo",
       "{name} schreibt": "{name} sta scrivendo",
-      "{name} schreibt …": "{name} sta scrivendo …",
+      "{name} schreibt …": "{name} sta scrivendo…",
       "{n} Anhänge": "{n} allegati",
       "{n} Dateien": "{n} file",
       "{n} Dateien – der Text wird mit der ersten gesendet": "{n} file: il testo viene inviato con il primo",
@@ -1999,7 +2054,7 @@
       "{n} ungelesen": "{n} non letti",
       "{n} verwaiste Dateien": "{n} file orfani",
       "Ältere Nachrichten in allen Chats löschen: älter als": "Elimina i messaggi vecchi in tutte le chat: più vecchi di",
-      "Ältere Nachrichten werden geladen …": "Caricamento dei messaggi precedenti …",
+      "Ältere Nachrichten werden geladen …": "Caricamento dei messaggi precedenti…",
       "Öffnen": "Apri",
       "„App-Aktivität pausieren, wenn nicht verwendet“ ausschalten.": "Disattiva «Sospendi attività app se non utilizzata».",
       "heute, {time}": "oggi, {time}",
@@ -2024,7 +2079,7 @@
       "Zur Nachricht": "Vai al messaggio",
       "Umfrage beenden?": "Chiudere il sondaggio?",
       "Beenden": "Chiudi",
-      "Danach kann niemand mehr abstimmen.": "Dopo nessuno potrà più votare.",
+      "Danach kann niemand mehr abstimmen.": "Dopo, nessuno potrà più votare.",
       "Nicht mehr anheften": "Non fissare più",
       "Anheften": "Fissa",
       "Erinnere mich": "Ricordamelo",
@@ -2079,7 +2134,7 @@
       "Jetzt senden": "Invia ora",
       "Nicht senden": "Non inviare",
       "Geplante Nachrichten": "Messaggi programmati",
-      "Nichts geplant. Eine Nachricht planst du über die Büroklammer → „Später senden“, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Niente di programmato. Programma un messaggio con la graffetta → «Invia più tardi», un promemoria da un messaggio → «Ricordamelo».",
+      "Nichts geplant. Eine Nachricht planst du über das Uhr-Symbol unter dem Eingabefeld, eine Erinnerung über eine Nachricht → „Erinnere mich“.": "Niente di programmato. Programma un messaggio con l'icona dell'orologio sotto il campo di testo, un promemoria da un messaggio → «Ricordamelo».",
       "Entfernt": "Rimosso",
       "ausgeschaltet": "disattivato",
       "In der Ruhezeit bekommst du keine Push-Benachrichtigungen, danach eine Zusammenfassung. Nachrichten mit höchster Priorität und deine Erinnerungen kommen immer durch.": "Durante le ore di silenzio non ricevi notifiche push, poi un unico riepilogo. I messaggi con priorità massima e i tuoi promemoria arrivano sempre.",
@@ -2122,10 +2177,11 @@
       "Erwähnen": "Menziona",
       "Befehl": "Comando",
       "Vollbild": "Schermo intero",
-      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Chat a schermo intero sul telefono – la barra di Home Assistant resta utilizzabile. Meglio da sola in una scheda dedicata."
+      "Chat im Vollbild auf dem Handy – die Leiste von Home Assistant bleibt bedienbar. Am besten allein auf einem eigenen Tab.": "Chat a schermo intero sul telefono: la barra di Home Assistant resta utilizzabile. Ideale da sola in una vista dedicata."
     }
   };
   const LANGS = ["de", "en", "es", "fr", "hu", "it"];
+  const QUICK_DEFAULTS = ["Bin unterwegs 🚗", "Komme etwas später", "Bin gleich da", "Essen ist fertig! 😋", "Ruf mich bitte an 📞", "OK 👍"];
   const LOCALES = { de: "de-DE", en: "en-GB", es: "es-ES", fr: "fr-FR", hu: "hu-HU", it: "it-IT" };
   const langOf = (code) => {
     const b = String(code || "").toLowerCase().replace("_", "-").split("-")[0];
@@ -2393,6 +2449,7 @@
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     more: '<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/>',
+    quick: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="m13 7-3 4h4l-3 4"/>',
     clip: '<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7L9.2 17.2a1.7 1.7 0 0 1-2.4-2.4L14.5 7"/>',
     camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     send: '<path d="M4 12 20 4l-6 16-3-7z"/><path d="m11 13 9-9"/>',
@@ -2811,6 +2868,8 @@
           else p[ev.user_id] = { online: ev.online, last_seen: ev.last_seen };
           this.info.presence = p;
         }
+      } else if (ev.event === "quick") {
+        if (this.info) this.info.quick = ev.quick;
       } else if (ev.event === "presence_snapshot") {
         if (this.info) { this.info.presence = ev.presence; this.info.show_presence = ev.show_presence; }
       } else if (ev.event === "users_changed" || ev.event === "resync") {
@@ -3002,6 +3061,16 @@
   .tools::-webkit-scrollbar{display:none}
   .tools .ib{flex:1 1 0;width:auto;min-width:30px;max-width:56px;height:40px;color:var(--hc-sub);border-radius:12px}
   .tools .ib svg{width:24px;height:24px;stroke-width:1.6}
+  .tools .ib.act{color:var(--hc-acc);background:color-mix(in srgb,var(--hc-acc) 12%,transparent)}
+  .att{left:auto;right:auto;width:min(300px,calc(100% - 8px))}
+  .att.quick{width:min(320px,calc(100% - 8px));max-height:min(340px,calc(100% - 100px))}
+  .att .qedit{position:sticky;bottom:0;background:var(--hc-bg)}
+  .att .qt .cmdt{white-space:normal}
+  .att .qedit{border-top:1px solid var(--hc-div);color:var(--hc-sub)}
+  .att .qempty{padding:12px 14px;color:var(--hc-sub);font-size:14px}
+  .qrow{display:flex;align-items:center;gap:6px;margin:6px 0}
+  .qrow .inp{flex:1;margin:0;min-width:0}
+  .qadd,.qreset{display:inline-flex;align-items:center;gap:6px;margin:8px 8px 0 0}
   .tools .ib.on{color:#d32f2f;background:color-mix(in srgb,#d32f2f 12%,transparent)}
   .err{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;background:#c62828;color:#fff;padding:8px 14px;border-radius:14px;font-size:13px;z-index:5;max-width:90%}
   .ov{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:10;padding:16px}
@@ -3335,6 +3404,7 @@
           <div class="bar prio" hidden></div>
           <div class="pop emo" hidden></div>
           <div class="pop mlist" hidden></div>
+          <div class="pop mlist att" role="menu" hidden></div>
           <div class="composer">
             <div class="crow">
               <textarea rows="1" placeholder="${T("Nachricht schreiben")}" aria-label="${T("Nachricht schreiben")}"></textarea>
@@ -3374,7 +3444,8 @@
       this.$tray = $(".tray");
       this.$prio = $(".prio");
       this.$emo = $(".emo");
-      this.$mlist = $(".mlist");
+      this.$mlist = $(".mlist:not(.att)");
+      this.$att = $(".att");
       this.$chatSec = $(".chat");
       this._staged = [];
       this.$layer = $(".layer");
@@ -3434,11 +3505,11 @@
         setTimeout(() => { if (!this.shadowRoot.activeElement) this._revealCard(); }, 400);
       });
       this.$ta.addEventListener("keyup", () => this._checkMention());
-      this.$ta.addEventListener("focus", () => { setTimeout(this._fitHandler, 60); setTimeout(this._fitHandler, 400); });
+      this.$ta.addEventListener("focus", () => { this._hideAttach(); setTimeout(this._fitHandler, 60); setTimeout(this._fitHandler, 400); });
       this.$ta.addEventListener("blur", () => setTimeout(this._fitHandler, 60));
       this.$chatSec.addEventListener("mousedown", (e) => {
         if (this.shadowRoot.activeElement !== this.$ta) return;
-        if (e.target.closest('.sendb, .tools [data-t="emoji"], .tools [data-t="at"], .tools [data-t="cmd"], .tools [data-t="prio"], .emo button, .mlist button')) e.preventDefault();
+        if (e.target.closest('.sendb, .tools [data-t="emoji"], .tools [data-t="at"], .tools [data-t="cmd"], .tools [data-t="prio"], .tools [data-t="att"], .tools [data-t="quick"], .emo button, .mlist button')) e.preventDefault();
       });
       this.$ta.addEventListener("click", () => this._checkMention());
       this.$tray.addEventListener("change", (e) => { if (e.target.matches(".origchk")) this._original = e.target.checked; });
@@ -4034,6 +4105,7 @@
       const a = el.dataset.a;
       if (a !== "emoji" && !(a === "tool" && el.dataset.t === "emoji") && !e.target.closest(".emo")) this.$emo.hidden = true;
       if (a !== "mention") this.$mlist.hidden = true;
+      if (!["attx", "quickx", "quickedit"].includes(a) && !(a === "tool" && (el.dataset.t === "att" || el.dataset.t === "quick"))) this._hideAttach();
       if (a === "msg") {
         if (e.target.closest("a,video,img,.q,button")) return;
         if (window.getSelection && String(window.getSelection()).length) return;
@@ -4056,6 +4128,9 @@
         case "tool": return this._tool(el.dataset.t);
         case "emoji": return this._toggleEmoji();
         case "emo": return this._insertText(el.dataset.e);
+        case "attx": { this._hideAttach(); return this._tool(el.dataset.x); }
+        case "quickx": { const t = this._quickTexts()[Number(el.dataset.i)]; this._hideAttach(); return this._sendQuick(t); }
+        case "quickedit": { this._hideAttach(); return this._quickDialog(); }
         case "mention": return this._insertMention(el.dataset.name);
         case "cmd": return this._insertCommand(el.dataset.name);
         case "unstage": return this._unstage(Number(el.dataset.i));
@@ -4967,10 +5042,9 @@
       const b = (key, ic, label, extra = "") => t.push(`<button class="ib ${extra}" data-a="tool" data-t="${key}" aria-label="${label}" title="${label}">${icon(ic, 24)}</button>`);
       if (c.is_group || this._feat("assist")) b("at", "at", T("Erwähnen"));
       b("emoji", "smile", T("Emoji einfügen"));
-      b("gal", "image", T("Fotos & Videos aus der Galerie"));
-      b("cam", "camera", T("Foto aufnehmen"));
-      b("file", "file", T("Datei"));
+      b("att", "clip", T("Anhängen"), this._menuKind === "att" ? "act" : "");
       b("loc", "pin", T("Standort senden"));
+      if (this._feat("quick")) b("quick", "quick", T("Schnellantworten"), this._menuKind === "quick" ? "act" : "");
       if ((this._client.info?.commands || []).length) b("cmd", "bolt", T("Befehl"));
       if (this._feat("polls")) b("poll", "poll", T("Umfrage"));
       if (this._feat("schedule")) b("later", "clock", T("Später senden"));
@@ -4997,6 +5071,7 @@
       if (x === "at") return startWith("@");
       if (x === "cmd") return startWith("/");
       if (x === "emoji") return this._toggleEmoji();
+      if (x === "att" || x === "quick") return this._toggleMenu(x);
       if (x === "cam") return this.$cin.click();
       if (x === "gal") return this.$gin.click();
       if (x === "file") return this.$fin.click();
@@ -5036,6 +5111,99 @@
     _hidePops() {
       if (this.$emo) this.$emo.hidden = true;
       if (this.$mlist) this.$mlist.hidden = true;
+      this._hideAttach();
+    }
+
+    _hideAttach() {
+      if (!this.$att || this.$att.hidden) return;
+      this.$att.hidden = true;
+      this.$composer?.querySelector(`.tools [data-t="${this._menuKind}"]`)?.classList.remove("act");
+      this._menuKind = null;
+    }
+
+    _quickTexts() {
+      const q = this._client.info?.quick;
+      return Array.isArray(q) ? q : QUICK_DEFAULTS.map((t) => T(t));
+    }
+
+    _toggleMenu(kind) {
+      const was = this._menuKind;
+      this._hideAttach();
+      if (was === kind) return;
+      this.$emo.hidden = true;
+      this.$mlist.hidden = true;
+      const it = (x, ic, label) => `<button role="menuitem" data-a="attx" data-x="${x}"><span class="cmdi">${icon(ic, 18)}</span><span class="cmdt">${label}</span></button>`;
+      if (kind === "att") {
+        this.$att.innerHTML = it("cam", "camera", T("Foto aufnehmen")) + it("gal", "image", T("Fotos & Videos aus der Galerie")) + it("file", "file", T("Datei"));
+      } else {
+        const list = this._quickTexts();
+        this.$att.innerHTML = (list.length
+          ? list.map((t, i) => `<button role="menuitem" class="qt" data-a="quickx" data-i="${i}"><span class="cmdt">${esc(t)}</span></button>`).join("")
+          : `<div class="qempty">${T("Noch keine Vorlagen")}</div>`)
+          + `<button role="menuitem" class="qedit" data-a="quickedit"><span class="cmdi">${icon("edit", 18)}</span><span class="cmdt">${T("Vorlagen bearbeiten …")}</span></button>`;
+      }
+      this._menuKind = kind;
+      this.$att.classList.toggle("quick", kind === "quick");
+      this.$att.hidden = false;
+      this.$att.scrollTop = 0;
+      this.$composer?.querySelector(`.tools [data-t="${kind}"]`)?.classList.add("act");
+    }
+
+    async _sendQuick(text) {
+      const conv = this._openId;
+      if (!conv || !text || this._sending) return;
+      const msg = { type: "ha_chat/send", conversation_id: conv, text };
+      if (this._mode?.type === "reply") msg.reply_to = this._mode.msg.id;
+      if (this._important) msg.important = true;
+      if (this._mode?.type === "reply") { this._mode = null; this._renderReplyBar(); }
+      this._forceBottom = true;
+      try {
+        await this._ws(msg);
+        if (msg.important) this._setImportant(false);
+      } catch (e) {
+      }
+    }
+
+    _quickDialog() {
+      const row = (v = "") => `<div class="qrow"><input class="inp qinp" maxlength="200" placeholder="${T("Vorlage")}" value="${esc(v)}"><button class="ib" data-del aria-label="${T("Entfernen")}" title="${T("Entfernen")}">${icon("trash", 18)}</button></div>`;
+      const fill = (list) => list.map((t) => row(t)).join("");
+      this._dialog(
+        `<h3>${T("Schnellantworten")}</h3>
+         <div class="qlist">${fill(this._quickTexts())}</div>
+         <button class="btn qadd" data-add>${icon("plus", 18)}${T("Vorlage hinzufügen")}</button>
+         <button class="btn qreset" data-reset>${T("Standard wiederherstellen")}</button>
+         <div class="btns"><button class="btn" data-a="close">${T("Abbrechen")}</button><button class="btn p" data-ok>${T("Speichern")}</button></div>`,
+        (dlg) => {
+          const list = dlg.querySelector(".qlist");
+          const sync = () => { dlg.querySelector("[data-add]").hidden = list.children.length >= 20; };
+          sync();
+          list.addEventListener("click", (e) => {
+            const d = e.target.closest("[data-del]");
+            if (d) { d.closest(".qrow").remove(); sync(); }
+          });
+          dlg.querySelector("[data-add]").addEventListener("click", () => {
+            list.insertAdjacentHTML("beforeend", row());
+            sync();
+            list.lastElementChild.querySelector("input").focus();
+          });
+          let reset = false;
+          dlg.querySelector("[data-reset]").addEventListener("click", () => {
+            list.innerHTML = fill(QUICK_DEFAULTS.map((t) => T(t)));
+            reset = true;
+            sync();
+          });
+          list.addEventListener("input", () => { reset = false; });
+          dlg.querySelector("[data-ok]").addEventListener("click", async () => {
+            const texts = [...list.querySelectorAll(".qinp")].map((i) => i.value.trim()).filter(Boolean);
+            try {
+              const r = await this._ws(reset ? { type: "ha_chat/set_quick", texts: null } : { type: "ha_chat/set_quick", texts });
+              if (this._client.info) this._client.info.quick = r ? r.quick : texts;
+              this._closeLayer();
+            } catch (e) {
+            }
+          });
+        }
+      );
     }
 
     _recentEmojis() {
@@ -5336,7 +5504,7 @@
           <span class="acts">${s.kind === "message" ? `<button class="chipb" data-send="${s.id}">${T("Jetzt senden")}</button>` : `<button class="chipb" data-goto="${s.id}">${T("Zur Nachricht")}</button>`}<button class="chipb danger" data-del="${s.id}">${s.kind === "message" ? T("Nicht senden") : T("Löschen")}</button></span></span></div>`;
       this._dialog(
         `<h3>${convId ? T("Geplante Nachrichten") : T("Geplant & Erinnerungen")}</h3>
-         ${items.length ? items.map(row).join("") : `<div class="sub2">${T("Nichts geplant. Eine Nachricht planst du über die Büroklammer → „Später senden“, eine Erinnerung über eine Nachricht → „Erinnere mich“.")}</div>`}
+         ${items.length ? items.map(row).join("") : `<div class="sub2">${T("Nichts geplant. Eine Nachricht planst du über das Uhr-Symbol unter dem Eingabefeld, eine Erinnerung über eine Nachricht → „Erinnere mich“.")}</div>`}
          <div class="btns"><button class="btn" data-a="close">${T("Schließen")}</button></div>`,
         (dlg) => dlg.addEventListener("click", async (e) => {
           const b = e.target.closest("[data-send],[data-del],[data-goto]");

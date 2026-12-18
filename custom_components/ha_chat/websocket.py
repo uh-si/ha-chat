@@ -14,7 +14,7 @@ from homeassistant.components import websocket_api
 from homeassistant.components.http.auth import async_sign_path
 from homeassistant.core import HomeAssistant, callback
 
-from .const import DOMAIN, MAX_DESCRIPTION, REACTIONS, VERSION
+from .const import DOMAIN, MAX_DESCRIPTION, MAX_QUICK, MAX_QUICK_LENGTH, REACTIONS, VERSION
 from . import i18n
 from .manager import ChatError, ChatManager
 
@@ -81,7 +81,7 @@ def async_register(hass: HomeAssistant) -> None:
         ws_set_language,
         ws_mute, ws_set_quiet, ws_pin, ws_poll_create, ws_poll_vote, ws_poll_close,
         ws_schedule, ws_remind, ws_scheduled, ws_scheduled_delete, ws_scheduled_send,
-        ws_calendars, ws_set_agenda, ws_export_link,
+        ws_calendars, ws_set_agenda, ws_export_link, ws_set_quick,
     ):
         websocket_api.async_register_command(hass, handler)
 
@@ -106,6 +106,7 @@ async def ws_info(hass, connection, msg):
         result["features"]["assist"] = manager.assist_available()
         result["features"]["export"] = True
         result["chat_path"] = manager.chat_path(uid)
+        result["quick"] = manager.quick_view(uid)
     connection.send_result(msg["id"], result)
 
 
@@ -661,6 +662,17 @@ async def ws_calendars(hass, connection, msg, manager):
 async def ws_set_agenda(hass, connection, msg, manager):
     view = await manager.async_set_agenda(connection.user.id, msg["enabled"], msg["time"], msg["calendars"])
     connection.send_result(msg["id"], view)
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "ha_chat/set_quick",
+    vol.Optional("texts"): vol.Any(None, vol.All([vol.All(str, vol.Length(max=MAX_QUICK_LENGTH))], vol.Length(max=MAX_QUICK))),
+})
+@websocket_api.async_response
+@_guarded
+async def ws_set_quick(hass, connection, msg, manager):
+    quick = await manager.async_set_quick(connection.user.id, msg.get("texts"))
+    connection.send_result(msg["id"], {"quick": quick})
 
 
 @websocket_api.websocket_command({

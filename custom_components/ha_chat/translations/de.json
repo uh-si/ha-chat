@@ -40,14 +40,18 @@
               "polls_enabled": "Umfragen",
               "schedule_enabled": "Später senden",
               "reminders_enabled": "Erinnere mich",
-              "calendar_from_message": "Als Termin übernehmen (Familienplaner)"
+              "calendar_from_message": "Als Termin übernehmen (Familienplaner)",
+              "quick_replies_enabled": "Schnellantworten",
+              "app_badge": "Zähler am App-Symbol (iPhone/iPad)"
             },
             "data_description": {
               "pins_enabled": "Bis zu 3 wichtige Nachrichten oben im Chat festhalten.",
               "polls_enabled": "Umfragen in Chats erstellen (auch über den Dienst mit dem Feld „poll“).",
               "schedule_enabled": "Nachrichten zu einem gewählten Zeitpunkt senden lassen.",
               "reminders_enabled": "Erinnerung an eine Nachricht im eigenen Kanal „Home – Messages“.",
-              "calendar_from_message": "Aus einer Nachricht einen Termin im Familienplaner anlegen. Nur sichtbar, wenn der Familienplaner installiert ist; es gelten dessen Rechte."
+              "calendar_from_message": "Aus einer Nachricht einen Termin im Familienplaner anlegen. Nur sichtbar, wenn der Familienplaner installiert ist; es gelten dessen Rechte.",
+              "quick_replies_enabled": "Eigene Kurztexte mit einem Tipp senden (Knopf in der Symbolleiste).",
+              "app_badge": "Zeigt die Zahl ungelesener Nachrichten am Symbol der Companion App. Nach dem Lesen wird sie im Hintergrund still angepasst. Auf Android zeigt das System einen Punkt, solange Mitteilungen anliegen."
             }
           },
           "quiet": {

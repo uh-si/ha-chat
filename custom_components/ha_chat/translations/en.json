@@ -40,14 +40,18 @@
               "polls_enabled": "Polls",
               "schedule_enabled": "Send later",
               "reminders_enabled": "Remind me",
-              "calendar_from_message": "Add as event (Family planner)"
+              "calendar_from_message": "Add as event (Family planner)",
+              "quick_replies_enabled": "Quick replies",
+              "app_badge": "Badge on the app icon (iPhone/iPad)"
             },
             "data_description": {
               "pins_enabled": "Keep up to 3 important messages at the top of a chat.",
               "polls_enabled": "Create polls in chats (also through the service with the “poll” field).",
               "schedule_enabled": "Have messages sent at a chosen time.",
               "reminders_enabled": "Reminder about a message in your own “Home – Messages” channel.",
-              "calendar_from_message": "Create an event in the Family planner from a message. Only shown when the Family planner is installed; its permissions apply."
+              "calendar_from_message": "Create an event in the Family planner from a message. Only shown when the Family planner is installed; its permissions apply.",
+              "quick_replies_enabled": "Send your own short texts with one tap (button in the toolbar).",
+              "app_badge": "Shows the number of unread messages on the Companion app icon. After reading it is updated silently in the background. On Android the system shows a dot while notifications are present."
             }
           },
           "quiet": {

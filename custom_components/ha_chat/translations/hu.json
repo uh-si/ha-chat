@@ -40,14 +40,18 @@
               "polls_enabled": "Szavazások",
               "schedule_enabled": "Küldés később",
               "reminders_enabled": "Emlékeztess",
-              "calendar_from_message": "Hozzáadás eseményként (Családi tervező)"
+              "calendar_from_message": "Hozzáadás eseményként (Családi tervező)",
+              "quick_replies_enabled": "Gyorsválaszok",
+              "app_badge": "Számláló az alkalmazás ikonján (iPhone/iPad)"
             },
             "data_description": {
               "pins_enabled": "Legfeljebb 3 fontos üzenet a csevegés tetején.",
               "polls_enabled": "Szavazások létrehozása a csevegésekben (a szolgáltatás „poll” mezőjével is).",
               "schedule_enabled": "Üzenetek küldése a választott időpontban.",
               "reminders_enabled": "Emlékeztető egy üzenetről a saját „Home – Messages” csatornádban.",
-              "calendar_from_message": "Esemény létrehozása a Családi tervezőben egy üzenetből. Csak akkor látható, ha a Családi tervező telepítve van; annak jogosultságai érvényesek."
+              "calendar_from_message": "Esemény létrehozása a Családi tervezőben egy üzenetből. Csak akkor látható, ha a Családi tervező telepítve van; annak jogosultságai érvényesek.",
+              "quick_replies_enabled": "Saját rövid szövegek küldése egy koppintással (gomb az eszköztáron).",
+              "app_badge": "Az olvasatlan üzenetek számát mutatja a Companion alkalmazás ikonján. Olvasás után a háttérben csendben frissül. Androidon a rendszer pontot mutat, amíg értesítések vannak."
             }
           },
           "quiet": {

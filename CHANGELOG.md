@@ -1,5 +1,25 @@
 # Changelog / Änderungsprotokoll
 
+## 2.5.0 – 18.12.2026
+
+### Neu: Büroklammer statt drei Knöpfen
+- Kamera, Galerie und Datei liegen jetzt zusammen hinter der **Büroklammer**. Ein Tipp öffnet ein kleines Menü direkt über der Symbolleiste; ein zweiter Tipp oder ein Tipp daneben schließt es.
+
+### Neu: Schnellantworten
+- Neuer Knopf (Sprechblase mit Blitz): eigene Kurztexte wie „Bin unterwegs“ oder „Essen ist fertig!“ mit einem Tipp senden. Was schon im Eingabefeld steht, bleibt stehen; Antwort und höchste Priorität gelten auch für die Schnellantwort.
+- Jeder Benutzer hat eigene Vorlagen (bis zu 20, je 200 Zeichen), die zwischen seinen Geräten abgeglichen werden. „Standard wiederherstellen“ holt die mitgelieferten Vorlagen zurück.
+- In den Optionen unter **Funktionen** abschaltbar.
+
+### Neu: Zahl ungelesener Nachrichten am App-Symbol (iPhone/iPad)
+- Jede Chat-Mitteilung setzt die Zahl ungelesener Nachrichten aufs Symbol der Companion App. Nach dem Lesen – egal auf welchem Gerät – wird sie still im Hintergrund angepasst, ohne Mitteilung; mehrere Änderungen kurz hintereinander werden zusammengefasst. Stummgeschaltete Chats zählen nicht mit.
+- Auf Android zeigt das System einen Punkt, solange Chat-Mitteilungen anliegen.
+- Tipp: Damit die Zahl beim Öffnen der App stehen bleibt, in der Companion App unter Einstellungen → Companion App → Benachrichtigungen das Zurücksetzen beim Start ausschalten.
+- In den Optionen unter **Funktionen** abschaltbar.
+
+### Verbessert
+- Rechtschreibung und Grammatik aller sechs Sprachen geprüft und verbessert (u. a. Auslassungspunkte, Fachbegriffe, Hinweis zum Planen von Nachrichten).
+- Anleitung um Büroklammer, Schnellantworten, Zahl am App-Symbol und Sicherung ergänzt; Bilder zeigen die neue Symbolleiste.
+
 ## 2.4.4 – 18.12.2026
 
 ### Behoben: Scrollen nach einem Sprung zu einer nicht mehr vorhandenen Nachricht

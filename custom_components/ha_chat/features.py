@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 import re
 import time
@@ -19,6 +20,7 @@ from .const import (
     CONF_AGENDA_TIME,
     CONF_FK_CREATE,
     CONF_PINS,
+    CONF_PUSH,
     CONF_POLLS,
     CONF_QUIET_ENABLED,
     CONF_QUIET_END,
@@ -26,6 +28,10 @@ from .const import (
     CONF_REMINDERS,
     CONF_SCHEDULE,
     CONF_SENSOR_TEXT,
+    CONF_QUICK,
+    CONF_BADGE,
+    MAX_QUICK,
+    MAX_QUICK_LENGTH,
     DEFAULTS,
     EVENT_POLL_CLOSED,
     EVENT_POLL_VOTE,
@@ -95,7 +101,83 @@ class FeaturesMixin:
             "reminders": bool(self.opt(CONF_REMINDERS)),
             "fk_create": bool(self.opt(CONF_FK_CREATE)) and self.fk_available(),
             "agenda_personal": bool(self.opt(CONF_AGENDA_PERSONAL)),
+            "quick": bool(self.opt(CONF_QUICK)),
         }
+
+    def quick_view(self: ChatManager, user_id: str) -> list[str] | None:
+        value = self.settings.get(user_id, {}).get("quick")
+        return list(value) if isinstance(value, list) else None
+
+    async def async_set_quick(self: ChatManager, user_id: str, texts: list[str] | None) -> list[str] | None:
+        self._need(CONF_QUICK)
+        clean: list[str] | None = None
+        if texts is not None:
+            clean = []
+            for t in texts:
+                t = " ".join(str(t).split())[:MAX_QUICK_LENGTH]
+                if t and t not in clean:
+                    clean.append(t)
+            clean = clean[:MAX_QUICK]
+        current = self.settings.setdefault(user_id, {"show_presence": True})
+        current["quick"] = clean
+        await self._run(self.store.set_quick, user_id, clean)
+        self._emit([user_id], lambda _t: {"event": "quick", "quick": clean})
+        return clean
+
+    async def badge_count(self: ChatManager, user_id: str) -> int:
+        rows = await self._run(self.store.unread_by_conversation, user_id)
+        return sum(r["unread"] for r in rows if self.muted_until(user_id, r["conversation_id"]) is None)
+
+    def apple_services(self: ChatManager, user_id: str) -> list[str]:
+        return [
+            d["service"] for d in self.push_devices(user_id)
+            if d["service"] and d["os"].lower().replace(" ", "") in ("ios", "ipados", "macos")
+        ]
+
+    def _schedule_badge(self: ChatManager, user_ids: list[str] | None) -> None:
+        if self.closed or not self.opt(CONF_BADGE) or not self.options.get(CONF_PUSH, True):
+            return
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            return
+        for uid in (self.allowed if user_ids is None else user_ids):
+            if not self.is_allowed(uid) or not self.apple_services(uid):
+                continue
+            old = self._badge_timers.pop(uid, None)
+            if old:
+                old.cancel()
+            self._badge_timers[uid] = loop.call_later(
+                self._badge_delay(), lambda u=uid: self.hass.async_create_task(self._badge_update(u))
+            )
+
+    async def _badge_update(self: ChatManager, user_id: str) -> None:
+        self._badge_timers.pop(user_id, None)
+        if self.closed or not self.opt(CONF_BADGE):
+            return
+        n = await self.badge_count(user_id)
+        if self._badge_sent.get(user_id) == n:
+            return
+        self._badge_sent[user_id] = n
+        for service in self.apple_services(user_id):
+            try:
+                await self.hass.services.async_call(
+                    "notify", service, {"message": "delete_alert", "data": {"push": {"badge": n}}}, blocking=False,
+                )
+                self._push_sent(service, 0)
+            except Exception:
+                _LOGGER.debug("Zähler-Update an %s fehlgeschlagen", service, exc_info=True)
+
+    async def _badge_for_push(self: ChatManager, user_id: str, data: dict[str, Any]) -> int | None:
+        if not self.opt(CONF_BADGE):
+            return None
+        n = await self.badge_count(user_id)
+        data.setdefault("push", {})["badge"] = n
+        return n
+
+    def _badge_delivered(self: ChatManager, user_id: str, service: str, n: int | None) -> None:
+        if n is not None and service in self.apple_services(user_id):
+            self._badge_sent[user_id] = n
 
     def _need(self: ChatManager, key: str) -> None:
         if not self.opt(key):
@@ -103,6 +185,7 @@ class FeaturesMixin:
 
     def _unread_changed(self: ChatManager, user_ids: list[str] | None = None) -> None:
         async_dispatcher_send(self.hass, SIGNAL_UNREAD, user_ids)
+        self._schedule_badge(user_ids)
 
     def muted_until(self: ChatManager, user_id: str, conv_id: int) -> float | None:
         until = self.mutes.get(user_id, {}).get(conv_id)
@@ -243,6 +326,7 @@ class FeaturesMixin:
                 body = i18n.text("quiet_many", lang, n=total, c=len(chats))
                 link = self._dashboard_link(None, uid)
             data = self._push_data("ha_chat_summary", link)
+            badge = await self._badge_for_push(uid, data)
             for service in self.notify_services(uid):
                 try:
                     await self.hass.services.async_call(
@@ -251,6 +335,7 @@ class FeaturesMixin:
                         blocking=False,
                     )
                     self._push_sent(service, 0)
+                    self._badge_delivered(uid, service, badge)
                 except Exception:
                     _LOGGER.warning("Push an %s fehlgeschlagen", service, exc_info=True)
 
