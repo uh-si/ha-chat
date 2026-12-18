@@ -1,5 +1,11 @@
 # Changelog / Änderungsprotokoll
 
+## 2.4.4 – 18.12.2026
+
+### Behoben: Scrollen nach einem Sprung zu einer nicht mehr vorhandenen Nachricht
+- Sprang der Chat zu einer Nachricht, die es nicht mehr gibt (z. B. „Zur Nachricht“ an einer Erinnerung, deren Nachricht inzwischen gelöscht oder ausgeblendet wurde), blieb er in einem halben Sprung hängen. Danach sprang die Ansicht beim Nachladen älterer Nachrichten nach ganz unten, und neue Nachrichten hielten einen nicht mehr unten – bis die App neu geladen wurde.
+- Jetzt wird so ein Sprung verworfen und der Chat zeigt die neuesten Nachrichten; das Scrollen funktioniert danach in allen Chats normal.
+
 ## 2.4.3 – 18.12.2026
 
 ### Behoben: Tipp auf die Push-Mitteilung öffnet den Chat

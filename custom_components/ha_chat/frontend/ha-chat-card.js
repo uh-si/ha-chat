@@ -1,5 +1,5 @@
 (() => {
-  const VERSION = "2.4.3";
+  const VERSION = "2.4.4";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -3741,6 +3741,7 @@
         this._forceBottom = true;
         this._stick = true;
         this._anchor = null;
+        this._jumpTo = null;
         this.$msgs.innerHTML = "";
         delete this.$chead.dataset.sig;
         this._pinIdx = 0;
@@ -3806,6 +3807,10 @@
         return;
       }
       box.querySelector(".empty")?.remove();
+      if (this._jumpTo && !this._jumpLoading && this._openId === c.id && !st.list.some((m) => m.id === this._jumpTo)) {
+        this._jumpTo = null;
+        this._forceBottom = true;
+      }
       const prevH = box.scrollHeight, prevTop = box.scrollTop;
       const atBottom = box.clientHeight > 0 ? prevH - prevTop - box.clientHeight < 80 : this._stick !== false;
       if (!this._jumpTo && !((this._forceBottom || atBottom) && st.newest)) this._saveAnchor();
@@ -4493,7 +4498,9 @@
       this._jumpTo = msgId;
       const st = this._client.msgs.get(convId);
       if (!st || !st.list.some((m) => m.id === msgId)) {
+        this._jumpLoading = true;
         await this._client.loadAround(convId, msgId).catch((e) => this._error(e));
+        this._jumpLoading = false;
       }
       this._schedule();
     }
