@@ -60,7 +60,8 @@ CREATE TABLE IF NOT EXISTS user_settings (
     show_presence INTEGER NOT NULL DEFAULT 1,
     last_seen REAL,
     card_path TEXT,
-    compact_path TEXT
+    compact_path TEXT,
+    app_path TEXT
 );
 CREATE TABLE IF NOT EXISTS avatars (
     user_id TEXT PRIMARY KEY,
@@ -164,7 +165,7 @@ class ChatStore:
             if name not in cols:
                 self._db.execute(f"ALTER TABLE conversations ADD COLUMN {name} {ddl}")
         cols = {r[1] for r in self._db.execute("PRAGMA table_info(user_settings)").fetchall()}
-        for name in ("card_path", "compact_path", "language", "quiet_mode", "quiet_start", "quiet_end",
+        for name in ("card_path", "compact_path", "app_path", "language", "quiet_mode", "quiet_start", "quiet_end",
                      "quiet_convs", "agenda"):
             if name not in cols:
                 self._db.execute(f"ALTER TABLE user_settings ADD COLUMN {name} TEXT")
@@ -648,7 +649,7 @@ class ChatStore:
         return {
             r["user_id"]: {
                 "show_presence": bool(r["show_presence"]), "last_seen": r["last_seen"],
-                "card_path": r["card_path"], "compact_path": r["compact_path"],
+                "card_path": r["card_path"], "compact_path": r["compact_path"], "app_path": r["app_path"],
                 "language": r["language"],
                 "quiet_mode": r["quiet_mode"] or "default",
                 "quiet_start": r["quiet_start"], "quiet_end": r["quiet_end"],
@@ -787,7 +788,7 @@ class ChatStore:
         return out
 
     def set_view_path(self, user_id: str, kind: str, path: str) -> None:
-        col = "card_path" if kind == "card" else "compact_path"
+        col = {"card": "card_path", "compact": "compact_path", "app": "app_path"}[kind]
         self._x(
             f"INSERT INTO user_settings (user_id, {col}) VALUES (?,?)"
             f" ON CONFLICT(user_id) DO UPDATE SET {col}=excluded.{col}",

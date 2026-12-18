@@ -35,6 +35,7 @@
 
 - **Karte „HA Chat – Vollbild“ für das Handy:** Der Chat liegt über der ganzen Seite, die Leiste von Home Assistant oben bleibt bedienbar (Menü, Tabs, Dialoge) – ganz ohne Zusatzprogramme. Beim Tippen sitzt das Eingabefeld direkt über der Tastatur, der Kopf des Chats oben (iPhone und Android). Beim Tabwechsel verschwindet der Chat sofort; auf Tablet/PC und im Bearbeitungsmodus erscheint die normale Karte.
 - Einrichtung: eigene Ansicht (am besten **Panel**) mit nur dieser Karte.
+- **Push-Mitteilung öffnet zuverlässig den Chat (2.4.3):** Ein Tipp auf die Mitteilung führt in der Companion App direkt in den passenden Chat – auch wenn du den Chat zuletzt am PC auf einem anderen Dashboard benutzt hast. Die App merkt sich ihre eigene Chat-Seite; landet sie trotzdem auf einer Seite ohne Chat, springt HA Chat selbst zur richtigen Seite.
 
 ### Neu in 2.3
 
@@ -235,6 +236,7 @@ Dies ist ein Community-Projekt. Es wird nicht vom Home-Assistant-Projekt erstell
 
 - **"HA Chat – Vollbild" (fullscreen) card for phones:** the chat covers the whole page while the Home Assistant header stays usable (menu, tabs, dialogs) – no add-ons needed. While typing, the message field sits right above the keyboard and the chat header at the top (iPhone and Android). Switching tabs hides the chat immediately; tablets/PCs and edit mode show the regular card.
 - Setup: a view of its own (ideally **Panel**) containing only this card.
+- **Tapping a notification reliably opens the chat (2.4.3):** in the Companion app a tap leads straight to the right chat – even if you last used the chat on a PC with a different dashboard. The app remembers its own chat page; if it still lands on a page without the chat, HA Chat jumps to the right page by itself.
 
 ### New in 2.3
 

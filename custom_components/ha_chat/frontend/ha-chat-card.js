@@ -1,5 +1,5 @@
 (() => {
-  const VERSION = "2.4.2";
+  const VERSION = "2.4.3";
   const SYSTEM = "__system__";
   if (customElements.get("ha-chat-card")) return;
 
@@ -2339,6 +2339,55 @@
     window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
   };
 
+  const inApp = () => /Home ?Assistant\//.test(navigator.userAgent || "") || !!window.externalApp || !!window.webkit?.messageHandlers?.externalBus;
+  const LIVE = new Set();
+  const deepLinkId = () => {
+    const v = new URLSearchParams(location.search).get("ha_chat");
+    return v && /^\d+$/.test(v) ? v : null;
+  };
+  let deepWant = null;
+  const goTo = (path, id) => {
+    history.replaceState(history.state, "", `${path}?ha_chat=${id}`);
+    window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: true } }));
+  };
+  const routeDeepLink = () => {
+    let timer = 0;
+    let tries = 0;
+    const run = async () => {
+      const now = deepLinkId();
+      if (deepWant && Date.now() - deepWant.t > 30000) deepWant = null;
+      const id = now ?? deepWant?.id ?? null;
+      if (id === null) return;
+      if (LIVE.size) {
+        if (now === null) goTo(location.pathname, id);
+        return;
+      }
+      const hass = document.querySelector("home-assistant")?.hass;
+      if (!hass?.callWS) {
+        if (++tries < 30) timer = setTimeout(run, 1000);
+        return;
+      }
+      try {
+        const info = await hass.callWS({ type: "ha_chat/info" });
+        const target = info?.allowed ? info.chat_path : null;
+        if (!target || target === location.pathname || LIVE.size || (deepWant?.id ?? deepLinkId()) !== id) return;
+        goTo(target, id);
+      } catch (e) {
+      }
+    };
+    const check = () => {
+      clearTimeout(timer);
+      tries = 0;
+      const id = deepLinkId();
+      if (id !== null && deepWant?.id !== id) deepWant = { id, t: Date.now() };
+      if (deepWant) timer = setTimeout(run, 2500);
+    };
+    window.addEventListener("location-changed", () => setTimeout(check, 60));
+    window.addEventListener("popstate", check);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+    check();
+  };
+
   const I = {
     plus: '<path d="M12 5v14M5 12h14"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -2604,6 +2653,7 @@
 
     consumeDeepLink() {
       const id = this.pendingDeepLink();
+      deepWant = null;
       if (id === null) return null;
       try {
         const u = new URL(location.href);
@@ -2624,9 +2674,11 @@
       if (!this._subscribed) return;
       const path = location.pathname;
       this._reported = this._reported || {};
-      if (this._reported[kind] === path) return;
-      this._reported[kind] = path;
-      this.ws({ type: "ha_chat/view_path", path, kind }).catch(() => { delete this._reported[kind]; });
+      for (const k of inApp() ? [kind, "app"] : [kind]) {
+        if (this._reported[k] === path) continue;
+        this._reported[k] = path;
+        this.ws({ type: "ha_chat/view_path", path, kind: k }).catch(() => { delete this._reported[k]; });
+      }
     }
 
     async _init() {
@@ -3222,6 +3274,7 @@
     }
 
     connectedCallback() {
+      LIVE.add(this);
       if (this._client && this._listener) this._client.attach(this._listener);
       this._ro?.observe(this);
       if (this.$msgs) this._msgsRo?.observe(this.$msgs);
@@ -3244,6 +3297,7 @@
     }
 
     disconnectedCallback() {
+      LIVE.delete(this);
       this._client?.detach(this._listener);
       window.removeEventListener("location-changed", this._navHandler);
       window.removeEventListener("popstate", this._navHandler);
@@ -5726,6 +5780,7 @@
     }
 
     connectedCallback() {
+      LIVE.add(this);
       if (this._client && this._listener) this._client.attach(this._listener);
       if (!this._navHandler) this._navHandler = () => setTimeout(() => this._checkDeepLink(), 60);
       window.addEventListener("location-changed", this._navHandler);
@@ -5735,6 +5790,7 @@
     }
 
     disconnectedCallback() {
+      LIVE.delete(this);
       this._client?.detach(this._listener);
       window.removeEventListener("location-changed", this._navHandler);
       window.removeEventListener("popstate", this._navHandler);
@@ -5999,6 +6055,7 @@
     }
 
     connectedCallback() {
+      LIVE.add(this);
       this._path = location.pathname;
       this._check();
       clearInterval(this._timer);
@@ -6011,6 +6068,7 @@
     }
 
     disconnectedCallback() {
+      LIVE.delete(this);
       clearInterval(this._timer);
       this._timer = null;
       window.removeEventListener("resize", this._tick);
@@ -6133,6 +6191,7 @@
   customElements.define("ha-chat-card", HaChatCard);
   customElements.define("ha-chat-compact-card", HaChatCompactCard);
   customElements.define("ha-chat-full-card", HaChatFullCard);
+  routeDeepLink();
   window.customCards = window.customCards || [];
   window.customCards.push(
     { type: "ha-chat-card", name: "HA Chat", description: T("Privater Chat für berechtigte Benutzer (WhatsApp-ähnlich)."), preview: false },

@@ -105,6 +105,7 @@ async def ws_info(hass, connection, msg):
         result["commands"] = manager.commands()
         result["features"]["assist"] = manager.assist_available()
         result["features"]["export"] = True
+        result["chat_path"] = manager.chat_path(uid)
     connection.send_result(msg["id"], result)
 
 
@@ -497,7 +498,7 @@ async def ws_set_language(hass, connection, msg, manager):
 @websocket_api.websocket_command({
     vol.Required("type"): "ha_chat/view_path",
     vol.Required("path"): vol.All(str, vol.Length(max=500)),
-    vol.Optional("kind", default="card"): vol.In(["card", "compact"]),
+    vol.Optional("kind", default="card"): vol.In(["card", "compact", "app"]),
 })
 @websocket_api.async_response
 @_guarded

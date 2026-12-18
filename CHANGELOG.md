@@ -1,5 +1,13 @@
 # Changelog / Änderungsprotokoll
 
+## 2.4.3 – 18.12.2026
+
+### Behoben: Tipp auf die Push-Mitteilung öffnet den Chat
+- Ein Tipp auf eine Chat-Mitteilung führte in der Companion App manchmal nur auf die Startseite statt in den Chat. Ursache: Der Chat merkte sich pro Benutzer nur eine Seite – die, auf der er zuletzt auf irgendeinem Gerät geöffnet war (z. B. am PC).
+- Die Companion App merkt sich jetzt ihre eigene Chat-Seite (iPhone und Android), getrennt vom PC.
+- Landet die App trotzdem auf einer Seite ohne Chat-Karte, springt HA Chat selbst zur richtigen Seite und öffnet den Chat. Das gilt für die große Karte, die Vollbild-Karte und die Kompakt-Kachel.
+- Dashboard-Pfade mit Umlauten werden jetzt ebenfalls erkannt.
+
 ## 2.4.2 – 15.12.2026
 
 ### Behoben: Nachrichten bewegen sich beim Tippen

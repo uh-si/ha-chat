@@ -56,7 +56,8 @@ PUSH_DELAY_SECONDS = 4
 PUSH_SOFT_LIMIT = 350
 PUSH_THROTTLE_SECONDS = 600
 TEST_PUSH_DELAY = 10
-VIEW_PATH_RE = re.compile(r"^/[A-Za-z0-9._~\-]+(/[A-Za-z0-9._~\-]+)*/?$")
+VIEW_KINDS = {"card": "card_path", "compact": "compact_path", "app": "app_path"}
+VIEW_PATH_RE = re.compile(r"^/(?:[A-Za-z0-9._~\-]|%[0-9A-Fa-f]{2})+(?:/(?:[A-Za-z0-9._~\-]|%[0-9A-Fa-f]{2})+)*/?$")
 
 
 class ChatError(HomeAssistantError):
@@ -1062,9 +1063,9 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
 
     async def async_set_view_path(self, user_id: str, kind: str, path: str) -> bool:
         path = (path or "").split("?", 1)[0].split("#", 1)[0].strip()
-        if len(path) > 200 or not VIEW_PATH_RE.match(path) or kind not in ("card", "compact"):
+        if len(path) > 200 or not VIEW_PATH_RE.match(path) or kind not in VIEW_KINDS:
             return False
-        key = "card_path" if kind == "card" else "compact_path"
+        key = VIEW_KINDS[kind]
         current = self.settings.setdefault(user_id, {"show_presence": True})
         if current.get(key) == path:
             return True
@@ -1072,10 +1073,13 @@ class ChatManager(FeaturesMixin, ExtrasMixin):
         await self._run(self.store.set_view_path, user_id, kind, path)
         return True
 
-    def _dashboard_link(self, conv_id: int | None, user_id: str | None = None) -> str:
+    def chat_path(self, user_id: str | None) -> str | None:
         learned = self.settings.get(user_id or "", {})
+        return learned.get("app_path") or learned.get("card_path") or learned.get("compact_path")
+
+    def _dashboard_link(self, conv_id: int | None, user_id: str | None = None) -> str:
         base = (
-            learned.get("card_path") or learned.get("compact_path")
+            self.chat_path(user_id)
             or (self.options.get(CONF_DASHBOARD_PATH) or DEFAULT_DASHBOARD_PATH).strip()
         )
         if conv_id is None:
