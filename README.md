@@ -35,7 +35,7 @@
 
 - **Büroklammer statt drei Knöpfen:** Kamera, Galerie und Datei liegen jetzt zusammen hinter der Büroklammer – ein Tipp öffnet ein kleines Menü direkt über der Symbolleiste. Die Symbolleiste hat dadurch mehr Platz.
 - **Schnellantworten:** Eigene Kurztexte wie „Bin unterwegs“ oder „Essen ist fertig!“ mit einem Tipp senden. Jeder hat eigene Vorlagen (bis zu 20), sie sind auf allen eigenen Geräten gleich. In den Optionen abschaltbar.
-- **Zahl am App-Symbol (iPhone/iPad):** Das Symbol der Companion App zeigt die Anzahl ungelesener Nachrichten wie bei einem Messenger; nach dem Lesen wird sie im Hintergrund still angepasst. Stummgeschaltete Chats zählen nicht mit. Android zeigt einen Punkt, solange Mitteilungen anliegen. Damit die Zahl beim Öffnen der App stehen bleibt, in der Companion App unter *Einstellungen → Companion App → Benachrichtigungen* das Zurücksetzen beim Start ausschalten. In den Optionen abschaltbar.
+- **Zahl am App-Symbol (iPhone/iPad):** Das Symbol der Companion App zeigt die Anzahl ungelesener Nachrichten wie bei einem Messenger; nach dem Lesen wird sie im Hintergrund still angepasst. Stummgeschaltete Chats zählen nicht mit. Android zeigt einen Punkt, solange Mitteilungen anliegen. Damit die Zahl beim Öffnen der App stehen bleibt, in der Companion App unter *Einstellungen → Companion App → Benachrichtigungen* bei *Badge zurücksetzen* den Schalter *Automatisch* ausschalten. In den Optionen abschaltbar.
 - **Übersetzungen überarbeitet:** Rechtschreibung und Grammatik in allen sechs Sprachen geprüft und verbessert.
 
 ### Neu in 2.4
@@ -244,7 +244,7 @@ Dies ist ein Community-Projekt. Es wird nicht vom Home-Assistant-Projekt erstell
 
 - **Paper clip instead of three buttons:** camera, gallery and file now sit together behind the paper clip – one tap opens a small menu right above the toolbar, leaving more room in the toolbar.
 - **Quick replies:** send your own short texts such as "On my way" or "Food's ready!" with one tap. Everyone has their own templates (up to 20), the same on all of their devices. Can be turned off in the options.
-- **Badge on the app icon (iPhone/iPad):** the Companion app icon shows the number of unread messages like a messenger; after reading it is updated silently in the background. Muted chats don't count. Android shows a dot while notifications are present. To keep the number when opening the app, turn off resetting the badge on launch in the Companion app under *Settings → Companion App → Notifications*. Can be turned off in the options.
+- **Badge on the app icon (iPhone/iPad):** the Companion app icon shows the number of unread messages like a messenger; after reading it is updated silently in the background. Muted chats don't count. Android shows a dot while notifications are present. To keep the number when opening the app, open *Settings → Companion App → Notifications* in the Companion app and turn off *Automatic* under *Reset badge*. Can be turned off in the options.
 - **Translations reviewed:** spelling and grammar checked and improved in all six languages.
 
 ### New in 2.4

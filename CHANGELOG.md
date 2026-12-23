@@ -13,7 +13,7 @@
 ### Neu: Zahl ungelesener Nachrichten am App-Symbol (iPhone/iPad)
 - Jede Chat-Mitteilung setzt die Zahl ungelesener Nachrichten aufs Symbol der Companion App. Nach dem Lesen – egal auf welchem Gerät – wird sie still im Hintergrund angepasst, ohne Mitteilung; mehrere Änderungen kurz hintereinander werden zusammengefasst. Stummgeschaltete Chats zählen nicht mit.
 - Auf Android zeigt das System einen Punkt, solange Chat-Mitteilungen anliegen.
-- Tipp: Damit die Zahl beim Öffnen der App stehen bleibt, in der Companion App unter Einstellungen → Companion App → Benachrichtigungen das Zurücksetzen beim Start ausschalten.
+- Tipp: Damit die Zahl beim Öffnen der App stehen bleibt, in der Companion App unter Einstellungen → Companion App → Benachrichtigungen bei „Badge zurücksetzen“ den Schalter „Automatisch“ ausschalten.
 - In den Optionen unter **Funktionen** abschaltbar.
 
 ### Verbessert
